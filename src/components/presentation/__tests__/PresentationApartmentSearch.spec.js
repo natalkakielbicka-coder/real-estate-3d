@@ -171,3 +171,13 @@ it('preserves focus on an outside control when the search closes', async () => {
     outsideButton.remove()
   }
 })
+
+it('shows the formatted PLN price on the apartment search result', async () => {
+  const wrapper = mount(PresentationApartmentSearch)
+  await wrapper.get('.apartment-search__trigger').trigger('click')
+  await wrapper.get('.apartment-search__submit').trigger('click')
+
+  const firstResult = wrapper.get('.apartment-search__apartment')
+  expect(firstResult.get('strong').text()).toBe('0.1')
+  expect(firstResult.get('.apartment-search__meta').text()).toContain('475\u00a0000\u00a0zł')
+})
