@@ -80,4 +80,19 @@ describe('disposeThreeScene', () => {
     expect(disposeGeometry).toHaveBeenCalledTimes(2)
     expect(disposeMaterial).toHaveBeenCalledTimes(2)
   })
+
+  it('cleans up a partially initialized scene without a renderer', () => {
+    const geometry = new BoxGeometry()
+    const material = new MeshBasicMaterial()
+    const disposeGeometry = vi.spyOn(geometry, 'dispose')
+    const disposeMaterial = vi.spyOn(material, 'dispose')
+    const building = new Mesh(geometry, material)
+    const controls = { dispose: vi.fn() }
+
+    disposeThreeScene({ building, controls, renderer: null })
+
+    expect(disposeGeometry).toHaveBeenCalledOnce()
+    expect(disposeMaterial).toHaveBeenCalledOnce()
+    expect(controls.dispose).toHaveBeenCalledOnce()
+  })
 })
