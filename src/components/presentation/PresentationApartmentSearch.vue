@@ -4,6 +4,7 @@ import { buildings } from '../../data/buildings'
 import {
   getRoomsLabel,
   formatFloorLabel,
+  formatPrice,
   getApartmentsCountLabel,
 } from '../../utils/apartmentFormatters'
 import { getAllApartments } from '../../utils/getAllApartments'
@@ -304,7 +305,7 @@ onBeforeUnmount(() => {
                 <span class="apartment-search__meta">
                   {{ getRoomsLabel(apartment.rooms) }}
                   ·
-                  {{ apartment.area }} m² · {{ apartment.price.toLocaleString('pl-PL') }} zł
+                  {{ apartment.area }} m² · {{ formatPrice(apartment.price) }}
                 </span>
               </div>
 
