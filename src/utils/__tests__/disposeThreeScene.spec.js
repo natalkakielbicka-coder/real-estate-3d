@@ -37,4 +37,20 @@ describe('disposeThreeScene', () => {
       expect(dispose).toHaveBeenCalledOnce()
     }
   })
+
+  it('disposes resources shared by the building and ground only once', () => {
+    const geometry = new BoxGeometry()
+    const material = new MeshBasicMaterial()
+    const disposeGeometry = vi.spyOn(geometry, 'dispose')
+    const disposeMaterial = vi.spyOn(material, 'dispose')
+
+    const building = new Group()
+    building.add(new Mesh(geometry, material))
+    const ground = new Mesh(geometry, [material, material])
+
+    disposeThreeScene({ building, ground })
+
+    expect(disposeGeometry).toHaveBeenCalledOnce()
+    expect(disposeMaterial).toHaveBeenCalledOnce()
+  })
 })
