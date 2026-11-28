@@ -50,4 +50,28 @@ describe('useCameraAnimation', () => {
     expect(camera.position.toArray()).toEqual([1, 0, 0])
     expect(controls.target.toArray()).toEqual([0, 2, 0])
   })
+
+  it('finishes at the latest target when the destination changes mid-animation', () => {
+    const camera = new PerspectiveCamera()
+    const controls = { target: new Vector3() }
+    const { setCameraTarget, updateCameraAnimation } = useCameraAnimation({
+      camera,
+      controls,
+      animationSpeed: 0.5,
+      animationThreshold: 0.3,
+    })
+
+    setCameraTarget(new Vector3(4, 0, 0), new Vector3(0, 4, 0))
+    updateCameraAnimation()
+
+    expect(camera.position.toArray()).toEqual([2, 0, 0])
+    expect(controls.target.toArray()).toEqual([0, 2, 0])
+
+    setCameraTarget(new Vector3(1, 0, 0), new Vector3(0, 1, 0))
+    updateCameraAnimation()
+    updateCameraAnimation()
+
+    expect(camera.position.toArray()).toEqual([1, 0, 0])
+    expect(controls.target.toArray()).toEqual([0, 1, 0])
+  })
 })
