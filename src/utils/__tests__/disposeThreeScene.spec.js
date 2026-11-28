@@ -65,4 +65,19 @@ describe('disposeThreeScene', () => {
     expect(disposeMaterial).toHaveBeenCalledOnce()
     expect(controls.dispose).toHaveBeenCalledOnce()
   })
+
+  it('tracks disposed resources separately for each cleanup', () => {
+    const geometry = new BoxGeometry()
+    const material = new MeshBasicMaterial()
+    const disposeGeometry = vi.spyOn(geometry, 'dispose')
+    const disposeMaterial = vi.spyOn(material, 'dispose')
+    const firstGround = new Mesh(geometry, material)
+    const secondGround = new Mesh(geometry, material)
+
+    disposeThreeScene({ ground: firstGround })
+    disposeThreeScene({ ground: secondGround })
+
+    expect(disposeGeometry).toHaveBeenCalledTimes(2)
+    expect(disposeMaterial).toHaveBeenCalledTimes(2)
+  })
 })
