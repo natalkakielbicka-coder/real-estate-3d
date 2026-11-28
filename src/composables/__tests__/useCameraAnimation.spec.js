@@ -162,4 +162,29 @@ describe('useCameraAnimation', () => {
     expect(camera.position.toArray()).toEqual([2, 3, 4])
     expect(controls.target.toArray()).toEqual([1, 2, 1])
   })
+
+  it('moves and restores the camera immediately when animation is disabled by default', () => {
+    const camera = new PerspectiveCamera()
+    camera.position.set(6, 5, 8)
+    const controls = { target: new Vector3(0, 1.5, 0) }
+    const { setCameraTarget, saveCurrentCameraPosition, restorePreviousCameraPosition } =
+      useCameraAnimation({
+        camera,
+        controls,
+        animationSpeed: 0.5,
+        animationThreshold: 0.02,
+        immediateByDefault: true,
+      })
+
+    saveCurrentCameraPosition()
+    setCameraTarget(new Vector3(2, 3, 4), new Vector3(1, 2, 1))
+
+    expect(camera.position.toArray()).toEqual([2, 3, 4])
+    expect(controls.target.toArray()).toEqual([1, 2, 1])
+
+    restorePreviousCameraPosition()
+
+    expect(camera.position.toArray()).toEqual([6, 5, 8])
+    expect(controls.target.toArray()).toEqual([0, 1.5, 0])
+  })
 })
