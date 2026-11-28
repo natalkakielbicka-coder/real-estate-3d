@@ -4,7 +4,15 @@ export const useCameraAnimation = ({ camera, controls, animationSpeed, animation
   let cameraPositionBeforeFocus = null
   let controlsTargetBeforeFocus = null
 
-  const setCameraTarget = (cameraPosition, controlsPosition) => {
+  const setCameraTarget = (cameraPosition, controlsPosition, { immediate = false } = {}) => {
+    if (immediate) {
+      camera.position.copy(cameraPosition)
+      controls.target.copy(controlsPosition)
+      cameraTargetPosition = null
+      controlsTargetPosition = null
+      return
+    }
+
     cameraTargetPosition = cameraPosition.clone()
     controlsTargetPosition = controlsPosition.clone()
   }
