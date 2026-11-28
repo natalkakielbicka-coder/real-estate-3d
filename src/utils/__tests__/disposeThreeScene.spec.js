@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from 'three'
 import { disposeThreeScene } from '../disposeThreeScene'
 
 describe('disposeThreeScene', () => {
@@ -15,5 +16,25 @@ describe('disposeThreeScene', () => {
     expect(controls.dispose).toHaveBeenCalledOnce()
     expect(renderer.dispose).toHaveBeenCalledOnce()
     expect(host.contains(canvas)).toBe(false)
+  })
+
+  it('disposes mesh geometries and both single and array materials', () => {
+    const building = new Group()
+    const geometry = new BoxGeometry()
+    const material = new MeshBasicMaterial()
+    const groundGeometry = new BoxGeometry()
+    const groundMaterials = [new MeshBasicMaterial(), new MeshBasicMaterial()]
+    const ground = new Mesh(groundGeometry, groundMaterials)
+    building.add(new Mesh(geometry, material))
+
+    const disposeSpies = [geometry, material, groundGeometry, ...groundMaterials].map((resource) =>
+      vi.spyOn(resource, 'dispose'),
+    )
+
+    disposeThreeScene({ building, ground })
+
+    for (const dispose of disposeSpies) {
+      expect(dispose).toHaveBeenCalledOnce()
+    }
   })
 })
