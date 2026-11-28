@@ -1,26 +1,32 @@
-const disposeObject3D = (object) => {
+const disposeObject3D = (object, disposeResource) => {
   object?.traverse((child) => {
     if (!child.isMesh) {
       return
     }
 
-    child.geometry?.dispose()
+    disposeResource(child.geometry)
 
     if (Array.isArray(child.material)) {
-      child.material.forEach((material) => {
-        material.dispose()
-      })
-
+      child.material.forEach(disposeResource)
       return
     }
 
-    child.material?.dispose()
+    disposeResource(child.material)
   })
 }
 
 export const disposeThreeScene = ({ building, ground, controls, renderer }) => {
-  disposeObject3D(building)
-  disposeObject3D(ground)
+  const disposedResources = new Set()
+
+  const disposeResource = (resource) => {
+    if (!resource || disposedResources.has(resource)) return
+
+    resource.dispose()
+    disposedResources.add(resource)
+  }
+
+  disposeObject3D(building, disposeResource)
+  disposeObject3D(ground, disposeResource)
 
   controls?.dispose()
 
