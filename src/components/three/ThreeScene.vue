@@ -125,6 +125,7 @@ const initScene = () => {
     controls,
     animationSpeed: cameraConfig.animationSpeed,
     animationThreshold: cameraConfig.animationThreshold,
+    immediateByDefault: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
   })
 
   setCameraTarget = cameraAnimation.setCameraTarget

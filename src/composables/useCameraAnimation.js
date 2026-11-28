@@ -1,10 +1,20 @@
-export const useCameraAnimation = ({ camera, controls, animationSpeed, animationThreshold }) => {
+export const useCameraAnimation = ({
+  camera,
+  controls,
+  animationSpeed,
+  animationThreshold,
+  immediateByDefault = false,
+}) => {
   let cameraTargetPosition = null
   let controlsTargetPosition = null
   let cameraPositionBeforeFocus = null
   let controlsTargetBeforeFocus = null
 
-  const setCameraTarget = (cameraPosition, controlsPosition, { immediate = false } = {}) => {
+  const setCameraTarget = (
+    cameraPosition,
+    controlsPosition,
+    { immediate = immediateByDefault } = {},
+  ) => {
     if (immediate) {
       camera.position.copy(cameraPosition)
       controls.target.copy(controlsPosition)
