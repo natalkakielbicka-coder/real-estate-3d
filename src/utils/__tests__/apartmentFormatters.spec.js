@@ -33,7 +33,15 @@ describe('apartmentFormatters', () => {
   })
 
   describe('formatPrice', () => {
+    it.each([null, undefined, NaN, Infinity, -Infinity])(
+      'returns a placeholder for an unavailable price (%s)',
+      (price) => {
+        expect(formatPrice(price)).toBe('—')
+      },
+    )
+
     it.each([
+      [0, '0 zł'],
       [450_000, '450 000 zł'],
       [450_000.49, '450 000 zł'],
       [450_000.5, '450 001 zł'],
