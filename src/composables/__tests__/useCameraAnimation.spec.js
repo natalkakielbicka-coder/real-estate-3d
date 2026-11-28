@@ -74,4 +74,36 @@ describe('useCameraAnimation', () => {
     expect(camera.position.toArray()).toEqual([1, 0, 0])
     expect(controls.target.toArray()).toEqual([0, 1, 0])
   })
+
+  it('restores the camera position and controls target saved before focusing', () => {
+    const camera = new PerspectiveCamera()
+    camera.position.set(6, 5, 8)
+    const controls = { target: new Vector3(0, 1.5, 0) }
+
+    const {
+      setCameraTarget,
+      updateCameraAnimation,
+      saveCurrentCameraPosition,
+      restorePreviousCameraPosition,
+    } = useCameraAnimation({
+      camera,
+      controls,
+      animationSpeed: 1,
+      animationThreshold: 0.02,
+    })
+
+    saveCurrentCameraPosition()
+
+    setCameraTarget(new Vector3(2, 3, 4), new Vector3(1, 2, 1))
+    updateCameraAnimation()
+
+    expect(camera.position.toArray()).toEqual([2, 3, 4])
+    expect(controls.target.toArray()).toEqual([1, 2, 1])
+
+    restorePreviousCameraPosition()
+    updateCameraAnimation()
+
+    expect(camera.position.toArray()).toEqual([6, 5, 8])
+    expect(controls.target.toArray()).toEqual([0, 1.5, 0])
+  })
 })
