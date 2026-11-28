@@ -26,4 +26,28 @@ describe('useCameraAnimation', () => {
     expect(camera.position.toArray()).toEqual([2, 3, 4])
     expect(controls.target.toArray()).toEqual([1, 2, 3])
   })
+
+  it('settles both vectors at their exact targets once both are within the threshold', () => {
+    const camera = new PerspectiveCamera()
+    const controls = { target: new Vector3() }
+    const { setCameraTarget, updateCameraAnimation } = useCameraAnimation({
+      camera,
+      controls,
+      animationSpeed: 0.5,
+      animationThreshold: 0.3,
+    })
+
+    setCameraTarget(new Vector3(1, 0, 0), new Vector3(0, 2, 0))
+
+    updateCameraAnimation()
+    updateCameraAnimation()
+
+    expect(camera.position.toArray()).toEqual([0.75, 0, 0])
+    expect(controls.target.toArray()).toEqual([0, 1.5, 0])
+
+    updateCameraAnimation()
+
+    expect(camera.position.toArray()).toEqual([1, 0, 0])
+    expect(controls.target.toArray()).toEqual([0, 2, 0])
+  })
 })
