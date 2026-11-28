@@ -53,4 +53,16 @@ describe('disposeThreeScene', () => {
     expect(disposeGeometry).toHaveBeenCalledOnce()
     expect(disposeMaterial).toHaveBeenCalledOnce()
   })
+
+  it('skips missing entries and disposes the remaining materials', () => {
+    const material = new MeshBasicMaterial()
+    const disposeMaterial = vi.spyOn(material, 'dispose')
+    const ground = new Mesh(new BoxGeometry(), [null, undefined, material])
+    const controls = { dispose: vi.fn() }
+
+    disposeThreeScene({ ground, controls })
+
+    expect(disposeMaterial).toHaveBeenCalledOnce()
+    expect(controls.dispose).toHaveBeenCalledOnce()
+  })
 })
