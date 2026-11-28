@@ -31,7 +31,7 @@ export const getApartmentsCountLabel = (count) => {
   return `${count} mieszkań`
 }
 
-export const formatPrice = (price) => priceFormatter.format(price)
+export const formatPrice = (price) => (Number.isFinite(price) ? priceFormatter.format(price) : '—')
 
 export const formatFloorLabel = (floorNumber) => {
   return floorNumber === 0 ? 'Parter' : `Piętro ${floorNumber}`
