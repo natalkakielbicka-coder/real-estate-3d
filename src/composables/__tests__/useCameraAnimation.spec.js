@@ -136,4 +136,30 @@ describe('useCameraAnimation', () => {
     expect(camera.position.toArray()).toEqual([2, 3, 4])
     expect(controls.target.toArray()).toEqual([1, 2, 1])
   })
+
+  it('replaces an active animation with an immediate camera transition', () => {
+    const camera = new PerspectiveCamera()
+    const controls = { target: new Vector3() }
+    const { setCameraTarget, updateCameraAnimation } = useCameraAnimation({
+      camera,
+      controls,
+      animationSpeed: 0.5,
+      animationThreshold: 0.02,
+    })
+
+    setCameraTarget(new Vector3(8, 0, 0), new Vector3(0, 8, 0))
+    updateCameraAnimation()
+
+    const cameraTarget = new Vector3(2, 3, 4)
+    const controlsTarget = new Vector3(1, 2, 1)
+    setCameraTarget(cameraTarget, controlsTarget, { immediate: true })
+
+    expect(camera.position.toArray()).toEqual([2, 3, 4])
+    expect(controls.target.toArray()).toEqual([1, 2, 1])
+
+    updateCameraAnimation()
+
+    expect(camera.position.toArray()).toEqual([2, 3, 4])
+    expect(controls.target.toArray()).toEqual([1, 2, 1])
+  })
 })
