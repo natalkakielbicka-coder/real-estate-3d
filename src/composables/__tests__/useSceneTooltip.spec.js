@@ -124,4 +124,18 @@ describe('useSceneTooltip floor availability', () => {
 
     expect(tooltip.value.floor).toBe(expected)
   })
+
+  describe('useSceneTooltip position', () => {
+    it('positions the tooltip relative to the scene container and updates it on pointer movement', () => {
+      const { tooltip, showTooltip } = useSceneTooltip()
+      const floor = { userData: { type: 'floor', floorNumber: 1, apartments: [] } }
+      const rect = { left: 40, top: 25 }
+
+      showTooltip(floor, { clientX: 180, clientY: 100 }, rect)
+      expect(tooltip.value).toMatchObject({ x: 68, y: 75 })
+
+      showTooltip(floor, { clientX: 200, clientY: 90 }, rect)
+      expect(tooltip.value).toMatchObject({ x: 88, y: 65 })
+    })
+  })
 })
