@@ -92,4 +92,17 @@ describe('useSceneTooltip floor availability', () => {
       })
     })
   })
+
+  it('hides the previous tooltip when given an unsupported object', () => {
+    const { tooltip, showTooltip } = useSceneTooltip()
+    const event = { clientX: 100, clientY: 80 }
+    const rect = { left: 0, top: 0 }
+    const floor = { userData: { type: 'floor', floorNumber: 1, apartments: [] } }
+
+    showTooltip(floor, event, rect)
+    expect(tooltip.value.visible).toBe(true)
+
+    showTooltip({ userData: { type: 'roof' } }, event, rect)
+    expect(tooltip.value.visible).toBe(false)
+  })
 })
