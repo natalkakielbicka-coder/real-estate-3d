@@ -14,7 +14,7 @@ describe('removeApartmentPreview', () => {
     apartmentPreview.add(new Mesh(geometry, material))
     building.add(apartmentPreview)
 
-    removeApartmentPreview({ apartmentPreview, building })
+    removeApartmentPreview({ apartmentPreview })
 
     expect(apartmentPreview.parent).toBeNull()
     expect(building.children).not.toContain(apartmentPreview)
@@ -33,7 +33,7 @@ describe('removeApartmentPreview', () => {
     apartmentPreview.add(new Mesh(geometry, material), new Mesh(geometry, material))
     building.add(apartmentPreview)
 
-    removeApartmentPreview({ apartmentPreview, building })
+    removeApartmentPreview({ apartmentPreview })
 
     expect(disposeGeometry).toHaveBeenCalledOnce()
     expect(disposeMaterial).toHaveBeenCalledOnce()
@@ -48,7 +48,7 @@ describe('removeApartmentPreview', () => {
     apartmentPreview.add(new Mesh(new BoxGeometry(), [null, material]))
     building.add(apartmentPreview)
 
-    removeApartmentPreview({ apartmentPreview, building })
+    removeApartmentPreview({ apartmentPreview })
 
     expect(disposeMaterial).toHaveBeenCalledOnce()
     expect(apartmentPreview.parent).toBeNull()

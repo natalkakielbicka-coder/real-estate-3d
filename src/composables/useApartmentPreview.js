@@ -20,10 +20,7 @@ export const useApartmentPreview = ({
       apartmentPreviewFloor.visible = true
     }
 
-    removeApartmentPreview({
-      apartmentPreview,
-      building: getBuilding(),
-    })
+    removeApartmentPreview({ apartmentPreview })
 
     apartmentPreview = null
     apartmentPreviewFloor = null

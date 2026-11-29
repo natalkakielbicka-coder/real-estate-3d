@@ -1,11 +1,10 @@
 import { disposeMeshResources } from './disposeMeshResources'
 
-export const removeApartmentPreview = ({ apartmentPreview, building }) => {
+export const removeApartmentPreview = ({ apartmentPreview }) => {
   if (!apartmentPreview) {
     return
   }
 
   disposeMeshResources(apartmentPreview)
-
-  building.remove(apartmentPreview)
+  apartmentPreview.removeFromParent()
 }
