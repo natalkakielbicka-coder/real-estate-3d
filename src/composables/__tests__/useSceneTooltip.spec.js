@@ -105,4 +105,23 @@ describe('useSceneTooltip floor availability', () => {
     showTooltip({ userData: { type: 'roof' } }, event, rect)
     expect(tooltip.value.visible).toBe(false)
   })
+
+  it.each([
+    { floorNumber: undefined, selectedFloor: undefined, expected: '—' },
+    {
+      floorNumber: undefined,
+      selectedFloor: { userData: { floorNumber: 2 } },
+      expected: 'Piętro 2',
+    },
+    { floorNumber: 0, selectedFloor: { userData: { floorNumber: 2 } }, expected: 'Parter' },
+  ])('shows $expected as the apartment floor label', ({ floorNumber, selectedFloor, expected }) => {
+    const { tooltip, showTooltip } = useSceneTooltip()
+    const apartment = {
+      userData: { type: 'apartment', floorNumber, area: 38, rooms: 1, price: 475_000 },
+    }
+
+    showTooltip(apartment, { clientX: 100, clientY: 80 }, { left: 0, top: 0 }, selectedFloor)
+
+    expect(tooltip.value.floor).toBe(expected)
+  })
 })
