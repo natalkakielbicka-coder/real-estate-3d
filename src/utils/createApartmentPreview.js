@@ -7,6 +7,7 @@ export const createApartmentPreview = ({
   floorHeight,
   apartmentStatuses,
   startY = floor.position.y,
+  immediate = false,
 }) => {
   const apartments = floor.userData.apartments
 
@@ -46,9 +47,12 @@ export const createApartmentPreview = ({
 
     const targetZ = -buildingDepth / 2 + gap + apartmentDepth / 2 + row * (apartmentDepth + gap)
 
-    apartmentMesh.position.set(0, startY, 0)
-
-    apartmentMesh.scale.set(0.82, 0.82, 0.82)
+    if (immediate) {
+      apartmentMesh.position.set(targetX, floor.position.y, targetZ)
+    } else {
+      apartmentMesh.position.set(0, startY, 0)
+      apartmentMesh.scale.setScalar(0.82)
+    }
 
     apartmentMesh.userData = {
       type: 'apartment',
@@ -59,8 +63,8 @@ export const createApartmentPreview = ({
       baseY: floor.position.y,
       startY,
       targetY: floor.position.y,
-      animationProgress: 0,
-      animationDelay: index * 0.06,
+      animationProgress: immediate ? 1 : 0,
+      animationDelay: immediate ? 0 : index * 0.06,
     }
 
     preview.add(apartmentMesh)
