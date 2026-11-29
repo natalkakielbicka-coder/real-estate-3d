@@ -53,6 +53,7 @@ export const createApartmentPreview = ({
     apartmentMesh.userData = {
       type: 'apartment',
       ...apartment,
+      floorNumber: floor.userData.floorNumber,
       targetX,
       targetZ,
       baseY: floor.position.y,
