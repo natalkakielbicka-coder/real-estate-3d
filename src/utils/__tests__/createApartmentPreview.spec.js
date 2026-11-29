@@ -39,4 +39,34 @@ describe('createApartmentPreview', () => {
       })
     },
   )
+
+  it('places all apartments at their final positions and scale in immediate mode', () => {
+    const floor = new Group()
+    floor.position.y = 2
+    floor.userData.apartments = [
+      { id: 'A-2-1', status: 'available' },
+      { id: 'A-2-2', status: 'reserved' },
+    ]
+
+    const preview = createApartmentPreview({
+      floor,
+      buildingWidth: 3.6,
+      buildingDepth: 2.4,
+      floorHeight: 0.7,
+      apartmentStatuses: {},
+      startY: 0,
+      immediate: true,
+    })
+
+    expect(preview.children).toHaveLength(2)
+
+    for (const mesh of preview.children) {
+      const { targetX, targetZ, animationProgress, animationDelay } = mesh.userData
+
+      expect(mesh.position.toArray()).toEqual([targetX, 2, targetZ])
+      expect(mesh.scale.toArray()).toEqual([1, 1, 1])
+      expect(animationProgress).toBe(1)
+      expect(animationDelay).toBe(0)
+    }
+  })
 })
