@@ -38,4 +38,19 @@ describe('removeApartmentPreview', () => {
     expect(disposeGeometry).toHaveBeenCalledOnce()
     expect(disposeMaterial).toHaveBeenCalledOnce()
   })
+
+  it('skips missing materials when removing a preview', () => {
+    const building = new Group()
+    const apartmentPreview = new Group()
+    const material = new MeshBasicMaterial()
+    const disposeMaterial = vi.spyOn(material, 'dispose')
+
+    apartmentPreview.add(new Mesh(new BoxGeometry(), [null, material]))
+    building.add(apartmentPreview)
+
+    removeApartmentPreview({ apartmentPreview, building })
+
+    expect(disposeMaterial).toHaveBeenCalledOnce()
+    expect(apartmentPreview.parent).toBeNull()
+  })
 })
