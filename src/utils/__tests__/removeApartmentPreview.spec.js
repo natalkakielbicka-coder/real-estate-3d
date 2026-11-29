@@ -53,4 +53,19 @@ describe('removeApartmentPreview', () => {
     expect(disposeMaterial).toHaveBeenCalledOnce()
     expect(apartmentPreview.parent).toBeNull()
   })
+
+  it('disposes resources of a preview that is already detached', () => {
+    const apartmentPreview = new Group()
+    const geometry = new BoxGeometry()
+    const material = new MeshBasicMaterial()
+    const disposeGeometry = vi.spyOn(geometry, 'dispose')
+    const disposeMaterial = vi.spyOn(material, 'dispose')
+    apartmentPreview.add(new Mesh(geometry, material))
+
+    removeApartmentPreview({ apartmentPreview })
+
+    expect(apartmentPreview.parent).toBeNull()
+    expect(disposeGeometry).toHaveBeenCalledOnce()
+    expect(disposeMaterial).toHaveBeenCalledOnce()
+  })
 })
