@@ -35,6 +35,9 @@ const {
   building: buildingConfig,
 } = sceneConfig
 
+const prefersReducedMotion =
+  globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+
 let scene
 let camera
 let renderer
@@ -67,6 +70,7 @@ const { updateApartmentsSelection, setSearchMatches, clearSearchMatches, findApa
 
 const apartmentPreviewComposable = useApartmentPreview({
   buildingConfig,
+  prefersReducedMotion,
   apartmentStatuses,
   getBuilding: () => building,
   clearHoveredApartment,

@@ -3,6 +3,7 @@ import { removeApartmentPreview } from '../utils/removeApartmentPreview'
 
 export const useApartmentPreview = ({
   buildingConfig,
+  prefersReducedMotion = false,
   apartmentStatuses,
   getBuilding,
   clearHoveredApartment,
@@ -42,6 +43,7 @@ export const useApartmentPreview = ({
       floorHeight: buildingConfig.floorHeight,
       apartmentStatuses,
       startY,
+      immediate: prefersReducedMotion,
     })
 
     apartmentPreviewFloor = floor
