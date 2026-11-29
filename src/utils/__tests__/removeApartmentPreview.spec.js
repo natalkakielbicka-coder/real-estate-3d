@@ -21,4 +21,21 @@ describe('removeApartmentPreview', () => {
     expect(disposeGeometry).toHaveBeenCalledOnce()
     expect(disposeMaterial).toHaveBeenCalledOnce()
   })
+
+  it('disposes geometry and material shared by preview meshes only once', () => {
+    const building = new Group()
+    const apartmentPreview = new Group()
+    const geometry = new BoxGeometry()
+    const material = new MeshBasicMaterial()
+    const disposeGeometry = vi.spyOn(geometry, 'dispose')
+    const disposeMaterial = vi.spyOn(material, 'dispose')
+
+    apartmentPreview.add(new Mesh(geometry, material), new Mesh(geometry, material))
+    building.add(apartmentPreview)
+
+    removeApartmentPreview({ apartmentPreview, building })
+
+    expect(disposeGeometry).toHaveBeenCalledOnce()
+    expect(disposeMaterial).toHaveBeenCalledOnce()
+  })
 })
