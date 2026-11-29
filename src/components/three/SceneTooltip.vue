@@ -1,4 +1,6 @@
 <script setup>
+import { getRoomsLabel } from '../../utils/apartmentFormatters'
+
 defineProps({
   tooltip: {
     type: Object,
@@ -37,7 +39,7 @@ defineProps({
       </span>
 
       <span>
-        Pokoje <strong>{{ tooltip.rooms }}</strong>
+        <strong>{{ getRoomsLabel(tooltip.rooms) }}</strong>
       </span>
 
       <span>
