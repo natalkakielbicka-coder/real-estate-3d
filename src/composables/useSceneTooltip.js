@@ -37,9 +37,8 @@ export const useSceneTooltip = () => {
       tooltip.value.title = object.userData.number
       tooltip.value.status = object.userData.status
       tooltip.value.area = `${object.userData.area} m²`
-      tooltip.value.floor = formatFloorLabel(
-        object.userData.floorNumber ?? selectedFloor?.userData.floorNumber,
-      )
+      const floorNumber = object.userData.floorNumber ?? selectedFloor?.userData?.floorNumber
+      tooltip.value.floor = floorNumber == null ? '—' : formatFloorLabel(floorNumber)
 
       tooltip.value.rooms = object.userData.rooms
       tooltip.value.price = formatPrice(object.userData.price)
