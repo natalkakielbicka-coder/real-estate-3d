@@ -22,10 +22,17 @@ export const useSceneTooltip = () => {
   }
 
   const showTooltip = (object, event, rect, selectedFloor) => {
+    const type = object?.userData?.type
+
+    if (type !== 'apartment' && type !== 'floor') {
+      hideTooltip()
+      return
+    }
+
     tooltip.value.x = event.clientX - rect.left - 72
     tooltip.value.y = event.clientY - rect.top
 
-    if (object.userData.type === 'apartment') {
+    if (type === 'apartment') {
       tooltip.value.type = 'apartment'
       tooltip.value.title = object.userData.number
       tooltip.value.status = object.userData.status
@@ -38,7 +45,7 @@ export const useSceneTooltip = () => {
       tooltip.value.price = formatPrice(object.userData.price)
     }
 
-    if (object.userData.type === 'floor') {
+    if (type === 'floor') {
       const { apartments, floorNumber } = object.userData
       const availableCount = getAvailableApartments(apartments).length
 
