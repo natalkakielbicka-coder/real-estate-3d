@@ -94,7 +94,7 @@ const {
   handlePointerDown,
   handlePointerMove: trackPointerMove,
   handlePointerUp,
-  handlePointerCancel,
+  handlePointerCancel: cancelPointerDrag,
   consumePointerDrag,
 } = usePointerDrag({
   dragThreshold: interaction.dragThreshold,
@@ -275,6 +275,11 @@ const clearSceneHover = () => {
   hideTooltip()
 
   renderer.domElement.style.cursor = 'default'
+}
+
+const handlePointerCancel = () => {
+  cancelPointerDrag()
+  clearSceneHover()
 }
 
 const handlePointerMove = (event) => {
