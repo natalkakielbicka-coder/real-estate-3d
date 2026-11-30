@@ -18,4 +18,18 @@ describe('useSceneHover', () => {
     expect(firstFloor.material.emissive.getHex()).toBe(0x000000)
     expect(secondFloor.material.emissive.getHex()).toBe(0x435047)
   })
+
+  it('preserves the selected floor highlight when hover is cleared', () => {
+    const floor = { material: { emissive: new Color(0x000000) } }
+    const { setHoveredFloor, clearHoveredFloor } = useSceneHover({
+      getSelectedFloor: () => floor,
+      getSelectedApartment: () => null,
+    })
+
+    setHoveredFloor(floor)
+    expect(floor.material.emissive.getHex()).toBe(0x75624a)
+
+    clearHoveredFloor()
+    expect(floor.material.emissive.getHex()).toBe(0x75624a)
+  })
 })
