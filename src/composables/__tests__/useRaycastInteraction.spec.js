@@ -49,6 +49,27 @@ describe('useRaycastInteraction', () => {
     )
   })
 
+  it('finds an off-center apartment in an offset scene', () => {
+    const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 10)
+    camera.position.z = 5
+    camera.updateMatrixWorld()
+
+    const apartment = new Mesh(new BoxGeometry(0.2, 0.2, 0.2), new MeshBasicMaterial())
+    apartment.userData.type = 'apartment'
+    apartment.position.set(0.5, 0.5, 0)
+    apartment.updateMatrixWorld()
+
+    const { getInteractiveIntersection } = useRaycastInteraction({
+      sceneContainer: { value: { getBoundingClientRect: () => rect } },
+      camera,
+      building: { children: [apartment] },
+    })
+
+    const { intersection } = getInteractiveIntersection({ clientX: 95, clientY: 55 })
+
+    expect(intersection?.object).toBe(apartment)
+  })
+
   it('finds the visible floor behind an apartment in a hidden group', () => {
     const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 10)
     camera.position.z = 5
