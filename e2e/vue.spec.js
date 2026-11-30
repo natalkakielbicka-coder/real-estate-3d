@@ -11,7 +11,9 @@ test('renders the 3D scene canvas', async ({ page }) => {
   await expect(canvas).toHaveCount(1)
 })
 
-test('hides the floor tooltip when the pointer leaves the canvas', async ({ page }) => {
+test('hides and restores the floor tooltip when the pointer leaves and returns to the canvas', async ({
+  page,
+}) => {
   await page.goto('/')
 
   const scene = page.locator('.three-scene')
@@ -23,17 +25,27 @@ test('hides the floor tooltip when the pointer leaves the canvas', async ({ page
   const bounds = await canvas.boundingBox()
   if (!bounds) throw new Error('The scene canvas has no bounding box')
 
-  // Sprawdź kilka punktów na środku sceny, aż kursor trafi na piętro.
+  const hoverX = bounds.x + bounds.width / 2
+  let hoverY
+
   for (const y of [0.5, 0.4, 0.6, 0.3, 0.7]) {
-    await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height * y)
+    const pointerY = bounds.y + bounds.height * y
+    await page.mouse.move(hoverX, pointerY)
 
     if (await tooltip.isVisible()) {
+      hoverY = pointerY
       break
     }
   }
 
+  if (hoverY === undefined) throw new Error('The pointer did not hit a floor')
+
   await expect(tooltip).toContainText('dostępnych')
 
-  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y - 8)
+  await page.mouse.move(hoverX, bounds.y - 8)
   await expect(tooltip).toBeHidden()
+
+  await page.mouse.move(hoverX, hoverY)
+  await expect(tooltip).toBeVisible()
+  await expect(tooltip).toContainText('dostępnych')
 })
