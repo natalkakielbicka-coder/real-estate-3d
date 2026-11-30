@@ -6,6 +6,11 @@ export const useRaycastInteraction = ({ sceneContainer, camera, building }) => {
 
   const getInteractiveIntersection = (event) => {
     const container = sceneContainer.value
+
+    if (!container) {
+      return { intersection: undefined, rect: undefined }
+    }
+
     const rect = container.getBoundingClientRect()
 
     const x = event.clientX - rect.left
