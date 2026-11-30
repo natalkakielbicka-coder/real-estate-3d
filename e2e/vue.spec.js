@@ -34,6 +34,6 @@ test('hides the floor tooltip when the pointer leaves the canvas', async ({ page
 
   await expect(tooltip).toContainText('dostępnych')
 
-  await canvas.dispatchEvent('pointerleave')
+  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y - 8)
   await expect(tooltip).toBeHidden()
 })
