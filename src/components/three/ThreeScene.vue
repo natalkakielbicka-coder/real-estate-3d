@@ -286,12 +286,7 @@ const handlePointerMove = (event) => {
   const { intersection: interactiveIntersection, rect } = getInteractiveIntersection(event)
 
   if (!interactiveIntersection) {
-    clearHoveredFloor()
-    clearHoveredApartment()
-    hideTooltip()
-
-    renderer.domElement.style.cursor = 'default'
-
+    clearSceneHover()
     return
   }
 
