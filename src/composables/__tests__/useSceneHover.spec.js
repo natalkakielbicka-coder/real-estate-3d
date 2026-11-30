@@ -32,4 +32,23 @@ describe('useSceneHover', () => {
     clearHoveredFloor()
     expect(floor.material.emissive.getHex()).toBe(0x75624a)
   })
+
+  it('moves the hover highlight from one unselected apartment to another', () => {
+    const firstApartment = { material: { emissive: new Color(0x000000), emissiveIntensity: 0 } }
+    const secondApartment = { material: { emissive: new Color(0x000000), emissiveIntensity: 0 } }
+    const { setHoveredApartment } = useSceneHover({
+      getSelectedFloor: () => null,
+      getSelectedApartment: () => null,
+    })
+
+    setHoveredApartment(firstApartment)
+    expect(firstApartment.material.emissive.getHex()).toBe(0x303630)
+    expect(firstApartment.material.emissiveIntensity).toBe(0.8)
+
+    setHoveredApartment(secondApartment)
+    expect(firstApartment.material.emissive.getHex()).toBe(0x000000)
+    expect(firstApartment.material.emissiveIntensity).toBe(0)
+    expect(secondApartment.material.emissive.getHex()).toBe(0x303630)
+    expect(secondApartment.material.emissiveIntensity).toBe(0.8)
+  })
 })
