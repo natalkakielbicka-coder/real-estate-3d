@@ -81,4 +81,15 @@ describe('useRaycastInteraction', () => {
 
     expect(getInteractiveIntersection(event).intersection?.object).toBe(floor)
   })
+
+  it('skips raycasting when the scene container is missing', () => {
+    const { getInteractiveIntersection } = useRaycastInteraction({
+      sceneContainer: { value: null },
+    })
+
+    expect(getInteractiveIntersection({ clientX: 70, clientY: 80 })).toStrictEqual({
+      intersection: undefined,
+      rect: undefined,
+    })
+  })
 })
