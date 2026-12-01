@@ -161,6 +161,23 @@ describe('Presentation3DView floor plan dialog', () => {
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
   })
 
+  it('restores body scrolling when the view unmounts with an open floor plan', async () => {
+    const originalOverflow = document.body.style.overflow
+    document.body.style.overflow = 'auto'
+
+    try {
+      const { wrapper } = await openFloorPlan()
+      expect(wrapper.get('[role="dialog"]').exists()).toBe(true)
+      expect(document.body.style.overflow).toBe('hidden')
+
+      wrapper.unmount()
+
+      expect(document.body.style.overflow).toBe('auto')
+    } finally {
+      document.body.style.overflow = originalOverflow
+    }
+  })
+
   it('restores the previous body overflow after closing the floor plan', async () => {
     const originalOverflow = document.body.style.overflow
     document.body.style.overflow = 'auto'
