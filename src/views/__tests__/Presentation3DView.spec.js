@@ -137,6 +137,17 @@ describe('Presentation3DView floor plan dialog', () => {
     expect(document.activeElement).toBe(trigger.element)
   })
 
+  it('closes the floor plan and restores focus when the backdrop is clicked', async () => {
+    const { wrapper, trigger } = await openFloorPlan()
+    const backdrop = wrapper.get('.floor-plan-modal__backdrop')
+
+    await backdrop.trigger('click')
+    await wrapper.vm.$nextTick()
+
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+    expect(document.activeElement).toBe(trigger.element)
+  })
+
   it('restores the previous body overflow after closing the floor plan', async () => {
     const originalOverflow = document.body.style.overflow
     document.body.style.overflow = 'auto'
