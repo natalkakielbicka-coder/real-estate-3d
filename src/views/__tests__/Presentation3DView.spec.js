@@ -148,6 +148,19 @@ describe('Presentation3DView floor plan dialog', () => {
     expect(document.activeElement).toBe(trigger.element)
   })
 
+  it('closes the floor plan when the selected apartment changes', async () => {
+    const { wrapper } = await openFloorPlan()
+    const scene = wrapper.getComponent(ThreeScene)
+    const nextApartment = { id: 'b', number: 'A-2', area: 52, floorPlanType: 'studio' }
+
+    expect(wrapper.get('[role="dialog"] h2').text()).toBe('Mieszkanie A-1')
+
+    scene.vm.$emit('apartment-selected', nextApartment)
+    await wrapper.vm.$nextTick()
+
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+  })
+
   it('restores the previous body overflow after closing the floor plan', async () => {
     const originalOverflow = document.body.style.overflow
     document.body.style.overflow = 'auto'
