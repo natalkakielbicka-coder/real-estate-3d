@@ -62,3 +62,18 @@ test('opens the apartment floor plan with Enter', async ({ page }) => {
   await expect(dialog).toBeVisible()
   await expect(dialog.getByRole('button', { name: 'Zamknij rzut mieszkania' })).toBeFocused()
 })
+
+test('closes the apartment floor plan with Escape and restores focus', async ({ page }) => {
+  await page.goto('/?floor=0&apartment=A-0-1')
+
+  const openButton = page.getByRole('button', { name: /Zobacz rzut 2D/ })
+  await openButton.click()
+
+  const dialog = page.getByRole('dialog', { name: 'Mieszkanie 0.1' })
+  await expect(dialog.getByRole('button', { name: 'Zamknij rzut mieszkania' })).toBeFocused()
+
+  await page.keyboard.press('Escape')
+
+  await expect(dialog).toBeHidden()
+  await expect(openButton).toBeFocused()
+})
