@@ -106,7 +106,7 @@ const handleFloorPlanKeydown = (event) => {
   if (event.shiftKey && (active === first || active === dialog)) {
     event.preventDefault()
     last.focus()
-  } else if (!event.shiftKey && active === last) {
+  } else if (!event.shiftKey && (active === last || active === dialog)) {
     event.preventDefault()
     first.focus()
   }
