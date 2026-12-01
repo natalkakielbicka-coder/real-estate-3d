@@ -1,3 +1,4 @@
+import { toRaw } from 'vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { enableAutoUnmount, shallowMount } from '@vue/test-utils'
 import ThreeScene from '../../components/three/ThreeScene.vue'
@@ -9,7 +10,7 @@ vi.mock('@/composables/usePresentationQuerySync', () => ({
 
 enableAutoUnmount(afterEach)
 
-const openFloorPlan = async () => {
+const openFloorPlan = async (beforeOpen) => {
   const wrapper = shallowMount(Presentation3DView, {
     attachTo: document.body,
     global: {
@@ -29,6 +30,7 @@ const openFloorPlan = async () => {
   scene.vm.$emit('apartment-selected', apartment)
   await wrapper.vm.$nextTick()
 
+  beforeOpen?.(wrapper)
   const trigger = wrapper.get('button')
   trigger.element.focus()
   await trigger.trigger('click')
@@ -53,6 +55,20 @@ describe('Presentation3DView floor plan dialog', () => {
     const closeButton = wrapper.get('[aria-label="Zamknij rzut mieszkania"]')
 
     expect(document.activeElement).toBe(closeButton.element)
+  })
+
+  it('focuses the dialog when the close button ref is unavailable', async () => {
+    let closeButtonValue
+    try {
+      const { wrapper } = await openFloorPlan((view) => {
+        const { floorPlanCloseButton } = toRaw(view.vm.$.setupState)
+        closeButtonValue = vi.spyOn(floorPlanCloseButton, 'value', 'get').mockReturnValue(null)
+      })
+
+      expect(document.activeElement).toBe(wrapper.get('[role="dialog"]').element)
+    } finally {
+      closeButtonValue?.mockRestore()
+    }
   })
 
   it('moves focus from the dialog to its first focusable control on Tab', async () => {
