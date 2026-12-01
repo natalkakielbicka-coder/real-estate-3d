@@ -49,3 +49,16 @@ test('hides and restores the floor tooltip when the pointer leaves and returns t
   await expect(tooltip).toBeVisible()
   await expect(tooltip).toContainText('dostępnych')
 })
+
+test('opens the apartment floor plan with Enter', async ({ page }) => {
+  await page.goto('/?floor=0&apartment=A-0-1')
+
+  const openButton = page.getByRole('button', { name: /Zobacz rzut 2D/ })
+  await openButton.focus()
+  await expect(openButton).toBeFocused()
+  await page.keyboard.press('Enter')
+
+  const dialog = page.getByRole('dialog', { name: 'Mieszkanie 0.1' })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'Zamknij rzut mieszkania' })).toBeFocused()
+})
