@@ -55,6 +55,22 @@ describe('Presentation3DView floor plan dialog', () => {
     expect(document.activeElement).toBe(closeButton.element)
   })
 
+  it('moves focus from the dialog to its first focusable control on Tab', async () => {
+    const { wrapper } = await openFloorPlan()
+    const dialog = wrapper.get('[role="dialog"]')
+    const closeButton = dialog.get('[aria-label="Zamknij rzut mieszkania"]')
+
+    // jsdom does not calculate layout.
+    vi.spyOn(closeButton.element, 'getClientRects').mockReturnValue([{}])
+
+    dialog.element.focus()
+    expect(document.activeElement).toBe(dialog.element)
+
+    await dialog.trigger('keydown', { key: 'Tab' })
+
+    expect(document.activeElement).toBe(closeButton.element)
+  })
+
   it('restores focus to the opener after closing the floor plan with Escape', async () => {
     const { wrapper, trigger } = await openFloorPlan()
     const closeButton = wrapper.get('[aria-label="Zamknij rzut mieszkania"]')
