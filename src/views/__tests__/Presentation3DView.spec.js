@@ -91,6 +91,25 @@ describe('Presentation3DView floor plan dialog', () => {
     expect(document.activeElement).toBe(closeButton.element)
   })
 
+  it('wraps focus from the first control to the last on Shift+Tab', async () => {
+    const { wrapper } = await openFloorPlan()
+    const dialog = wrapper.get('[role="dialog"]')
+    const closeButton = dialog.get('[aria-label="Zamknij rzut mieszkania"]')
+    const lastButton = document.createElement('button')
+    lastButton.type = 'button'
+    lastButton.textContent = 'Dodatkowa akcja'
+    dialog.element.append(lastButton)
+
+    vi.spyOn(closeButton.element, 'getClientRects').mockReturnValue([{}])
+    vi.spyOn(lastButton, 'getClientRects').mockReturnValue([{}])
+
+    expect(document.activeElement).toBe(closeButton.element)
+
+    await closeButton.trigger('keydown', { key: 'Tab', shiftKey: true })
+
+    expect(document.activeElement).toBe(lastButton)
+  })
+
   it('restores focus to the opener after closing the floor plan with Escape', async () => {
     const { wrapper, trigger } = await openFloorPlan()
     const closeButton = wrapper.get('[aria-label="Zamknij rzut mieszkania"]')
