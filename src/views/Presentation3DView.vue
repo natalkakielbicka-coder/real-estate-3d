@@ -53,7 +53,8 @@ const openFloorPlan = async () => {
 
   await nextTick()
 
-  floorPlanCloseButton.value?.focus()
+  const focusTarget = floorPlanCloseButton.value ?? floorPlanDialog.value
+  focusTarget?.focus()
 }
 
 const closeFloorPlan = () => {
