@@ -181,3 +181,17 @@ it('shows the formatted PLN price on the apartment search result', async () => {
   expect(firstResult.get('strong').text()).toBe('0.1')
   expect(firstResult.get('.apartment-search__meta').text()).toContain('475\u00a0000\u00a0zł')
 })
+
+it.each([
+  ['30', 'Powierzchnia od'],
+  ['80', 'Powierzchnia do'],
+  ['400000', 'Cena od'],
+  ['800000', 'Cena do'],
+])('names the range input with placeholder %s as %s', async (placeholder, name) => {
+  const wrapper = mount(PresentationApartmentSearch)
+  await wrapper.get('.apartment-search__trigger').trigger('click')
+
+  const input = wrapper.get(`input[type="number"][placeholder="${placeholder}"]`)
+
+  expect(input.attributes('aria-label')).toBe(name)
+})
