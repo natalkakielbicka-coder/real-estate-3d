@@ -61,6 +61,8 @@ export const useApartmentSearch = (apartments) => {
     maxPrice,
     filteredApartments,
     rangeError,
+    areaRangeError,
+    priceRangeError,
     toggleRoom,
     toggleStatus,
     resetFilters,

@@ -195,3 +195,44 @@ it.each([
 
   expect(input.attributes('aria-label')).toBe(name)
 })
+
+it.each([
+  ['Powierzchnia', 'Cena', '80', '30', '90', 'Minimalna powierzchnia'],
+  ['Cena', 'Powierzchnia', '800000', '400000', '900000', 'Minimalna cena'],
+])(
+  'associates an invalid %s range with its error message',
+  async (field, otherField, min, max, correctedMax, message) => {
+    const wrapper = mount(PresentationApartmentSearch)
+    await wrapper.get('.apartment-search__trigger').trigger('click')
+
+    const minInput = wrapper.get(`input[aria-label="${field} od"]`)
+    const maxInput = wrapper.get(`input[aria-label="${field} do"]`)
+
+    await minInput.setValue(min)
+    await maxInput.setValue(max)
+
+    const alert = wrapper.get('[role="alert"]')
+    const errorId = alert.attributes('id')
+    expect(errorId).toBeTruthy()
+    expect(alert.text()).toContain(message)
+
+    for (const input of [minInput, maxInput]) {
+      expect(input.attributes('aria-invalid')).toBe('true')
+      expect(input.attributes('aria-describedby')).toBe(errorId)
+    }
+
+    for (const bound of ['od', 'do']) {
+      const input = wrapper.get(`input[aria-label="${otherField} ${bound}"]`)
+      expect(input.attributes('aria-invalid')).toBeUndefined()
+      expect(input.attributes('aria-describedby')).toBeUndefined()
+    }
+
+    await maxInput.setValue(correctedMax)
+
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+    for (const input of [minInput, maxInput]) {
+      expect(input.attributes('aria-invalid')).toBeUndefined()
+      expect(input.attributes('aria-describedby')).toBeUndefined()
+    }
+  },
+)
