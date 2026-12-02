@@ -303,7 +303,9 @@ onBeforeUnmount(() => {
         </button>
 
         <div v-if="showResults && !rangeError" class="apartment-search__apartments">
-          <span class="apartment-search__apartments-title"> Pasujące mieszkania </span>
+          <span v-if="filteredApartments.length" class="apartment-search__apartments-title">
+            Pasujące mieszkania
+          </span>
 
           <div v-if="filteredApartments.length" class="apartment-search__apartments-list">
             <button
