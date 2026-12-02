@@ -254,3 +254,25 @@ it('submits only matching apartments on Enter with a complete area and price ran
   expect(wrapper.emitted('filter-results')).toEqual([[['A-0-1']]])
   expect(wrapper.get('.apartment-search__apartments').text()).toContain('0.1')
 })
+
+it('shows an empty search state and replaces it with matching apartments', async () => {
+  const wrapper = mount(PresentationApartmentSearch)
+  await wrapper.get('.apartment-search__trigger').trigger('click')
+
+  await wrapper.get('input[aria-label="Powierzchnia do"]').setValue('1')
+  const submit = wrapper.get('.apartment-search__submit')
+  await submit.trigger('click')
+
+  expect(wrapper.get('.apartment-search__empty').text()).toBe(
+    'Brak mieszkań spełniających wybrane kryteria.',
+  )
+  expect(wrapper.find('.apartment-search__apartments-title').exists()).toBe(false)
+  expect(wrapper.find('.apartment-search__apartment').exists()).toBe(false)
+
+  await wrapper.get('.apartment-search__reset').trigger('click')
+  await submit.trigger('click')
+
+  expect(wrapper.find('.apartment-search__empty').exists()).toBe(false)
+  expect(wrapper.get('.apartment-search__apartments-title').text()).toBe('Pasujące mieszkania')
+  expect(wrapper.find('.apartment-search__apartment').exists()).toBe(true)
+})
