@@ -276,3 +276,24 @@ it('shows an empty search state and replaces it with matching apartments', async
   expect(wrapper.get('.apartment-search__apartments-title').text()).toBe('Pasujące mieszkania')
   expect(wrapper.find('.apartment-search__apartment').exists()).toBe(true)
 })
+
+it('emits the selected apartment and closes the search panel', async () => {
+  const wrapper = mount(PresentationApartmentSearch)
+  const trigger = wrapper.get('.apartment-search__trigger')
+  await trigger.trigger('click')
+  await wrapper.get('.apartment-search__submit').trigger('click')
+
+  const result = wrapper
+    .findAll('.apartment-search__apartment')
+    .find((button) => button.get('strong').text() === '0.3')
+  expect(result).toBeDefined()
+
+  await result.trigger('click')
+
+  expect(wrapper.emitted('select-apartment')).toEqual([
+    [expect.objectContaining({ id: 'A-0-3', number: '0.3', floorNumber: 0 })],
+  ])
+  expect(trigger.attributes('aria-expanded')).toBe('false')
+  expect(wrapper.get('.apartment-search__panel').isVisible()).toBe(false)
+  expect(wrapper.find('.apartment-search__apartments').exists()).toBe(false)
+})
