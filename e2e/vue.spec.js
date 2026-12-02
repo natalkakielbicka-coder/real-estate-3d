@@ -88,4 +88,8 @@ test('opens apartment details from search results', async ({ page }) => {
 
   await expect(page.locator('.apartment-details')).toBeVisible()
   await expect(page.locator('.floor-panel__title')).toHaveText('0.3')
+
+  await expect(page).toHaveURL((url) => {
+    return url.searchParams.get('floor') === '0' && url.searchParams.get('apartment') === 'A-0-3'
+  })
 })
