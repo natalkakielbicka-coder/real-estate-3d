@@ -218,6 +218,7 @@ onBeforeUnmount(() => {
                   min="0"
                   step="10000"
                   placeholder="400000"
+                  aria-label="Cena od"
                   @keydown.enter.prevent="handleSubmit"
                 />
 
@@ -235,6 +236,7 @@ onBeforeUnmount(() => {
                   min="0"
                   step="10000"
                   placeholder="800000"
+                  aria-label="Cena do"
                   @keydown.enter.prevent="handleSubmit"
                 />
 
