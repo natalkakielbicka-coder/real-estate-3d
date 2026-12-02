@@ -18,6 +18,7 @@ const showResults = ref(false)
 const searchRef = ref(null)
 const searchTriggerRef = ref(null)
 const searchPanelId = useId()
+const rangeErrorId = `${searchPanelId}-range-error`
 
 const roomOptions = [1, 2, 3, 4]
 const statusOptions = [
@@ -40,6 +41,8 @@ const {
   maxPrice,
   filteredApartments,
   rangeError,
+  areaRangeError,
+  priceRangeError,
   toggleRoom,
   toggleStatus,
   resetFilters: resetSearchFilters,
@@ -178,6 +181,8 @@ onBeforeUnmount(() => {
                   min="0"
                   placeholder="30"
                   aria-label="Powierzchnia od"
+                  :aria-invalid="areaRangeError ? true : undefined"
+                  :aria-describedby="areaRangeError ? rangeErrorId : undefined"
                   @keydown.enter.prevent="handleSubmit"
                 />
 
@@ -195,6 +200,8 @@ onBeforeUnmount(() => {
                   min="0"
                   placeholder="80"
                   aria-label="Powierzchnia do"
+                  :aria-invalid="areaRangeError ? true : undefined"
+                  :aria-describedby="areaRangeError ? rangeErrorId : undefined"
                   @keydown.enter.prevent="handleSubmit"
                 />
 
@@ -219,6 +226,8 @@ onBeforeUnmount(() => {
                   step="10000"
                   placeholder="400000"
                   aria-label="Cena od"
+                  :aria-invalid="!areaRangeError && priceRangeError ? true : undefined"
+                  :aria-describedby="!areaRangeError && priceRangeError ? rangeErrorId : undefined"
                   @keydown.enter.prevent="handleSubmit"
                 />
 
@@ -237,6 +246,8 @@ onBeforeUnmount(() => {
                   step="10000"
                   placeholder="800000"
                   aria-label="Cena do"
+                  :aria-invalid="!areaRangeError && priceRangeError ? true : undefined"
+                  :aria-describedby="!areaRangeError && priceRangeError ? rangeErrorId : undefined"
                   @keydown.enter.prevent="handleSubmit"
                 />
 
@@ -273,7 +284,7 @@ onBeforeUnmount(() => {
           </strong>
         </div>
 
-        <p v-if="rangeError" class="apartment-search__error" role="alert">
+        <p v-if="rangeError" :id="rangeErrorId" class="apartment-search__error" role="alert">
           {{ rangeError }}
         </p>
 

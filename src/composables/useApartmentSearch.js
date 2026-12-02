@@ -29,7 +29,13 @@ export const useApartmentSearch = (apartments) => {
 
   const filteredApartments = computed(() => filterApartments(apartments, filters.value))
 
-  const rangeError = computed(() => getRangeError(filters.value))
+  const areaRangeError = computed(() =>
+    getRangeError({ minArea: minArea.value, maxArea: maxArea.value }),
+  )
+  const priceRangeError = computed(() =>
+    getRangeError({ minPrice: minPrice.value, maxPrice: maxPrice.value }),
+  )
+  const rangeError = computed(() => areaRangeError.value || priceRangeError.value)
 
   const toggleRoom = (rooms) => toggleValue(selectedRooms, rooms)
 
