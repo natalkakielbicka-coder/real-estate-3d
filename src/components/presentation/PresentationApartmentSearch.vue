@@ -177,6 +177,7 @@ onBeforeUnmount(() => {
                   type="number"
                   min="0"
                   placeholder="30"
+                  aria-label="Powierzchnia od"
                   @keydown.enter.prevent="handleSubmit"
                 />
 
@@ -193,6 +194,7 @@ onBeforeUnmount(() => {
                   type="number"
                   min="0"
                   placeholder="80"
+                  aria-label="Powierzchnia do"
                   @keydown.enter.prevent="handleSubmit"
                 />
 
