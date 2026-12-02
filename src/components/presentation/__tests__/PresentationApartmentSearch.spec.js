@@ -236,3 +236,21 @@ it.each([
     }
   },
 )
+
+it('submits only matching apartments on Enter with a complete area and price range', async () => {
+  const wrapper = mount(PresentationApartmentSearch)
+  await wrapper.get('.apartment-search__trigger').trigger('click')
+
+  await wrapper.get('input[aria-label="Powierzchnia od"]').setValue('38')
+  await wrapper.get('input[aria-label="Powierzchnia do"]').setValue('38')
+  await wrapper.get('input[aria-label="Cena od"]').setValue('470000')
+  const maxPrice = wrapper.get('input[aria-label="Cena do"]')
+  await maxPrice.setValue('480000')
+
+  expect(wrapper.emitted('filter-results')).toBeUndefined()
+
+  await maxPrice.trigger('keydown', { key: 'Enter' })
+
+  expect(wrapper.emitted('filter-results')).toEqual([[['A-0-1']]])
+  expect(wrapper.get('.apartment-search__apartments').text()).toContain('0.1')
+})
