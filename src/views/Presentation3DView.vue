@@ -250,7 +250,7 @@ usePresentationQuerySync({
   right: 28px;
   bottom: 24px;
   left: 28px;
-  z-index: 10;
+  z-index: 13;
   overflow: visible;
   border: 1px solid #e4e0d7;
   border-radius: 18px;

@@ -77,3 +77,15 @@ test('closes the apartment floor plan with Escape and restores focus', async ({ 
   await expect(dialog).toBeHidden()
   await expect(openButton).toBeFocused()
 })
+
+test('opens apartment details from search results', async ({ page }) => {
+  await page.goto('/')
+
+  const search = page.locator('.apartment-search')
+  await search.getByRole('button', { name: /Znajdź mieszkanie/ }).click()
+  await search.getByRole('button', { name: /Pokaż mieszkania/ }).click()
+  await search.getByRole('button', { name: /^0\.3\s/ }).click()
+
+  await expect(page.locator('.apartment-details')).toBeVisible()
+  await expect(page.locator('.floor-panel__title')).toHaveText('0.3')
+})
