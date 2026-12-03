@@ -117,3 +117,18 @@ test('keeps a favorite selected when opening apartment details', async ({ page }
     'true',
   )
 })
+
+test('restores an apartment favorite after reloading the page', async ({ page }) => {
+  await page.goto('/?floor=0')
+
+  const addFavorite = page.getByRole('button', { name: 'Dodaj mieszkanie 0.3 do ulubionych' })
+  const removeFavorite = page.getByRole('button', { name: 'Usuń mieszkanie 0.3 z ulubionych' })
+
+  await addFavorite.click()
+  await expect(removeFavorite).toHaveAttribute('aria-pressed', 'true')
+
+  await page.reload()
+
+  await expect(removeFavorite).toBeVisible()
+  await expect(removeFavorite).toHaveAttribute('aria-pressed', 'true')
+})
