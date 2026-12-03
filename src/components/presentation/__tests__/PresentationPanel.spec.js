@@ -64,6 +64,20 @@ describe('PresentationPanel', () => {
     expect(getProgressWidth(wrapper)).toBe('50%')
   })
 
+  it('updates the favorite count status when favorites are added and removed', async () => {
+    const floor = createFloor(['available'])
+    const wrapper = mountPanel(floor)
+    const count = wrapper.get('.floor-panel__favorites-count[role="status"]')
+
+    expect(count.get('span:last-child').text()).toBe('Ulubione: 0')
+
+    await wrapper.setProps({ favoriteIds: [floor.apartments[0].id] })
+    expect(count.get('span:last-child').text()).toBe('Ulubione: 1')
+
+    await wrapper.setProps({ favoriteIds: [] })
+    expect(count.get('span:last-child').text()).toBe('Ulubione: 0')
+  })
+
   it('keeps the apartment list total based on the floor when filtering', async () => {
     const floor = createFloor(['available', 'available', 'reserved', 'sold'])
     floor.apartments[0].balcony = true
