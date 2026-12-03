@@ -99,6 +99,30 @@ describe('PresentationPanel', () => {
     expect(favoriteButton.attributes('aria-pressed')).toBe('false')
   })
 
+  it('toggles a favorite from apartment details', async () => {
+    const floor = createFloor(['available'])
+    const [apartment] = floor.apartments
+    const wrapper = mountPanel(floor)
+    await wrapper.setProps({ selectedApartment: apartment })
+
+    const favoriteButton = wrapper.get('.floor-panel__favorite')
+    expect(favoriteButton.attributes('aria-pressed')).toBe('false')
+    expect(favoriteButton.text()).toContain('Dodaj do ulubionych')
+
+    await favoriteButton.trigger('click')
+    expect(wrapper.emitted('toggle-favorite')).toEqual([[apartment.id]])
+
+    await wrapper.setProps({ favoriteIds: [apartment.id] })
+    expect(favoriteButton.attributes('aria-pressed')).toBe('true')
+    expect(favoriteButton.text()).toContain('Usuń z ulubionych')
+
+    await favoriteButton.trigger('click')
+    expect(wrapper.emitted('toggle-favorite')).toEqual([[apartment.id], [apartment.id]])
+
+    await wrapper.setProps({ favoriteIds: [] })
+    expect(favoriteButton.attributes('aria-pressed')).toBe('false')
+  })
+
   it('keeps the apartment list total based on the floor when filtering', async () => {
     const floor = createFloor(['available', 'available', 'reserved', 'sold'])
     floor.apartments[0].balcony = true
