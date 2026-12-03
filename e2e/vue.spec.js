@@ -93,3 +93,27 @@ test('opens apartment details from search results', async ({ page }) => {
     return url.searchParams.get('floor') === '0' && url.searchParams.get('apartment') === 'A-0-3'
   })
 })
+
+test('keeps a favorite selected when opening apartment details', async ({ page }) => {
+  await page.goto('/?floor=0')
+
+  await page.getByRole('button', { name: 'Dodaj mieszkanie 0.3 do ulubionych' }).click()
+  await expect(
+    page.getByRole('button', { name: 'Usuń mieszkanie 0.3 z ulubionych' }),
+  ).toHaveAttribute('aria-pressed', 'true')
+
+  await page
+    .locator('.apartment-row__select')
+    .filter({ has: page.getByText('0.3', { exact: true }) })
+    .click()
+
+  const apartmentPanel = page.locator('.floor-panel__content').filter({
+    has: page.locator('.apartment-details'),
+  })
+
+  await expect(apartmentPanel.locator('.floor-panel__title')).toHaveText('0.3')
+  await expect(apartmentPanel.locator('.floor-panel__favorite')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+})
