@@ -102,3 +102,27 @@ it('updates favorites from another tab without writing them back', async () => {
     getItem.mockRestore()
   }
 })
+
+it.each(['favoriteApartments', null])('clears favorites on a storage event with key %s', (key) => {
+  const getItem = vi.spyOn(Storage.prototype, 'getItem').mockReturnValue('["a-12"]')
+  const scope = effectScope()
+
+  try {
+    const { favoriteIds } = scope.run(useFavorites)
+    expect(favoriteIds.value).toEqual(['a-12'])
+
+    window.dispatchEvent(
+      new StorageEvent('storage', {
+        key,
+        oldValue: key === null ? null : '["a-12"]',
+        newValue: null,
+        storageArea: window.localStorage,
+      }),
+    )
+
+    expect(favoriteIds.value).toEqual([])
+  } finally {
+    scope.stop()
+    getItem.mockRestore()
+  }
+})
