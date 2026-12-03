@@ -78,6 +78,27 @@ describe('PresentationPanel', () => {
     expect(count.get('span:last-child').text()).toBe('Ulubione: 0')
   })
 
+  it('toggles a favorite from the apartment list', async () => {
+    const floor = createFloor(['available'])
+    const [apartment] = floor.apartments
+    const wrapper = mountPanel(floor)
+    const favoriteButton = wrapper.get('.apartment-row__favorite')
+
+    expect(favoriteButton.attributes('aria-pressed')).toBe('false')
+
+    await favoriteButton.trigger('click')
+    expect(wrapper.emitted('toggle-favorite')).toEqual([[apartment.id]])
+
+    await wrapper.setProps({ favoriteIds: [apartment.id] })
+    expect(favoriteButton.attributes('aria-pressed')).toBe('true')
+
+    await favoriteButton.trigger('click')
+    expect(wrapper.emitted('toggle-favorite')).toEqual([[apartment.id], [apartment.id]])
+
+    await wrapper.setProps({ favoriteIds: [] })
+    expect(favoriteButton.attributes('aria-pressed')).toBe('false')
+  })
+
   it('keeps the apartment list total based on the floor when filtering', async () => {
     const floor = createFloor(['available', 'available', 'reserved', 'sold'])
     floor.apartments[0].balcony = true
