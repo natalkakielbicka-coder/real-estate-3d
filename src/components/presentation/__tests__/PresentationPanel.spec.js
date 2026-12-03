@@ -123,6 +123,30 @@ describe('PresentationPanel', () => {
     expect(favoriteButton.attributes('aria-pressed')).toBe('false')
   })
 
+  it('shows an empty state after removing the last favorite from the filtered list', async () => {
+    const floor = createFloor(['available', 'available'])
+    const [apartment] = floor.apartments
+    const wrapper = mountPanel(floor)
+    await wrapper.setProps({ favoriteIds: [apartment.id] })
+
+    const favoritesFilter = wrapper
+      .findAll('.floor-panel__checkbox')
+      .find((label) => label.text() === 'Tylko ulubione')
+      .get('input')
+
+    await favoritesFilter.setValue(true)
+    expect(wrapper.findAll('.apartment-row__favorite')).toHaveLength(1)
+
+    await wrapper.get('.apartment-row__favorite').trigger('click')
+    expect(wrapper.emitted('toggle-favorite')).toEqual([[apartment.id]])
+
+    await wrapper.setProps({ favoriteIds: [] })
+
+    expect(favoritesFilter.element.checked).toBe(true)
+    expect(wrapper.find('.apartment-row__favorite').exists()).toBe(false)
+    expect(wrapper.get('.floor-panel__empty strong').text()).toBe('Brak ulubionych mieszkań')
+  })
+
   it('keeps the apartment list total based on the floor when filtering', async () => {
     const floor = createFloor(['available', 'available', 'reserved', 'sold'])
     floor.apartments[0].balcony = true
