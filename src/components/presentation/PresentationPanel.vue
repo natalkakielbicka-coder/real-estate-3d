@@ -577,7 +577,7 @@ watch(maxPriceInput, (value) => {
             <span>Tylko ulubione</span>
           </label>
 
-          <div class="floor-panel__favorites-count">
+          <div class="floor-panel__favorites-count" role="status">
             <span aria-hidden="true">♥</span>
             <span>Ulubione: {{ favoritesCount }}</span>
           </div>
