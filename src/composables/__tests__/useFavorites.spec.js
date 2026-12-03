@@ -74,3 +74,31 @@ it('persists favorites after toggling an apartment on and off', async () => {
     }
   }
 })
+
+it('updates favorites from another tab without writing them back', async () => {
+  const getItem = vi.spyOn(Storage.prototype, 'getItem').mockReturnValue('["a-12"]')
+  const setItem = vi.spyOn(Storage.prototype, 'setItem')
+  const scope = effectScope()
+
+  try {
+    const { favoriteIds } = scope.run(useFavorites)
+    expect(favoriteIds.value).toEqual(['a-12'])
+
+    window.dispatchEvent(
+      new StorageEvent('storage', {
+        key: 'favoriteApartments',
+        oldValue: '["a-12"]',
+        newValue: '["b-03"]',
+        storageArea: window.localStorage,
+      }),
+    )
+    await nextTick()
+
+    expect(favoriteIds.value).toEqual(['b-03'])
+    expect(setItem).not.toHaveBeenCalled()
+  } finally {
+    scope.stop()
+    setItem.mockRestore()
+    getItem.mockRestore()
+  }
+})
