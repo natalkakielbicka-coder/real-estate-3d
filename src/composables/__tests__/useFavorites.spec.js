@@ -126,3 +126,32 @@ it.each(['favoriteApartments', null])('clears favorites on a storage event with 
     getItem.mockRestore()
   }
 })
+
+it('stops receiving favorite updates when the scope is disposed', () => {
+  const getItem = vi.spyOn(Storage.prototype, 'getItem').mockReturnValue(null)
+  const scope = effectScope()
+
+  try {
+    const { favoriteIds } = scope.run(useFavorites)
+    const dispatchFavorites = (newValue) => {
+      window.dispatchEvent(
+        new StorageEvent('storage', {
+          key: 'favoriteApartments',
+          newValue,
+          storageArea: window.localStorage,
+        }),
+      )
+    }
+
+    dispatchFavorites('["a-12"]')
+    expect(favoriteIds.value).toEqual(['a-12'])
+
+    scope.stop()
+
+    dispatchFavorites('["b-03"]')
+    expect(favoriteIds.value).toEqual(['a-12'])
+  } finally {
+    scope.stop()
+    getItem.mockRestore()
+  }
+})
