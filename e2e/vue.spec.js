@@ -156,3 +156,30 @@ test('keeps the scene below the intro at 1280 by 720', async ({ page }) => {
   await searchButton.click()
   await expect(searchButton).toHaveAttribute('aria-expanded', 'true')
 })
+
+test('fits the canvas below the toolbar on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+
+  const stage = page.locator('.presentation__stage')
+  const toolbar = stage.locator('.scene-toolbar')
+  const canvas = stage.locator('canvas')
+
+  await expect(toolbar).toBeVisible()
+  await expect(canvas).toBeVisible()
+
+  const stageBounds = await stage.boundingBox()
+  const toolbarBounds = await toolbar.boundingBox()
+  const canvasBounds = await canvas.boundingBox()
+
+  if (!stageBounds || !toolbarBounds || !canvasBounds) {
+    throw new Error('Could not measure the scene, toolbar, and canvas')
+  }
+
+  const toolbarBottom = toolbarBounds.y + toolbarBounds.height
+  const canvasBottom = canvasBounds.y + canvasBounds.height
+  const stageBottom = stageBounds.y + stageBounds.height
+
+  expect(Math.abs(canvasBounds.y - toolbarBottom)).toBeLessThanOrEqual(1)
+  expect(Math.abs(stageBottom - canvasBottom)).toBeLessThanOrEqual(2)
+})
