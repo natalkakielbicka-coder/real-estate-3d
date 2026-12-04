@@ -237,3 +237,23 @@ test('opens apartment details from scrollable search results on a short screen',
   })
   await expect(detailsPanel.locator('.floor-panel__title')).toHaveText('0.3')
 })
+
+test('opens, closes, and reopens the ground floor panel on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+
+  const toolbar = page.locator('.scene-toolbar')
+  const groundFloor = toolbar.getByRole('button', { name: /^Parter:/ })
+  const closePanel = page.getByRole('button', { name: 'Zamknij panel', exact: true })
+
+  await groundFloor.click()
+  await expect(groundFloor).toHaveAttribute('aria-pressed', 'true')
+  await expect(closePanel).toBeVisible()
+
+  await closePanel.click()
+  await expect(closePanel).toBeHidden()
+  await expect(groundFloor).toHaveAttribute('aria-pressed', 'false')
+
+  await groundFloor.click()
+  await expect(closePanel).toBeVisible()
+})
