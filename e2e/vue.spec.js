@@ -183,3 +183,26 @@ test('fits the canvas below the toolbar on a narrow screen', async ({ page }) =>
   expect(Math.abs(canvasBounds.y - toolbarBottom)).toBeLessThanOrEqual(1)
   expect(Math.abs(stageBottom - canvasBottom)).toBeLessThanOrEqual(2)
 })
+
+test('opens and submits apartment search on a narrow screen', async ({ page }) => {
+  const viewport = { width: 390, height: 844 }
+  await page.setViewportSize(viewport)
+  await page.goto('/')
+
+  const search = page.locator('.apartment-search')
+  const openButton = search.getByRole('button', { name: /Znajdź mieszkanie/ })
+  await openButton.click()
+  await expect(openButton).toHaveAttribute('aria-expanded', 'true')
+
+  const panel = search.locator('.apartment-search__panel')
+  await expect(panel).toBeVisible()
+
+  const bounds = await panel.boundingBox()
+  if (!bounds) throw new Error('Could not measure the apartment search panel')
+
+  expect(bounds.x).toBeGreaterThanOrEqual(0)
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width)
+
+  await panel.getByRole('button', { name: /Pokaż mieszkania/ }).click()
+  await expect(panel.locator('.apartment-search__apartments-list')).toBeVisible()
+})
