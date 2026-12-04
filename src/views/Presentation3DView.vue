@@ -241,7 +241,7 @@ usePresentationQuerySync({
   position: relative;
   z-index: 1;
   width: 100%;
-  height: calc(100% - 56px);
+  min-height: 0;
   overflow: hidden;
   border-radius: 0 0 18px 18px;
   transition: transform 0.45s ease;
@@ -256,6 +256,8 @@ usePresentationQuerySync({
   border-radius: 18px;
   background: #ffffff;
   box-shadow: 0 18px 50px rgba(68, 59, 44, 0.08);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
 }
 
 .presentation__scene--panel-open {
