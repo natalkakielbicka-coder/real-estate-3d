@@ -29,8 +29,7 @@ import { RouterLink } from 'vue-router'
 
 <style scoped>
 .presentation-header {
-  position: absolute;
-  top: 0;
+  position: relative;
   left: 0;
   z-index: 50;
   display: grid;

@@ -229,7 +229,10 @@ usePresentationQuerySync({
 .presentation {
   position: relative;
   width: 100%;
-  height: 100vh;
+  display: grid;
+  grid-template-rows: auto auto minmax(320px, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
   background: #f7f4ee;
 }
@@ -245,11 +248,8 @@ usePresentationQuerySync({
 }
 
 .presentation__stage {
-  position: absolute;
-  top: clamp(220px, 28vh, 292px);
-  right: 28px;
-  bottom: 24px;
-  left: 28px;
+  position: relative;
+  margin: 0 28px 24px;
   z-index: 13;
   overflow: visible;
   border: 1px solid #e4e0d7;
@@ -380,10 +380,7 @@ usePresentationQuerySync({
 
 @media (max-width: 767px) {
   .presentation__stage {
-    top: 230px;
-    right: 12px;
-    bottom: 12px;
-    left: 12px;
+    margin: 0 12px 12px;
     border-radius: 14px;
   }
 

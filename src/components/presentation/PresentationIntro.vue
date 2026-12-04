@@ -30,8 +30,7 @@ defineEmits(['reset'])
 
 <style scoped>
 .presentation-intro {
-  position: absolute;
-  top: 72px;
+  position: relative;
   right: 0;
   left: 0;
   z-index: 12;
@@ -119,7 +118,6 @@ defineEmits(['reset'])
 
 @media (max-width: 767px) {
   .presentation-intro {
-    top: 64px;
     grid-template-columns: 1fr;
     gap: 22px;
     min-height: 230px;
