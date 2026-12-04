@@ -279,3 +279,21 @@ test('syncs apartment favorites across browser tabs', async ({ page, context }) 
   await removeInSecondTab.click()
   await expect(addInFirstTab).toHaveAttribute('aria-pressed', 'false')
 })
+
+test('restores the selected apartment after reloading the page', async ({ page }) => {
+  await page.goto('/?floor=0&apartment=A-0-3')
+
+  const detailsPanel = page.locator('.floor-panel__content').filter({
+    has: page.locator('.apartment-details'),
+  })
+  const apartmentTitle = detailsPanel.locator('.floor-panel__title')
+
+  await expect(apartmentTitle).toHaveText('0.3')
+
+  await page.reload()
+
+  await expect(apartmentTitle).toHaveText('0.3')
+  await expect(page).toHaveURL((url) => {
+    return url.searchParams.get('floor') === '0' && url.searchParams.get('apartment') === 'A-0-3'
+  })
+})
