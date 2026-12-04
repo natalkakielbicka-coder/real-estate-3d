@@ -257,3 +257,25 @@ test('opens, closes, and reopens the ground floor panel on a narrow screen', asy
   await groundFloor.click()
   await expect(closePanel).toBeVisible()
 })
+
+test('syncs apartment favorites across browser tabs', async ({ page, context }) => {
+  const secondTab = await context.newPage()
+
+  await page.goto('/?floor=0')
+  await secondTab.goto('/?floor=0')
+
+  const addLabel = 'Dodaj mieszkanie 0.3 do ulubionych'
+  const removeLabel = 'Usuń mieszkanie 0.3 z ulubionych'
+  const addInFirstTab = page.getByRole('button', { name: addLabel, exact: true })
+  const addInSecondTab = secondTab.getByRole('button', { name: addLabel, exact: true })
+  const removeInSecondTab = secondTab.getByRole('button', { name: removeLabel, exact: true })
+
+  await expect(addInFirstTab).toHaveAttribute('aria-pressed', 'false')
+  await expect(addInSecondTab).toHaveAttribute('aria-pressed', 'false')
+
+  await addInFirstTab.click()
+  await expect(removeInSecondTab).toHaveAttribute('aria-pressed', 'true')
+
+  await removeInSecondTab.click()
+  await expect(addInFirstTab).toHaveAttribute('aria-pressed', 'false')
+})
