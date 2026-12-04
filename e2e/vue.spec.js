@@ -132,3 +132,27 @@ test('restores an apartment favorite after reloading the page', async ({ page })
   await expect(removeFavorite).toBeVisible()
   await expect(removeFavorite).toHaveAttribute('aria-pressed', 'true')
 })
+
+test('keeps the scene below the intro at 1280 by 720', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await page.goto('/')
+
+  const intro = page.locator('.presentation-intro')
+  const stage = page.locator('.presentation__stage')
+
+  await expect(intro).toBeVisible()
+  await expect(stage).toBeVisible()
+
+  const introBounds = await intro.boundingBox()
+  const stageBounds = await stage.boundingBox()
+
+  if (!introBounds || !stageBounds) {
+    throw new Error('Could not measure the presentation intro and scene')
+  }
+
+  expect(stageBounds.y).toBeGreaterThanOrEqual(introBounds.y + introBounds.height)
+
+  const searchButton = stage.getByRole('button', { name: /Znajdź mieszkanie/ })
+  await searchButton.click()
+  await expect(searchButton).toHaveAttribute('aria-expanded', 'true')
+})
