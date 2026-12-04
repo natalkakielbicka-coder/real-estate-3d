@@ -708,4 +708,17 @@ onBeforeUnmount(() => {
   cursor: not-allowed;
   opacity: 0.45;
 }
+
+@media (max-width: 767px) {
+  .apartment-search {
+    position: static;
+  }
+
+  .apartment-search__panel {
+    top: calc(100% + 8px);
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+}
 </style>

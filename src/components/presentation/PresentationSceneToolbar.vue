@@ -125,6 +125,11 @@ defineEmits(['select-floor', 'select-apartment', 'filter-results', 'clear-filter
 }
 
 @media (max-width: 991px) {
+  .scene-toolbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
   .scene-toolbar__left,
   .scene-toolbar__right {
     width: 100%;
