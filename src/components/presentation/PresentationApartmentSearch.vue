@@ -721,4 +721,18 @@ onBeforeUnmount(() => {
     width: auto;
   }
 }
+
+@media (max-height: 800px) {
+  .apartment-search__panel {
+    box-sizing: border-box;
+    max-height: 55vh;
+    max-height: 55dvh;
+    overflow-y: auto;
+  }
+
+  .apartment-search__apartments-list {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
 </style>

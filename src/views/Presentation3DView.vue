@@ -233,7 +233,8 @@ usePresentationQuerySync({
   grid-template-rows: auto auto minmax(320px, 1fr);
   min-height: 100vh;
   min-height: 100dvh;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   background: #f7f4ee;
 }
 
