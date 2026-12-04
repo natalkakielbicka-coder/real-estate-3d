@@ -206,3 +206,34 @@ test('opens and submits apartment search on a narrow screen', async ({ page }) =
   await panel.getByRole('button', { name: /Pokaż mieszkania/ }).click()
   await expect(panel.locator('.apartment-search__apartments-list')).toBeVisible()
 })
+
+test('opens apartment details from scrollable search results on a short screen', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 700 })
+  await page.goto('/')
+
+  const search = page.locator('.apartment-search')
+  await search.getByRole('button', { name: /Znajdź mieszkanie/ }).click()
+
+  const panel = search.locator('.apartment-search__panel')
+  await panel.getByRole('button', { name: /Pokaż mieszkania/ }).click()
+
+  const result = panel.locator('.apartment-search__apartment').filter({
+    has: page.getByText('0.3', { exact: true }),
+  })
+  await expect(result).toBeAttached()
+
+  await panel.evaluate((element) => {
+    element.scrollTop = 0
+  })
+  await result.scrollIntoViewIfNeeded()
+  await expect.poll(() => panel.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
+
+  await result.click()
+
+  const detailsPanel = page.locator('.floor-panel__content').filter({
+    has: page.locator('.apartment-details'),
+  })
+  await expect(detailsPanel.locator('.floor-panel__title')).toHaveText('0.3')
+})
