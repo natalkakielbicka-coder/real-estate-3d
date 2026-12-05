@@ -741,3 +741,40 @@ it('closes the floor panel when navigating back to an unselected scene', async (
     push.mockRestore()
   }
 })
+
+it('opens a reserved apartment from a direct link', async () => {
+  const apartment = { id: 'A-0-2', status: 'reserved' }
+  const floor = { floorNumber: 0, apartments: [apartment] }
+  const selectedFloor = ref(null)
+  const selectedApartment = ref(null)
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/', component: { render: () => null } }],
+  })
+
+  const directLink = '/?floor=0&apartment=A-0-2'
+  await router.push(directLink)
+
+  const selectFloorByNumber = vi.fn(() => {
+    selectedFloor.value = floor
+  })
+  const onApartmentSelect = vi.fn((item) => {
+    selectedApartment.value = item
+  })
+
+  mountQuerySync(router, {
+    threeScene: ref({ selectFloorByNumber }),
+    selectedFloor,
+    selectedApartment,
+    onClose: vi.fn(),
+    onApartmentSelect,
+    onApartmentBack: vi.fn(),
+  })
+
+  await nextTick()
+
+  expect(selectFloorByNumber).toHaveBeenCalledExactlyOnceWith(0)
+  expect(onApartmentSelect).toHaveBeenCalledExactlyOnceWith(apartment)
+  expect(selectedApartment.value).toEqual(apartment)
+  expect(router.currentRoute.value.fullPath).toBe(directLink)
+})
