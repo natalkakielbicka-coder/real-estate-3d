@@ -385,3 +385,41 @@ it.each(['A-0-3', ''])(
     }
   },
 )
+
+it.each(['1e0', ''])('cleans a malformed floor parameter %j with replace', async (floor) => {
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/', component: { render: () => null } }],
+  })
+
+  await router.push(`/?floor=${floor}&apartment=A-0-3&utm_source=test#model`)
+
+  const selectFloorByNumber = vi.fn()
+  const replace = vi.spyOn(router, 'replace')
+  const push = vi.spyOn(router, 'push')
+
+  try {
+    mountQuerySync(router, {
+      threeScene: ref({ selectFloorByNumber }),
+      selectedFloor: ref(null),
+      selectedApartment: ref(null),
+      onClose: vi.fn(),
+      onApartmentSelect: vi.fn(),
+      onApartmentBack: vi.fn(),
+    })
+
+    await vi.waitFor(() => {
+      expect(router.currentRoute.value.fullPath).toBe('/?utm_source=test#model')
+    })
+
+    expect(replace).toHaveBeenCalledExactlyOnceWith({
+      query: { utm_source: 'test' },
+      hash: '#model',
+    })
+    expect(push).not.toHaveBeenCalled()
+    expect(selectFloorByNumber).not.toHaveBeenCalled()
+  } finally {
+    replace.mockRestore()
+    push.mockRestore()
+  }
+})
