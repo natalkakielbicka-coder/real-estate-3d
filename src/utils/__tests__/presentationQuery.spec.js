@@ -47,6 +47,16 @@ describe('parsePresentationQuery', () => {
   ])('parses the floor parameter %j as %j', (floor, expectedFloor) => {
     expect(parsePresentationQuery({ floor }).floorNumber).toBe(expectedFloor)
   })
+
+  it.each(['', '   ', '\t\n', null])(
+    'ignores blank apartment parameter %j and preserves the ground floor',
+    (apartment) => {
+      expect(parsePresentationQuery({ floor: '0', apartment })).toEqual({
+        floorNumber: 0,
+        apartmentId: null,
+      })
+    },
+  )
 })
 
 describe('buildPresentationQuery', () => {
