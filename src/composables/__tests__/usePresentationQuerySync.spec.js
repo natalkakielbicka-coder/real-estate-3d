@@ -309,3 +309,40 @@ it('does not resolve the selection again when unrelated URL values change', asyn
   expect(selectFloorByNumber).not.toHaveBeenCalled()
   expect(onApartmentSelect).not.toHaveBeenCalled()
 })
+
+it('does not navigate when the selection already matches the URL', async () => {
+  const apartment = { id: 'A-0-3', status: 'available' }
+  const floor = { floorNumber: 0, apartments: [apartment] }
+  const selectedFloor = ref(floor)
+  const selectedApartment = ref(apartment)
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/', component: { render: () => null } }],
+  })
+
+  await router.push('/?apartment=A-0-3&utm_source=test&floor=0#model')
+
+  mountQuerySync(router, {
+    threeScene: ref({ selectFloorByNumber: vi.fn() }),
+    selectedFloor,
+    selectedApartment,
+    onClose: vi.fn(),
+    onApartmentSelect: vi.fn(),
+    onApartmentBack: vi.fn(),
+  })
+
+  const push = vi.spyOn(router, 'push')
+  const replace = vi.spyOn(router, 'replace')
+
+  try {
+    selectedFloor.value = { ...floor }
+    selectedApartment.value = { ...apartment }
+    await nextTick()
+
+    expect(push).not.toHaveBeenCalled()
+    expect(replace).not.toHaveBeenCalled()
+  } finally {
+    push.mockRestore()
+    replace.mockRestore()
+  }
+})
