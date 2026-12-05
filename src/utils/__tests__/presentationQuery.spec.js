@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { buildPresentationQuery, parsePresentationQuery } from '../presentationQuery'
+import {
+  buildPresentationQuery,
+  parsePresentationQuery,
+  withoutPresentationSelection,
+} from '../presentationQuery'
 
 describe('parsePresentationQuery', () => {
   it('parses floor and apartment', () => {
@@ -50,6 +54,24 @@ describe('buildPresentationQuery', () => {
     expect(buildPresentationQuery({ floor, apartment })).toEqual({
       floor: 1,
       apartment: 'A-1-2',
+    })
+  })
+})
+
+describe('withoutPresentationSelection', () => {
+  it('removes selection keys while preserving unrelated query values', () => {
+    const query = Object.freeze({
+      floor: '0',
+      apartment: 'A-0-3',
+      utm_source: 'newsletter',
+      tag: ['a', 'b'],
+      preview: null,
+    })
+
+    expect(withoutPresentationSelection(query)).toStrictEqual({
+      utm_source: 'newsletter',
+      tag: ['a', 'b'],
+      preview: null,
     })
   })
 })
