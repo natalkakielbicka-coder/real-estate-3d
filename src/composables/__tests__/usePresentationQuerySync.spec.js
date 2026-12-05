@@ -648,3 +648,53 @@ it('returns to the floor panel when navigating back from apartment details', asy
     push.mockRestore()
   }
 })
+
+it('reopens apartment details when navigating forward', async () => {
+  const apartment = { id: 'A-0-3', status: 'available' }
+  const selectedFloor = ref({ floorNumber: 0, apartments: [apartment] })
+  const selectedApartment = ref(null)
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/', component: { render: () => null } }],
+  })
+
+  const floorUrl = '/?floor=0&utm_source=test#model'
+  const apartmentUrl = '/?floor=00&apartment=A-0-3&utm_source=test#model'
+
+  await router.push(floorUrl)
+  await router.push(apartmentUrl)
+  router.back()
+
+  await vi.waitFor(() => {
+    expect(router.currentRoute.value.fullPath).toBe(floorUrl)
+  })
+
+  const onApartmentSelect = vi.fn((item) => {
+    selectedApartment.value = item
+  })
+
+  mountQuerySync(router, {
+    threeScene: ref({ selectFloorByNumber: vi.fn() }),
+    selectedFloor,
+    selectedApartment,
+    onClose: vi.fn(),
+    onApartmentSelect,
+    onApartmentBack: vi.fn(),
+  })
+
+  const push = vi.spyOn(router, 'push')
+
+  try {
+    router.forward()
+
+    await vi.waitFor(() => {
+      expect(router.currentRoute.value.fullPath).toBe(apartmentUrl)
+      expect(selectedApartment.value).toEqual(apartment)
+    })
+
+    expect(onApartmentSelect).toHaveBeenCalledExactlyOnceWith(apartment)
+    expect(push).not.toHaveBeenCalled()
+  } finally {
+    push.mockRestore()
+  }
+})
