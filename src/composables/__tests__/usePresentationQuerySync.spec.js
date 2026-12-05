@@ -467,3 +467,44 @@ it('opens a direct apartment link without writing it back to history', async () 
     replace.mockRestore()
   }
 })
+
+it('pushes a history entry when the user selects a floor', async () => {
+  const selectedFloor = ref(null)
+  const selectedApartment = ref(null)
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/', component: { render: () => null } }],
+  })
+
+  await router.push('/?utm_source=test#model')
+
+  mountQuerySync(router, {
+    threeScene: ref({ selectFloorByNumber: vi.fn() }),
+    selectedFloor,
+    selectedApartment,
+    onClose: vi.fn(),
+    onApartmentSelect: vi.fn(),
+    onApartmentBack: vi.fn(),
+  })
+
+  const push = vi.spyOn(router, 'push')
+  const replace = vi.spyOn(router, 'replace')
+
+  try {
+    selectedFloor.value = { floorNumber: 0, apartments: [] }
+
+    await vi.waitFor(() => {
+      expect(router.currentRoute.value.query).toEqual({ utm_source: 'test', floor: '0' })
+    })
+
+    expect(push).toHaveBeenCalledExactlyOnceWith({
+      query: { utm_source: 'test', floor: 0 },
+      hash: '#model',
+    })
+    expect(replace).not.toHaveBeenCalled()
+    expect(router.currentRoute.value.hash).toBe('#model')
+  } finally {
+    push.mockRestore()
+    replace.mockRestore()
+  }
+})
