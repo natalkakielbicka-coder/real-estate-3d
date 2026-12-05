@@ -391,3 +391,18 @@ test('keeps the linked floor when an apartment deep link is invalid', async ({ p
   await expect(apartmentRow).toBeVisible()
   await expect(page.locator('.apartment-details')).toHaveCount(0)
 })
+
+test('resets the scene without losing unrelated URL parameters', async ({ page }) => {
+  await page.goto('/?floor=0&apartment=A-0-3&utm_source=newsletter&tag=a&tag=b#model')
+
+  const details = page.locator('.apartment-details')
+  await expect(details).toBeVisible()
+
+  await page.getByRole('button', { name: /Resetuj widok/ }).click()
+
+  await expect(page).toHaveURL(
+    (url) => url.search === '?utm_source=newsletter&tag=a&tag=b' && url.hash === '#model',
+  )
+  await expect(page.getByRole('button', { name: 'Zamknij panel' })).toHaveCount(0)
+  await expect(page.locator('.three-scene canvas')).toBeVisible()
+})
