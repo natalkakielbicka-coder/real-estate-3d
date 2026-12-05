@@ -79,7 +79,7 @@ test('closes the apartment floor plan with Escape and restores focus', async ({ 
 })
 
 test('opens apartment details from search results', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?utm_source=newsletter#model')
 
   const search = page.locator('.apartment-search')
   await search.getByRole('button', { name: /Znajdź mieszkanie/ }).click()
@@ -89,9 +89,13 @@ test('opens apartment details from search results', async ({ page }) => {
   await expect(page.locator('.apartment-details')).toBeVisible()
   await expect(page.locator('.floor-panel__title')).toHaveText('0.3')
 
-  await expect(page).toHaveURL((url) => {
-    return url.searchParams.get('floor') === '0' && url.searchParams.get('apartment') === 'A-0-3'
-  })
+  await expect(page).toHaveURL(
+    (url) =>
+      url.searchParams.get('floor') === '0' &&
+      url.searchParams.get('apartment') === 'A-0-3' &&
+      url.searchParams.get('utm_source') === 'newsletter' &&
+      url.hash === '#model',
+  )
 })
 
 test('keeps a favorite selected when opening apartment details', async ({ page }) => {
