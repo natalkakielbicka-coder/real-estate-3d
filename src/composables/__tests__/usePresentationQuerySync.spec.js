@@ -778,3 +778,44 @@ it('opens a reserved apartment from a direct link', async () => {
   expect(selectedApartment.value).toEqual(apartment)
   expect(router.currentRoute.value.fullPath).toBe(directLink)
 })
+
+it('keeps the linked floor when the apartment belongs to another floor', async () => {
+  const floors = [
+    { floorNumber: 0, apartments: [{ id: 'A-0-1', status: 'available' }] },
+    { floorNumber: 1, apartments: [{ id: 'A-1-1', status: 'available' }] },
+  ]
+  const selectedFloor = ref(null)
+  const selectedApartment = ref(null)
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/', component: { render: () => null } }],
+  })
+
+  await router.push('/?floor=0&apartment=A-1-1&utm_source=test#model')
+
+  const selectFloorByNumber = vi.fn((floorNumber) => {
+    selectedFloor.value = floors.find((floor) => floor.floorNumber === floorNumber) ?? null
+  })
+  const onApartmentSelect = vi.fn((apartment) => {
+    selectedApartment.value = apartment
+  })
+
+  mountQuerySync(router, {
+    threeScene: ref({ selectFloorByNumber }),
+    selectedFloor,
+    selectedApartment,
+    onClose: vi.fn(),
+    onApartmentSelect,
+    onApartmentBack: vi.fn(),
+  })
+
+  await vi.waitFor(() => {
+    expect(router.currentRoute.value.query).toEqual({ floor: '0', utm_source: 'test' })
+  })
+
+  expect(router.currentRoute.value.hash).toBe('#model')
+  expect(selectFloorByNumber).toHaveBeenCalledExactlyOnceWith(0)
+  expect(selectedFloor.value?.floorNumber).toBe(0)
+  expect(selectedApartment.value).toBeNull()
+  expect(onApartmentSelect).not.toHaveBeenCalled()
+})
