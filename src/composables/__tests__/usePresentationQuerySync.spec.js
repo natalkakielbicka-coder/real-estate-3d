@@ -554,3 +554,53 @@ it('pushes a history entry when the user opens apartment details', async () => {
     replace.mockRestore()
   }
 })
+
+it('replaces the history entry when the user switches apartments', async () => {
+  const firstApartment = { id: 'A-0-1', status: 'available' }
+  const secondApartment = { id: 'A-0-3', status: 'available' }
+  const selectedFloor = ref({
+    floorNumber: 0,
+    apartments: [firstApartment, secondApartment],
+  })
+  const selectedApartment = ref(firstApartment)
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/', component: { render: () => null } }],
+  })
+
+  await router.push('/?floor=0&apartment=A-0-1&utm_source=test#model')
+
+  mountQuerySync(router, {
+    threeScene: ref({ selectFloorByNumber: vi.fn() }),
+    selectedFloor,
+    selectedApartment,
+    onClose: vi.fn(),
+    onApartmentSelect: vi.fn(),
+    onApartmentBack: vi.fn(),
+  })
+
+  const push = vi.spyOn(router, 'push')
+  const replace = vi.spyOn(router, 'replace')
+
+  try {
+    selectedApartment.value = secondApartment
+
+    await vi.waitFor(() => {
+      expect(router.currentRoute.value.query).toEqual({
+        utm_source: 'test',
+        floor: '0',
+        apartment: 'A-0-3',
+      })
+    })
+
+    expect(replace).toHaveBeenCalledExactlyOnceWith({
+      query: { utm_source: 'test', floor: 0, apartment: 'A-0-3' },
+      hash: '#model',
+    })
+    expect(push).not.toHaveBeenCalled()
+    expect(router.currentRoute.value.hash).toBe('#model')
+  } finally {
+    push.mockRestore()
+    replace.mockRestore()
+  }
+})
