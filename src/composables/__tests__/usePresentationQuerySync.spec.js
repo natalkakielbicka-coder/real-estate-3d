@@ -346,3 +346,42 @@ it('does not navigate when the selection already matches the URL', async () => {
     replace.mockRestore()
   }
 })
+
+it.each(['A-0-3', ''])(
+  'removes an apartment parameter %j when the floor is missing',
+  async (id) => {
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [{ path: '/', component: { render: () => null } }],
+    })
+
+    await router.push(`/?apartment=${id}&utm_source=test#model`)
+
+    const replace = vi.spyOn(router, 'replace')
+    const push = vi.spyOn(router, 'push')
+
+    try {
+      mountQuerySync(router, {
+        threeScene: ref({ selectFloorByNumber: vi.fn() }),
+        selectedFloor: ref(null),
+        selectedApartment: ref(null),
+        onClose: vi.fn(),
+        onApartmentSelect: vi.fn(),
+        onApartmentBack: vi.fn(),
+      })
+
+      await vi.waitFor(() => {
+        expect(router.currentRoute.value.fullPath).toBe('/?utm_source=test#model')
+      })
+
+      expect(replace).toHaveBeenCalledExactlyOnceWith({
+        query: { utm_source: 'test' },
+        hash: '#model',
+      })
+      expect(push).not.toHaveBeenCalled()
+    } finally {
+      replace.mockRestore()
+      push.mockRestore()
+    }
+  },
+)
