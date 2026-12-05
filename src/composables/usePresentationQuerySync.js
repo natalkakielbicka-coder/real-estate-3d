@@ -24,6 +24,10 @@ export const usePresentationQuerySync = ({
     const { floorNumber, apartmentId } = parsePresentationQuery(query)
 
     if (floorNumber === null) {
+      if (!Object.hasOwn(query, 'floor') && Object.hasOwn(query, 'apartment')) {
+        router.replace({ query: withoutPresentationSelection(query), hash: route.hash })
+      }
+
       onClose()
       return
     }
@@ -64,11 +68,19 @@ export const usePresentationQuerySync = ({
   })
 
   watch(
-    [() => presentationSelection.value.floorNumber, () => presentationSelection.value.apartmentId],
+    [
+      () => presentationSelection.value.floorNumber,
+      () => presentationSelection.value.apartmentId,
+      () => Object.hasOwn(route.query, 'apartment'),
+    ],
     () => openFromQuery(route.query),
   )
 
   watch([selectedFloor, selectedApartment], ([floor, apartment], [, previousApartment]) => {
+    if (!floor && !Object.hasOwn(route.query, 'floor')) {
+      return
+    }
+
     const selectionQuery = buildPresentationQuery({ floor, apartment })
     const nextFloor = floor ? String(selectionQuery.floor) : undefined
 
