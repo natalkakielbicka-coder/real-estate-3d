@@ -19,8 +19,9 @@ export const usePresentationQuerySync = ({
   const route = useRoute()
 
   const presentationSelection = computed(() => parsePresentationQuery(route.query))
+  let selectionFromRoute = null
 
-  const openFromQuery = (query) => {
+  const applyQuerySelection = (query) => {
     const { floorNumber, apartmentId } = parsePresentationQuery(query)
 
     if (floorNumber === null) {
@@ -63,6 +64,20 @@ export const usePresentationQuerySync = ({
     }
   }
 
+  const openFromQuery = (query) => {
+    const previousFloor = selectedFloor.value
+    const previousApartment = selectedApartment.value
+
+    applyQuerySelection(query)
+
+    const floor = selectedFloor.value
+    const apartment = selectedApartment.value
+
+    if (floor !== previousFloor || apartment !== previousApartment) {
+      selectionFromRoute = { floor, apartment }
+    }
+  }
+
   onMounted(() => {
     openFromQuery(route.query)
   })
@@ -78,6 +93,13 @@ export const usePresentationQuerySync = ({
   )
 
   watch([selectedFloor, selectedApartment], ([floor, apartment], [, previousApartment]) => {
+    const appliedSelection = selectionFromRoute
+    selectionFromRoute = null
+
+    if (appliedSelection?.floor === floor && appliedSelection?.apartment === apartment) {
+      return
+    }
+
     if (!floor && presentationSelection.value.floorNumber === null) {
       return
     }
