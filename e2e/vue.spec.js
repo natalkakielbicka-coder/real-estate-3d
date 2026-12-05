@@ -328,3 +328,39 @@ test('restores the floor list and apartment details with browser Back and Forwar
   await expect(page).toHaveURL(hasApartmentUrl)
   await expect(apartmentTitle).toHaveText('0.3')
 })
+
+test('returns to the floor list after switching apartments through search', async ({ page }) => {
+  await page.goto('/?floor=0')
+
+  const firstApartment = page.locator('.apartment-row__select').filter({
+    has: page.getByText('0.1', { exact: true }),
+  })
+  const detailsPanel = page.locator('.floor-panel__content').filter({
+    has: page.locator('.apartment-details'),
+  })
+  const apartmentTitle = (number) =>
+    detailsPanel.locator('.floor-panel__title').and(page.getByText(number, { exact: true }))
+
+  await firstApartment.click()
+  await expect(apartmentTitle('0.1')).toBeVisible()
+  await expect(page).toHaveURL((url) => url.searchParams.get('apartment') === 'A-0-1')
+
+  const search = page.locator('.apartment-search')
+  await search.getByRole('button', { name: /Znajdź mieszkanie/ }).press('Enter')
+  await search.getByRole('button', { name: /Pokaż mieszkania/ }).press('Enter')
+  await search
+    .locator('.apartment-search__apartment')
+    .filter({ has: page.getByText('0.3', { exact: true }) })
+    .press('Enter')
+
+  await expect(apartmentTitle('0.3')).toBeVisible()
+  await expect(page).toHaveURL((url) => url.searchParams.get('apartment') === 'A-0-3')
+
+  await page.goBack()
+
+  await expect(page).toHaveURL(
+    (url) => url.searchParams.get('floor') === '0' && !url.searchParams.has('apartment'),
+  )
+  await expect(detailsPanel).toHaveCount(0)
+  await expect(firstApartment).toBeVisible()
+})
