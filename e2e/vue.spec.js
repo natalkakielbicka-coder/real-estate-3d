@@ -364,3 +364,26 @@ test('returns to the floor list after switching apartments through search', asyn
   await expect(detailsPanel).toHaveCount(0)
   await expect(firstApartment).toBeVisible()
 })
+
+test('keeps the linked floor when an apartment deep link is invalid', async ({ page }) => {
+  await page.goto('/?floor=0&apartment=missing&utm_source=test#model')
+
+  await expect(page).toHaveURL(
+    (url) =>
+      url.searchParams.get('floor') === '0' &&
+      !url.searchParams.has('apartment') &&
+      url.searchParams.get('utm_source') === 'test' &&
+      url.hash === '#model',
+  )
+
+  const floorTitle = page
+    .locator('.floor-panel__title')
+    .and(page.getByText('Parter', { exact: true }))
+  const apartmentRow = page.locator('.apartment-row__select').filter({
+    has: page.getByText('0.3', { exact: true }),
+  })
+
+  await expect(floorTitle).toBeVisible()
+  await expect(apartmentRow).toBeVisible()
+  await expect(page.locator('.apartment-details')).toHaveCount(0)
+})
