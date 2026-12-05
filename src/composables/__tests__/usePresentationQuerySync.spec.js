@@ -423,3 +423,47 @@ it.each(['1e0', ''])('cleans a malformed floor parameter %j with replace', async
     push.mockRestore()
   }
 })
+
+it('opens a direct apartment link without writing it back to history', async () => {
+  const apartment = { id: 'A-0-3', status: 'available' }
+  const floor = { floorNumber: 0, apartments: [apartment] }
+  const selectedFloor = ref(null)
+  const selectedApartment = ref(null)
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/', component: { render: () => null } }],
+  })
+
+  const directLink = '/?floor=00&apartment=A-0-3&utm_source=test#model'
+  await router.push(directLink)
+
+  const push = vi.spyOn(router, 'push')
+  const replace = vi.spyOn(router, 'replace')
+  const selectFloorByNumber = vi.fn(() => {
+    selectedFloor.value = floor
+  })
+
+  try {
+    mountQuerySync(router, {
+      threeScene: ref({ selectFloorByNumber }),
+      selectedFloor,
+      selectedApartment,
+      onClose: vi.fn(),
+      onApartmentSelect: (item) => {
+        selectedApartment.value = item
+      },
+      onApartmentBack: vi.fn(),
+    })
+
+    await nextTick()
+
+    expect(selectFloorByNumber).toHaveBeenCalledExactlyOnceWith(0)
+    expect(selectedApartment.value).toEqual(apartment)
+    expect(push).not.toHaveBeenCalled()
+    expect(replace).not.toHaveBeenCalled()
+    expect(router.currentRoute.value.fullPath).toBe(directLink)
+  } finally {
+    push.mockRestore()
+    replace.mockRestore()
+  }
+})
