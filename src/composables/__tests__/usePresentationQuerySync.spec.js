@@ -698,3 +698,46 @@ it('reopens apartment details when navigating forward', async () => {
     push.mockRestore()
   }
 })
+
+it('closes the floor panel when navigating back to an unselected scene', async () => {
+  const selectedFloor = ref({ floorNumber: 0, apartments: [] })
+  const selectedApartment = ref(null)
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/', component: { render: () => null } }],
+  })
+
+  const sceneUrl = '/?utm_source=test#model'
+  await router.push(sceneUrl)
+  await router.push('/?floor=0&utm_source=test#model')
+
+  const onClose = vi.fn(() => {
+    selectedFloor.value = null
+    selectedApartment.value = null
+  })
+
+  mountQuerySync(router, {
+    threeScene: ref({ selectFloorByNumber: vi.fn() }),
+    selectedFloor,
+    selectedApartment,
+    onClose,
+    onApartmentSelect: vi.fn(),
+    onApartmentBack: vi.fn(),
+  })
+
+  const push = vi.spyOn(router, 'push')
+
+  try {
+    router.back()
+
+    await vi.waitFor(() => {
+      expect(router.currentRoute.value.fullPath).toBe(sceneUrl)
+      expect(selectedFloor.value).toBeNull()
+    })
+
+    expect(onClose).toHaveBeenCalledOnce()
+    expect(push).not.toHaveBeenCalled()
+  } finally {
+    push.mockRestore()
+  }
+})
