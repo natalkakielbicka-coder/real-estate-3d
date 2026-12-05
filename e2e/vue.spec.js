@@ -297,3 +297,34 @@ test('restores the selected apartment after reloading the page', async ({ page }
     return url.searchParams.get('floor') === '0' && url.searchParams.get('apartment') === 'A-0-3'
   })
 })
+
+test('restores the floor list and apartment details with browser Back and Forward', async ({
+  page,
+}) => {
+  await page.goto('/?floor=0')
+
+  const apartmentRow = page
+    .locator('.apartment-row__select')
+    .filter({ has: page.getByText('0.3', { exact: true }) })
+  const detailsPanel = page.locator('.floor-panel__content').filter({
+    has: page.locator('.apartment-details'),
+  })
+  const apartmentTitle = detailsPanel.locator('.floor-panel__title')
+  const hasApartmentUrl = (url) =>
+    url.searchParams.get('floor') === '0' && url.searchParams.get('apartment') === 'A-0-3'
+
+  await apartmentRow.click()
+  await expect(apartmentTitle).toHaveText('0.3')
+  await expect(page).toHaveURL(hasApartmentUrl)
+
+  await page.goBack()
+  await expect(page).toHaveURL(
+    (url) => url.searchParams.get('floor') === '0' && !url.searchParams.has('apartment'),
+  )
+  await expect(detailsPanel).toBeHidden()
+  await expect(apartmentRow).toBeVisible()
+
+  await page.goForward()
+  await expect(page).toHaveURL(hasApartmentUrl)
+  await expect(apartmentTitle).toHaveText('0.3')
+})
