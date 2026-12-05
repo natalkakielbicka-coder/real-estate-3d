@@ -25,3 +25,10 @@ export const buildPresentationQuery = ({ floor, apartment } = {}) => {
 
   return query
 }
+
+export const withoutPresentationSelection = (query) => {
+  const remainingQuery = { ...query }
+  delete remainingQuery.floor
+  delete remainingQuery.apartment
+  return remainingQuery
+}

@@ -1,14 +1,11 @@
 import { computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { isApartmentSelectable } from '@/utils/isApartmentSelectable'
-import { buildPresentationQuery, parsePresentationQuery } from '@/utils/presentationQuery'
-
-const withoutPresentationSelection = (query) => {
-  const remainingQuery = { ...query }
-  delete remainingQuery.floor
-  delete remainingQuery.apartment
-  return remainingQuery
-}
+import {
+  buildPresentationQuery,
+  parsePresentationQuery,
+  withoutPresentationSelection,
+} from '@/utils/presentationQuery'
 
 export const usePresentationQuerySync = ({
   threeScene,
