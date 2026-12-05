@@ -819,3 +819,37 @@ it('keeps the linked floor when the apartment belongs to another floor', async (
   expect(selectedApartment.value).toBeNull()
   expect(onApartmentSelect).not.toHaveBeenCalled()
 })
+
+it('preserves repeated query values when selecting an apartment', async () => {
+  const apartment = { id: 'A-0-3', status: 'available' }
+  const selectedFloor = ref({ floorNumber: 0, apartments: [apartment] })
+  const selectedApartment = ref(null)
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/', component: { render: () => null } }],
+  })
+
+  await router.push('/?floor=0&tag=a&tag=b&utm_source=test#model')
+
+  mountQuerySync(router, {
+    threeScene: ref({ selectFloorByNumber: vi.fn() }),
+    selectedFloor,
+    selectedApartment,
+    onClose: vi.fn(),
+    onApartmentSelect: vi.fn(),
+    onApartmentBack: vi.fn(),
+  })
+
+  selectedApartment.value = apartment
+
+  await vi.waitFor(() => {
+    expect(router.currentRoute.value.query).toEqual({
+      floor: '0',
+      apartment: 'A-0-3',
+      tag: ['a', 'b'],
+      utm_source: 'test',
+    })
+  })
+
+  expect(router.currentRoute.value.hash).toBe('#model')
+})
