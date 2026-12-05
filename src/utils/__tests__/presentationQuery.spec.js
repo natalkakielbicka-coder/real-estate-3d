@@ -36,6 +36,17 @@ describe('parsePresentationQuery', () => {
       expect(parsePresentationQuery({ floor }).floorNumber).toBeNull()
     },
   )
+
+  it.each([
+    ['0', 0],
+    ['12', 12],
+    [' 2 ', 2],
+    ['1.5', null],
+    ['1e0', null],
+    ['0x1', null],
+  ])('parses the floor parameter %j as %j', (floor, expectedFloor) => {
+    expect(parsePresentationQuery({ floor }).floorNumber).toBe(expectedFloor)
+  })
 })
 
 describe('buildPresentationQuery', () => {
