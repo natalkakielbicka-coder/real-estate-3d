@@ -69,17 +69,19 @@ export const usePresentationQuerySync = ({
   )
 
   watch([selectedFloor, selectedApartment], ([floor, apartment], [, previousApartment]) => {
-    if (!floor) {
-      router.push({ query: withoutPresentationSelection(route.query), hash: route.hash })
+    const selectionQuery = buildPresentationQuery({ floor, apartment })
+    const nextFloor = floor ? String(selectionQuery.floor) : undefined
+
+    if (route.query.floor === nextFloor && route.query.apartment === selectionQuery.apartment) {
       return
     }
 
     const query = {
       ...withoutPresentationSelection(route.query),
-      ...buildPresentationQuery({ floor, apartment }),
+      ...selectionQuery,
     }
 
-    if (apartment && previousApartment) {
+    if (floor && apartment && previousApartment) {
       router.replace({ query, hash: route.hash })
     } else {
       router.push({ query, hash: route.hash })
