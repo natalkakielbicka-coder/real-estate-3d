@@ -604,3 +604,47 @@ it('replaces the history entry when the user switches apartments', async () => {
     replace.mockRestore()
   }
 })
+
+it('returns to the floor panel when navigating back from apartment details', async () => {
+  const apartment = { id: 'A-0-3', status: 'available' }
+  const selectedFloor = ref({ floorNumber: 0, apartments: [apartment] })
+  const selectedApartment = ref(apartment)
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/', component: { render: () => null } }],
+  })
+
+  const floorUrl = '/?floor=00&utm_source=test#model'
+  await router.push(floorUrl)
+  await router.push('/?floor=0&apartment=A-0-3&utm_source=test#model')
+
+  const onApartmentBack = vi.fn(() => {
+    selectedApartment.value = null
+  })
+
+  mountQuerySync(router, {
+    threeScene: ref({ selectFloorByNumber: vi.fn() }),
+    selectedFloor,
+    selectedApartment,
+    onClose: vi.fn(),
+    onApartmentSelect: vi.fn(),
+    onApartmentBack,
+  })
+
+  const push = vi.spyOn(router, 'push')
+
+  try {
+    router.back()
+
+    await vi.waitFor(() => {
+      expect(router.currentRoute.value.fullPath).toBe(floorUrl)
+      expect(selectedApartment.value).toBeNull()
+    })
+
+    expect(selectedFloor.value?.floorNumber).toBe(0)
+    expect(onApartmentBack).toHaveBeenCalledOnce()
+    expect(push).not.toHaveBeenCalled()
+  } finally {
+    push.mockRestore()
+  }
+})
