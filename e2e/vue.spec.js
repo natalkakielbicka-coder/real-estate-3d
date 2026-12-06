@@ -406,3 +406,38 @@ test('resets the scene without losing unrelated URL parameters', async ({ page }
   await expect(page.getByRole('button', { name: 'Zamknij panel' })).toHaveCount(0)
   await expect(page.locator('.three-scene canvas')).toBeVisible()
 })
+
+test('reopens a recently viewed apartment after reloading the page', async ({ page }) => {
+  await page.goto('/?floor=0&apartment=A-0-3')
+
+  const apartmentTitle = page
+    .locator('.floor-panel__content')
+    .filter({ has: page.locator('.apartment-details') })
+    .locator('.floor-panel__title')
+
+  await expect(apartmentTitle).toHaveText('0.3')
+  await page.getByRole('button', { name: 'Zamknij panel', exact: true }).click()
+
+  await expect(page).toHaveURL(
+    (url) => !url.searchParams.has('floor') && !url.searchParams.has('apartment'),
+  )
+
+  await page.reload()
+  await expect(apartmentTitle).toHaveCount(0)
+
+  const search = page.locator('.apartment-search')
+  await search.getByRole('button', { name: /Znajdź mieszkanie/ }).click()
+
+  const recentList = search.locator('.apartment-search__recent-list')
+  const recentApartment = recentList.locator('.apartment-search__recent-button').filter({
+    has: page.getByText('0.3', { exact: true }),
+  })
+
+  await expect(recentApartment).toBeVisible()
+  await recentApartment.click()
+
+  await expect(apartmentTitle).toHaveText('0.3')
+  await expect(page).toHaveURL(
+    (url) => url.searchParams.get('floor') === '0' && url.searchParams.get('apartment') === 'A-0-3',
+  )
+})
