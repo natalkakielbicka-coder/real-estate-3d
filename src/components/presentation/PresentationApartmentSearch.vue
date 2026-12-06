@@ -350,45 +350,39 @@ onBeforeUnmount(() => {
 .apartment-search__trigger {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
-  height: 44px;
-  padding: 0 15px;
-  border: 1px solid #dedbd3;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 8px 24px rgba(68, 59, 44, 0.07);
-  color: #4d5248;
-  font: inherit;
-  font-size: 10px;
-  font-weight: 500;
-  cursor: pointer;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
   margin-top: 7px;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--presentation-primary);
+  border-radius: 0.625rem;
+  background: var(--presentation-primary);
+  color: var(--presentation-surface);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
 .apartment-search__trigger:hover {
-  border-color: #bec6b7;
-  background: #f7f8f5;
-  color: #2f352c;
-}
-
-.apartment-search__trigger:focus,
-.apartment-search__trigger:focus-visible {
-  outline: none;
-  border-color: #899c80;
-  background: #ffffff;
-  color: #34452f;
+  background: var(--presentation-ink);
 }
 
 .apartment-search__trigger--active,
-.apartment-search__trigger--active:hover,
-.apartment-search__trigger--active:focus {
-  border-color: #899c80;
-  background: #34452f;
-  color: #ffffff;
+.apartment-search__trigger--active:hover {
+  background: var(--presentation-accent);
+  color: var(--presentation-ink);
+}
+
+.apartment-search__trigger:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: 3px;
 }
 
 .apartment-search__trigger span {
-  font-size: 15px;
+  font-size: 1rem;
 }
 
 .apartment-search__panel {
