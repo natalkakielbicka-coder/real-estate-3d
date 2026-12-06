@@ -64,7 +64,7 @@ const getFloorAriaLabel = (floor) => {
 }
 
 .floor-selector__label {
-  color: #8a8e85;
+  color: var(--presentation-ink);
   font-size: 9px;
   white-space: nowrap;
 }
@@ -76,29 +76,29 @@ const getFloorAriaLabel = (floor) => {
 }
 
 .floor-selector__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   min-width: 32px;
   height: 30px;
   padding: 0 9px;
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: #72776d;
+  color: var(--presentation-ink);
   font: inherit;
   font-size: 9px;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
 }
 
 .floor-selector__item:hover {
-  background: #f1f3ee;
-  color: #34452f;
+  background: var(--presentation-tint);
+  color: var(--presentation-primary);
 }
 
 .floor-selector__item--active {
-  background: #34452f;
-  color: #ffffff;
+  background: var(--presentation-primary);
+  color: var(--presentation-surface);
   font-weight: 600;
 }
 
@@ -106,20 +106,20 @@ const getFloorAriaLabel = (floor) => {
   min-width: 14px;
   padding: 1px 4px;
   border-radius: 999px;
-  background: #edf4eb;
-  color: #557052;
+  background: var(--presentation-tint);
+  color: var(--presentation-primary);
   font-size: 8px;
   font-weight: 600;
   line-height: 1.3;
 }
 
 .floor-selector__item--active .floor-selector__count {
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
+  background: var(--presentation-accent);
+  color: var(--presentation-ink);
 }
 
 .floor-selector__item:focus-visible {
-  outline: 2px solid #9caa88;
+  outline: 2px solid var(--presentation-primary);
   outline-offset: 1px;
 }
 </style>
