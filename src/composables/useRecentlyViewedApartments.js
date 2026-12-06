@@ -35,5 +35,15 @@ export const useRecentlyViewedApartments = () => {
     }
   }
 
-  return { recentlyViewedIds, rememberApartment }
+  const clearRecentlyViewed = () => {
+    recentlyViewedIds.value = []
+
+    try {
+      localStorage.removeItem(storageKey)
+    } catch {
+      // The list remains cleared in memory if storage is blocked.
+    }
+  }
+
+  return { recentlyViewedIds, rememberApartment, clearRecentlyViewed }
 }
