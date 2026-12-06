@@ -1,3 +1,11 @@
+:root {
+  --presentation-primary: #44234f;
+  --presentation-accent: #ffc4a3;
+  --presentation-surface: #fffbf8;
+  --presentation-tint: #fae9e5;
+  --presentation-ink: #2c2130;
+}
+
 *,
 *::before,
 *::after {
