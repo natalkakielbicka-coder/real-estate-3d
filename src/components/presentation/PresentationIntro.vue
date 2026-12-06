@@ -100,25 +100,31 @@ defineEmits(['reset'])
 .presentation-intro__reset {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 11px 15px;
-  border: 1px solid #dedad1;
-  border-radius: 9px;
-  background: #ffffff;
-  box-shadow: 0 6px 20px rgba(57, 51, 41, 0.06);
-  color: #4e514a;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--presentation-primary);
+  border-radius: 0.625rem;
+  background: var(--presentation-surface);
+  color: var(--presentation-primary);
   font: inherit;
-  font-size: 11px;
+  font-size: 0.8125rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .presentation-intro__reset span {
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .presentation-intro__reset:hover {
-  border-color: #c9c2b5;
-  color: #24251f;
+  background: var(--presentation-accent);
+}
+
+.presentation-intro__reset:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: 3px;
 }
 
 @media (max-width: 767px) {
