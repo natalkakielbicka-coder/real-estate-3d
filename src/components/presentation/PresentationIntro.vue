@@ -40,8 +40,13 @@ defineEmits(['reset'])
   gap: 48px;
   min-height: 220px;
   padding: 38px 48px 32px;
-  border-bottom: 1px solid #ebe7de;
-  background: #f7f4ee;
+  border-bottom: 1px solid var(--presentation-tint);
+  background: linear-gradient(
+    110deg,
+    var(--presentation-surface) 45%,
+    var(--presentation-tint) 82%,
+    var(--presentation-accent) 100%
+  );
 }
 
 .presentation-intro__content {
@@ -51,8 +56,8 @@ defineEmits(['reset'])
 .presentation-intro__eyebrow {
   display: block;
   margin-bottom: 12px;
-  color: #9f8b68;
-  font-size: 10px;
+  color: var(--presentation-primary);
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -60,19 +65,19 @@ defineEmits(['reset'])
 
 .presentation-intro h1 {
   margin: 0;
-  color: #24251f;
+  color: var(--presentation-primary);
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(2.8rem, 4vw, 4.4rem);
+  font-size: clamp(2.25rem, 5vw, 4.4rem);
   font-weight: 400;
-  line-height: 0.96;
+  line-height: 1.05;
   letter-spacing: -0.035em;
 }
 
 .presentation-intro p {
   max-width: 560px;
   margin: 20px 0 0;
-  color: #74776f;
-  font-size: 14px;
+  color: var(--presentation-ink);
+  font-size: 1rem;
   line-height: 1.7;
 }
 
@@ -83,7 +88,7 @@ defineEmits(['reset'])
 }
 
 .presentation-intro__accent {
-  color: #b59a70;
+  color: var(--presentation-primary);
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 25px;
   font-style: italic;
