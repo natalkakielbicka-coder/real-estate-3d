@@ -386,6 +386,13 @@ watch(maxPriceInput, (value) => {
           <span>→</span>
         </button>
 
+        <p class="apartment-details__share-status" role="status">
+          <template v-if="linkCopied">Skopiowano link do mieszkania.</template>
+          <template v-else-if="linkCopyFailed">
+            Nie udało się skopiować linku. Możesz go skopiować ręcznie z pola poniżej.
+          </template>
+        </p>
+
         <button
           type="button"
           class="apartment-details__share"
@@ -1587,6 +1594,17 @@ watch(maxPriceInput, (value) => {
   color: #b65d5d;
   font-size: 0.875rem;
   line-height: 1;
+}
+
+.apartment-details__share-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .apartment-details__share-fallback {

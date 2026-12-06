@@ -260,7 +260,12 @@ describe('PresentationPanel', () => {
 
         const input = wrapper.get(fallback)
         expect(input.element.readOnly).toBe(true)
-        expect(input.element.value).toBe(window.location.href)
+        const copiedUrl = new URL(input.element.value)
+
+        expect(copiedUrl.origin).toBe(window.location.origin)
+        expect(copiedUrl.pathname).toBe(window.location.pathname)
+        expect(copiedUrl.searchParams.get('floor')).toBe('1')
+        expect(copiedUrl.searchParams.get('apartment')).toBe('1')
 
         await input.trigger('focus')
 
