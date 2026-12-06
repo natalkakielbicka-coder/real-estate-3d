@@ -324,9 +324,16 @@ onBeforeUnmount(() => {
 
           <ul class="apartment-search__recent-list">
             <li v-for="apartment in recentlyViewedApartments" :key="apartment.id">
-              <strong>{{ apartment.number }}</strong>
-              <span>{{ formatFloorLabel(apartment.floorNumber) }}</span>
-              <span>{{ formatPrice(apartment.price) }}</span>
+              <button
+                type="button"
+                class="apartment-search__recent-button"
+                :disabled="!isApartmentSelectable(apartment)"
+                @click="handleApartmentSelect(apartment)"
+              >
+                <strong>{{ apartment.number }}</strong>
+                <span>{{ formatFloorLabel(apartment.floorNumber) }}</span>
+                <span>{{ formatPrice(apartment.price) }}</span>
+              </button>
             </li>
           </ul>
         </div>
@@ -623,16 +630,37 @@ h3.apartment-search__apartments-title {
   list-style: none;
 }
 
-.apartment-search__recent-list li {
+.apartment-search__recent-button {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.375rem 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
   border-radius: 0.5rem;
   background: var(--presentation-tint);
   color: var(--presentation-ink);
+  font: inherit;
   font-size: 0.75rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.apartment-search__recent-button:hover:not(:disabled) {
+  border-color: var(--presentation-primary);
+  background: var(--presentation-surface);
+}
+
+.apartment-search__recent-button:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: 2px;
+}
+
+.apartment-search__recent-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .apartment-search__recent-list strong {
