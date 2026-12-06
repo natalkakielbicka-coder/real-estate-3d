@@ -9,6 +9,7 @@ import ApartmentFloorPlan from '@/components/floor-plan/ApartmentFloorPlan.vue'
 import { usePresentationState } from '@/composables/usePresentationState'
 import { usePresentationQuerySync } from '@/composables/usePresentationQuerySync'
 import { useFavorites } from '@/composables/useFavorites'
+import { useRecentlyViewedApartments } from '@/composables/useRecentlyViewedApartments'
 
 const threeScene = ref(null)
 const isFloorPlanOpen = ref(false)
@@ -39,6 +40,16 @@ const {
   handleSearchResults,
   handleSearchClear,
 } = usePresentationState({ threeScene })
+
+const { rememberApartment } = useRecentlyViewedApartments()
+
+watch(
+  () => selectedApartment.value?.id,
+  (apartmentId) => {
+    if (apartmentId) rememberApartment(apartmentId)
+  },
+  { immediate: true },
+)
 
 const openFloorPlan = async () => {
   if (!selectedApartment.value || isFloorPlanOpen.value) {
