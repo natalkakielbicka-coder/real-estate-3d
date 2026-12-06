@@ -10,6 +10,7 @@ import {
 import { getAllApartments } from '../../utils/getAllApartments'
 import { isApartmentSelectable } from '../../utils/isApartmentSelectable'
 import { useApartmentSearch } from '../../composables/useApartmentSearch'
+import { apartmentStatuses } from '../../constants/apartmentStatuses'
 
 const props = defineProps({
   recentlyViewedIds: {
@@ -353,6 +354,18 @@ onBeforeUnmount(() => {
                 <strong>{{ apartment.number }}</strong>
                 <span>{{ formatFloorLabel(apartment.floorNumber) }}</span>
                 <span>{{ formatPrice(apartment.price) }}</span>
+
+                <span
+                  v-if="apartmentStatuses[apartment.status]"
+                  class="apartment-search__recent-status"
+                >
+                  <span
+                    class="apartment-search__recent-status-dot"
+                    :style="{ backgroundColor: apartmentStatuses[apartment.status].cssColor }"
+                    aria-hidden="true"
+                  ></span>
+                  {{ apartmentStatuses[apartment.status].label }}
+                </span>
               </button>
             </li>
           </ul>
@@ -707,6 +720,29 @@ onBeforeUnmount(() => {
 .apartment-search__recent-button:disabled {
   cursor: not-allowed;
   opacity: 0.55;
+}
+
+.apartment-search__recent-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 999px;
+  background: var(--presentation-surface);
+  color: var(--presentation-ink);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.apartment-search__recent-status-dot {
+  flex: 0 0 0.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.apartment-search__recent-button:disabled .apartment-search__recent-status {
+  font-weight: 700;
 }
 
 .apartment-search__recent-list strong {
