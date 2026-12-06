@@ -235,7 +235,7 @@ usePresentationQuerySync({
   min-height: 100dvh;
   overflow-x: clip;
   overflow-y: visible;
-  background: #f7f4ee;
+  background: var(--presentation-surface);
 }
 
 .presentation__scene {
