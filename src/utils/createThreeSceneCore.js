@@ -8,7 +8,7 @@ export const createThreeSceneCore = ({
 }) => {
   const scene = new THREE.Scene()
 
-  scene.background = new THREE.Color(0xf4f1e9)
+  scene.background = new THREE.Color(0xfffbf8)
 
   const camera = new THREE.PerspectiveCamera(
     45,

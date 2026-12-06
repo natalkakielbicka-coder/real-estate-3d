@@ -6,7 +6,7 @@ export const createGroundMesh = ({ buildingWidth, buildingDepth }) => {
   const groundGeometry = new THREE.PlaneGeometry(20, 20)
 
   const groundMaterial = new THREE.MeshStandardMaterial({
-    color: 0xcfd8c4,
+    color: 0xeadaca,
     roughness: 1,
   })
 
@@ -21,7 +21,7 @@ export const createGroundMesh = ({ buildingWidth, buildingDepth }) => {
   const platformGeometry = new THREE.BoxGeometry(buildingWidth + 1.4, 0.08, buildingDepth + 1.4)
 
   const platformMaterial = new THREE.MeshStandardMaterial({
-    color: 0xcfd8c4,
+    color: 0xdcc5b3,
     roughness: 0.95,
   })
 
@@ -34,7 +34,7 @@ export const createGroundMesh = ({ buildingWidth, buildingDepth }) => {
   group.add(platform)
 
   const pathMaterial = new THREE.MeshStandardMaterial({
-    color: 0xd8d4ca,
+    color: 0xf3e8dc,
     roughness: 0.95,
   })
 
