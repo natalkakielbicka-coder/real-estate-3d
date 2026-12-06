@@ -338,7 +338,7 @@ watch(maxPriceInput, (value) => {
             <strong>{{ selectedFloor.buildingName }}</strong>
           </div>
 
-          <div class="apartment-details__item">
+          <div class="apartment-details__item apartment-details__item--price">
             <span>Cena</span>
             <strong>{{ formatPrice(selectedApartment.price) }}</strong>
           </div>
@@ -1149,26 +1149,35 @@ watch(maxPriceInput, (value) => {
 }
 
 .apartment-details__item {
-  padding: 16px;
-  border: 1px solid #ebe7df;
-  border-radius: 11px;
-  background: #faf9f6;
+  padding: 1rem;
+  border: 1px solid #e3d4df;
+  border-radius: 0.75rem;
+  background: var(--presentation-surface);
 }
 
 .apartment-details__item span {
   display: block;
-  margin-bottom: 7px;
-  color: #969a91;
-  font-size: 8px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  margin-bottom: 0.375rem;
+  color: var(--presentation-ink);
+  font-size: 0.6875rem;
+  font-weight: 600;
 }
 
 .apartment-details__item strong {
   display: block;
-  color: #33372f;
-  font-size: 16px;
-  font-weight: 500;
+  color: var(--presentation-primary);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.apartment-details__item--price {
+  border-color: var(--presentation-accent);
+  background: var(--presentation-accent);
+}
+
+.apartment-details__item--price strong {
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 
 .apartment-details__navigation {
@@ -1178,29 +1187,36 @@ watch(maxPriceInput, (value) => {
   margin-top: 18px;
 }
 
-.apartment-details__navigation-button {
-  padding: 11px 12px;
-  border: 1px solid #dedad1;
-  border-radius: 9px;
-  background: #fff;
-  color: #60655b;
+.apartment-details__navigation-button,
+.apartment-details__share {
+  min-height: 2.5rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #b99bb3;
+  border-radius: 0.625rem;
+  background: var(--presentation-surface);
+  color: var(--presentation-primary);
   font: inherit;
-  font-size: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.apartment-details__navigation-button:hover:not(:disabled) {
-  border-color: #aeb7a5;
-  background: #f7f9f5;
-  color: #2e342b;
+.apartment-details__share {
+  width: 100%;
+  margin-top: 0.5rem;
 }
 
-.apartment-details__navigation-button:disabled {
-  cursor: default;
-  opacity: 0.35;
+.apartment-details__navigation-button:hover:not(:disabled),
+.apartment-details__share:hover:not(:disabled) {
+  border-color: var(--presentation-primary);
+  background: var(--presentation-tint);
 }
 
-/* Przycisk rzutu 2D */
+.apartment-details__navigation-button:disabled,
+.apartment-details__share:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
 
 .apartment-details__floor-plan {
   display: flex;
@@ -1212,50 +1228,24 @@ watch(maxPriceInput, (value) => {
   padding: 1rem 1.25rem;
   border: 0;
   border-radius: 0.75rem;
-  background: #34452f;
-  color: #fff;
+  background: var(--presentation-primary);
+  color: var(--presentation-surface);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease;
 }
 
 .apartment-details__floor-plan:hover {
-  background: #536b4a;
+  background: var(--presentation-ink);
 }
 
-.apartment-details__floor-plan:focus-visible {
-  outline: 2px solid #899c80;
-  outline-offset: 3px;
-}
-
-/* Udostępnianie mieszkania */
-
-.apartment-details__share {
-  width: 100%;
-  height: 36px;
-  margin-top: 8px;
-  padding: 0 12px;
-  border: 1px solid #dedad1;
-  border-radius: 9px;
-  background: #faf9f6;
-  color: #60655b;
-  font: inherit;
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.apartment-details__share:hover {
-  border-color: #aeb7a5;
-  color: #2e342b;
-}
-
+.apartment-details__navigation-button:focus-visible,
+.apartment-details__floor-plan:focus-visible,
 .apartment-details__share:focus-visible {
-  outline: 2px solid #9caa88;
+  outline: 2px solid var(--presentation-primary);
   outline-offset: 3px;
 }
-
 /* Ulubione w szczegółach mieszkania */
 
 .floor-panel__favorite {
