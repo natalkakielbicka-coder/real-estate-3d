@@ -49,11 +49,11 @@ defineEmits(['select-floor', 'select-apartment', 'filter-results', 'clear-filter
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 1.25rem;
   min-height: 56px;
-  padding: 8px 16px;
-  border-bottom: 1px solid #ebe7de;
-  background: #ffffff;
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--presentation-tint);
+  background: var(--presentation-surface);
 }
 
 .scene-toolbar__left,
@@ -85,15 +85,15 @@ defineEmits(['select-floor', 'select-apartment', 'filter-results', 'clear-filter
 }
 
 .scene-toolbar__mode strong {
-  color: #30342d;
-  font-size: 10px;
+  color: var(--presentation-primary);
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.2;
 }
 
 .scene-toolbar__mode span:last-child {
-  color: #969990;
-  font-size: 8px;
+  color: var(--presentation-ink);
+  font-size: 0.625rem;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -105,8 +105,8 @@ defineEmits(['select-floor', 'select-apartment', 'filter-results', 'clear-filter
   height: 28px;
   flex-shrink: 0;
   border-radius: 7px;
-  background: #f3f1eb;
-  color: #708066;
+  background: var(--presentation-accent);
+  color: var(--presentation-primary);
   font-size: 13px;
 }
 
@@ -138,7 +138,7 @@ defineEmits(['select-floor', 'select-apartment', 'filter-results', 'clear-filter
 
   .scene-toolbar__right {
     padding-top: 8px;
-    border-top: 1px solid #f0ede6;
+    border-top: 1px solid var(--presentation-tint);
   }
 }
 
