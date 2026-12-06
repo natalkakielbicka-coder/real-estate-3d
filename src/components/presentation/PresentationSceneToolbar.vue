@@ -8,6 +8,10 @@ defineProps({
     type: Object,
     default: null,
   },
+  recentlyViewedIds: {
+    type: Array,
+    default: () => [],
+  },
 })
 
 defineEmits(['select-floor', 'select-apartment', 'filter-results', 'clear-filter-results'])
@@ -33,6 +37,7 @@ defineEmits(['select-floor', 'select-apartment', 'filter-results', 'clear-filter
 
     <div class="scene-toolbar__right">
       <PresentationApartmentSearch
+        :recently-viewed-ids="recentlyViewedIds"
         @select-apartment="$emit('select-apartment', $event)"
         @filter-results="$emit('filter-results', $event)"
         @clear-filter-results="$emit('clear-filter-results')"

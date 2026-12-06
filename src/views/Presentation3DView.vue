@@ -41,7 +41,7 @@ const {
   handleSearchClear,
 } = usePresentationState({ threeScene })
 
-const { rememberApartment } = useRecentlyViewedApartments()
+const { recentlyViewedIds, rememberApartment } = useRecentlyViewedApartments()
 
 watch(
   () => selectedApartment.value?.id,
@@ -156,6 +156,7 @@ usePresentationQuerySync({
     <section class="presentation__stage">
       <PresentationSceneToolbar
         :selected-floor="selectedFloor"
+        :recently-viewed-ids="recentlyViewedIds"
         @select-floor="handleFloorSelectorSelect"
         @select-apartment="handleSearchApartmentSelect"
         @filter-results="handleSearchResults"

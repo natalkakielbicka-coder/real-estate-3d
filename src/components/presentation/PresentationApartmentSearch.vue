@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, useId, watch, computed } from 'vue'
 import { buildings } from '../../data/buildings'
 import {
   getRoomsLabel,
@@ -10,6 +10,20 @@ import {
 import { getAllApartments } from '../../utils/getAllApartments'
 import { isApartmentSelectable } from '../../utils/isApartmentSelectable'
 import { useApartmentSearch } from '../../composables/useApartmentSearch'
+
+const props = defineProps({
+  recentlyViewedIds: {
+    type: Array,
+    default: () => [],
+  },
+})
+
+const allApartments = getAllApartments(buildings)
+const apartmentsById = new Map(allApartments.map((apartment) => [apartment.id, apartment]))
+
+const recentlyViewedApartments = computed(() =>
+  props.recentlyViewedIds.map((id) => apartmentsById.get(id)).filter(Boolean),
+)
 
 const emit = defineEmits(['select-apartment', 'filter-results', 'clear-filter-results'])
 
@@ -46,7 +60,7 @@ const {
   toggleRoom,
   toggleStatus,
   resetFilters: resetSearchFilters,
-} = useApartmentSearch(getAllApartments(buildings))
+} = useApartmentSearch(allApartments)
 
 watch(rangeError, (error) => {
   if (error) {
@@ -301,6 +315,21 @@ onBeforeUnmount(() => {
           Pokaż mieszkania
           <span>→</span>
         </button>
+
+        <div
+          v-if="!showResults && recentlyViewedApartments.length"
+          class="apartment-search__apartments"
+        >
+          <h3 class="apartment-search__apartments-title">Ostatnio oglądane</h3>
+
+          <ul class="apartment-search__recent-list">
+            <li v-for="apartment in recentlyViewedApartments" :key="apartment.id">
+              <strong>{{ apartment.number }}</strong>
+              <span>{{ formatFloorLabel(apartment.floorNumber) }}</span>
+              <span>{{ formatPrice(apartment.price) }}</span>
+            </li>
+          </ul>
+        </div>
 
         <div v-if="showResults && !rangeError" class="apartment-search__apartments">
           <span v-if="filteredApartments.length" class="apartment-search__apartments-title">
@@ -580,6 +609,34 @@ onBeforeUnmount(() => {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+h3.apartment-search__apartments-title {
+  margin-top: 0;
+}
+
+.apartment-search__recent-list {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apartment-search__recent-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.375rem 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--presentation-tint);
+  color: var(--presentation-ink);
+  font-size: 0.75rem;
+}
+
+.apartment-search__recent-list strong {
+  color: var(--presentation-primary);
 }
 
 .apartment-search__apartment {
