@@ -352,8 +352,12 @@ onBeforeUnmount(() => {
                 @click="handleApartmentSelect(apartment)"
               >
                 <strong>{{ apartment.number }}</strong>
-                <span>{{ formatFloorLabel(apartment.floorNumber) }}</span>
-                <span>{{ formatPrice(apartment.price) }}</span>
+                <span class="apartment-search__recent-floor">
+                  {{ formatFloorLabel(apartment.floorNumber) }}
+                </span>
+                <span class="apartment-search__recent-price">
+                  {{ formatPrice(apartment.price) }}
+                </span>
 
                 <span
                   v-if="apartmentStatuses[apartment.status]"
@@ -942,6 +946,37 @@ onBeforeUnmount(() => {
   .apartment-search__apartments-list {
     max-height: none;
     overflow-y: visible;
+  }
+}
+
+@media (max-width: 479px) {
+  .apartment-search__recent-button {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.375rem 0.5rem;
+    padding: 0.625rem;
+  }
+
+  .apartment-search__recent-button strong {
+    font-size: 0.875rem;
+  }
+
+  .apartment-search__recent-floor {
+    justify-self: end;
+    text-align: right;
+  }
+
+  .apartment-search__recent-price {
+    color: var(--presentation-primary);
+    font-weight: 700;
+  }
+
+  .apartment-search__recent-status {
+    justify-self: end;
+    max-width: 100%;
+    padding-inline: 0.375rem;
+    overflow-wrap: anywhere;
   }
 }
 </style>
