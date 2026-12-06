@@ -150,10 +150,14 @@ let copyFeedbackTimeout
 let activeCopyRequest
 
 const copyApartmentLink = async () => {
-  if (isCopyingLink.value) return
+  const { selectedFloor, selectedApartment } = props
+  if (isCopyingLink.value || !selectedFloor || !selectedApartment) return
 
+  const url = new URL(window.location.href)
+  url.searchParams.set('floor', String(selectedFloor.floorNumber))
+  url.searchParams.set('apartment', selectedApartment.id)
+  const link = url.href
   const request = Symbol()
-  const link = window.location.href
 
   activeCopyRequest = request
   isCopyingLink.value = true
