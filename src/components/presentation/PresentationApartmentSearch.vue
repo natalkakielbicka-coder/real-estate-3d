@@ -389,57 +389,69 @@ onBeforeUnmount(() => {
   position: absolute;
   top: calc(100% + 10px);
   left: 0;
-  width: 310px;
-  padding: 20px;
-  border: 1px solid #e4e0d7;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 20px 50px rgba(62, 54, 43, 0.14);
-  backdrop-filter: blur(14px);
   z-index: 100;
+  width: 310px;
+  padding: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--presentation-primary) 20%, var(--presentation-tint));
+  border-radius: 0.875rem;
+  background: var(--presentation-surface);
+  box-shadow: 0 1.25rem 3rem rgb(68 35 79 / 18%);
 }
 
 .apartment-search__heading {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 24px;
+  gap: 1rem;
+  margin-bottom: 1.125rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--presentation-tint);
 }
 
 .apartment-search__heading > div {
   display: grid;
-  gap: 4px;
+  gap: 0.25rem;
 }
 
 .apartment-search__heading span {
-  color: #9c8b6b;
-  font-size: 8px;
+  color: var(--presentation-primary);
+  font-size: 0.625rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .apartment-search__heading strong {
-  color: #2e312a;
+  color: var(--presentation-primary);
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 21px;
+  font-size: 1.375rem;
   font-weight: 400;
+  line-height: 1.15;
 }
 
 .apartment-search__close {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
   padding: 0;
-  border: 1px solid #e3dfd6;
+  border: 0;
   border-radius: 50%;
-  background: #f8f6f1;
-  color: #6f736a;
+  background: var(--presentation-accent);
+  color: var(--presentation-ink);
   font: inherit;
-  font-size: 17px;
+  font-size: 1.125rem;
   cursor: pointer;
+}
+
+.apartment-search__close:hover {
+  background: var(--presentation-tint);
+}
+
+.apartment-search__close:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: 3px;
 }
 
 .apartment-search__section + .apartment-search__section {
