@@ -253,10 +253,10 @@ usePresentationQuerySync({
   margin: 0 28px 24px;
   z-index: 13;
   overflow: visible;
-  border: 1px solid #e4e0d7;
   border-radius: 18px;
-  background: #ffffff;
-  box-shadow: 0 18px 50px rgba(68, 59, 44, 0.08);
+  border: 1px solid color-mix(in srgb, var(--presentation-primary) 18%, var(--presentation-tint));
+  background: var(--presentation-surface);
+  box-shadow: 0 1rem 2.5rem rgb(68 35 79 / 12%);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
 }
