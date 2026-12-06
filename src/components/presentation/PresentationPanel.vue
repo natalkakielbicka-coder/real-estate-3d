@@ -973,9 +973,9 @@ watch(maxPriceInput, (value) => {
   width: 100%;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #ebe7df;
-  border-radius: 11px;
-  background: #fff;
+  border: 1px solid #e3d4df;
+  border-radius: 0.75rem;
+  background: var(--presentation-surface);
   transition:
     border-color 0.2s ease,
     background-color 0.2s ease,
@@ -983,21 +983,19 @@ watch(maxPriceInput, (value) => {
 }
 
 .apartment-row:hover {
-  border-color: #cacfc4;
-  background: #fbfcfa;
-  box-shadow: 0 8px 20px rgba(63, 70, 57, 0.06);
+  border-color: #b99bb3;
+  background: var(--presentation-tint);
+  box-shadow: 0 0.5rem 1.25rem rgb(68 35 79 / 8%);
 }
-
-/* Przycisk otwierania szczegółów */
 
 .apartment-row__select {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 0.5rem;
   min-width: 0;
-  padding: 12px;
+  padding: 0.75rem;
   border: 0;
   background: transparent;
   color: inherit;
@@ -1007,13 +1005,13 @@ watch(maxPriceInput, (value) => {
 }
 
 .apartment-row__select:focus-visible {
-  outline: 2px solid #799274;
+  outline: 2px solid var(--presentation-primary);
   outline-offset: -3px;
 }
 
 .apartment-row__select:disabled {
   cursor: not-allowed;
-  opacity: 0.48;
+  opacity: 0.55;
 }
 
 .apartment-row__main {
@@ -1022,31 +1020,30 @@ watch(maxPriceInput, (value) => {
 
 .apartment-row__main strong {
   display: block;
-  margin-bottom: 3px;
-  color: #30342d;
-  font-size: 14px;
-  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--presentation-primary);
+  font-size: 0.9375rem;
+  font-weight: 700;
 }
 
-.apartment-row__main span {
+.apartment-row__main :where(span) {
   display: block;
-  color: #8b9087;
-  font-size: 10px;
+  color: var(--presentation-ink);
+  font-size: 0.6875rem;
+  line-height: 1.4;
 }
 
 .apartment-row__price {
-  margin-top: 5px;
-  color: #4f554c !important;
-  font-size: 12px !important;
-  font-weight: 600;
+  margin-top: 0.375rem;
+  color: var(--presentation-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .apartment-row__price-per-meter {
-  display: block;
-  margin-top: 0.25rem;
-  color: #7b8577;
+  margin-top: 0.125rem;
+  color: #65556a;
   font-size: 0.6875rem;
-  line-height: 1.4;
 }
 
 .apartment-row__status {
