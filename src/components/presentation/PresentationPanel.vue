@@ -1379,7 +1379,7 @@ watch(maxPriceInput, (value) => {
   gap: 0.625rem;
   margin-top: 0.875rem;
   margin-bottom: 0.875rem;
-  color: #60655b;
+  color: var(--presentation-ink);
   font-size: 0.75rem;
   cursor: pointer;
 }
@@ -1388,12 +1388,12 @@ watch(maxPriceInput, (value) => {
   width: 1rem;
   height: 1rem;
   margin: 0;
-  accent-color: #657d62;
+  accent-color: var(--presentation-primary);
   cursor: pointer;
 }
 
 .floor-panel__checkbox input:focus-visible {
-  outline: 2px solid #799274;
+  outline: 2px solid var(--presentation-primary);
   outline-offset: 3px;
 }
 
@@ -1405,7 +1405,7 @@ watch(maxPriceInput, (value) => {
 }
 
 .floor-panel__sort label {
-  color: #747970;
+  color: var(--presentation-primary);
   font-size: 0.6875rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -1414,23 +1414,23 @@ watch(maxPriceInput, (value) => {
 .floor-panel__sort select {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #dedad1;
+  border: 1px solid #b99bb3;
   border-radius: 0.5rem;
-  background: #fff;
-  color: #30342d;
+  background: var(--presentation-surface);
+  color: var(--presentation-ink);
   font: inherit;
   font-size: 0.875rem;
   cursor: pointer;
 }
 
 .floor-panel__sort select:focus-visible {
-  outline: 2px solid #799274;
+  outline: 2px solid var(--presentation-primary);
   outline-offset: 2px;
 }
 
 .floor-panel__sort-description {
   margin: 0;
-  color: #747970;
+  color: var(--presentation-ink);
   font-size: 0.6875rem;
   line-height: 1.5;
 }
@@ -1441,7 +1441,7 @@ watch(maxPriceInput, (value) => {
   padding: 0;
   border: 0;
   background: transparent;
-  color: #657d62;
+  color: var(--presentation-primary);
   font: inherit;
   font-size: 0.75rem;
   font-weight: 600;
@@ -1449,12 +1449,12 @@ watch(maxPriceInput, (value) => {
 }
 
 .floor-panel__reset:hover {
-  color: #34452f;
+  color: var(--presentation-ink);
   text-decoration: underline;
 }
 
 .floor-panel__reset:focus-visible {
-  outline: 2px solid #799274;
+  outline: 2px solid var(--presentation-primary);
   outline-offset: 3px;
 }
 
@@ -1472,12 +1472,12 @@ watch(maxPriceInput, (value) => {
   align-items: center;
   gap: 0.5rem;
   padding: 0.375rem 0.5rem 0.375rem 0.75rem;
-  border: 1px solid #cddfca;
+  border: 1px solid #d8c1d2;
   border-radius: 999px;
-  background: #edf4eb;
-  color: #557052;
+  background: var(--presentation-tint);
+  color: var(--presentation-primary);
   font: inherit;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -1486,8 +1486,8 @@ watch(maxPriceInput, (value) => {
 }
 
 .floor-panel__filter-tag:hover {
-  border-color: #9cba97;
-  background: #dcebd8;
+  border-color: var(--presentation-primary);
+  background: var(--presentation-surface);
 }
 
 .floor-panel__filter-tag span {
@@ -1497,18 +1497,14 @@ watch(maxPriceInput, (value) => {
   width: 1.125rem;
   height: 1.125rem;
   border-radius: 50%;
-  background: #d2e3ce;
-  color: #34452f;
+  background: var(--presentation-accent);
+  color: var(--presentation-ink);
   font-size: 0.875rem;
   line-height: 1;
 }
 
-.floor-panel__filter-tag:hover span {
-  background: #bcd5b6;
-}
-
 .floor-panel__filter-tag:focus-visible {
-  outline: 2px solid #799274;
+  outline: 2px solid var(--presentation-primary);
   outline-offset: 3px;
 }
 
