@@ -320,9 +320,8 @@ onBeforeUnmount(() => {
                 <strong>{{ apartment.number }}</strong>
 
                 <span class="apartment-search__meta">
-                  {{ getRoomsLabel(apartment.rooms) }}
-                  ·
-                  {{ apartment.area }} m² · {{ formatPrice(apartment.price) }}
+                  {{ getRoomsLabel(apartment.rooms) }} · {{ apartment.area }} m²
+                  <span class="apartment-search__price">{{ formatPrice(apartment.price) }}</span>
                 </span>
               </div>
 
@@ -567,6 +566,12 @@ onBeforeUnmount(() => {
   border-top: 1px solid #ebe7df;
 }
 
+.apartment-search__apartments-list {
+  gap: 0.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
 .apartment-search__apartments-title {
   display: block;
   margin-bottom: 10px;
@@ -577,55 +582,67 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
 }
 
-.apartment-search__apartments-list {
-  display: grid;
-  gap: 6px;
-  max-height: 220px;
-  overflow-y: auto;
-}
-
 .apartment-search__apartment {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: 0.75rem;
   width: 100%;
-  padding: 10px 11px;
-  border: 1px solid #e7e3da;
-  border-radius: 8px;
-  background: #ffffff;
-  color: inherit;
+  padding: 0.75rem;
+  border: 1px solid #e3d4df;
+  border-radius: 0.625rem;
+  background: var(--presentation-surface);
+  color: var(--presentation-ink);
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
 
 .apartment-search__apartment:hover:not(:disabled) {
-  border-color: #aeb9a6;
-  background: #f7f9f5;
+  border-color: var(--presentation-primary);
+  background: var(--presentation-tint);
+}
+
+.apartment-search__apartment:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: -2px;
 }
 
 .apartment-search__apartment:disabled {
   cursor: not-allowed;
-  opacity: 0.45;
+  opacity: 0.55;
 }
 
 .apartment-search__apartment strong {
   display: block;
-  margin-bottom: 3px;
-  color: #343931;
-  font-size: 11px;
+  margin-bottom: 0.25rem;
+  color: var(--presentation-primary);
+  font-size: 0.9375rem;
 }
 
-.apartment-search__apartment div span {
-  color: #8a8e85;
-  font-size: 9px;
+.apartment-search__meta {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.apartment-search__price {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--presentation-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .apartment-search__floor {
   flex-shrink: 0;
-  color: #697263;
-  font-size: 8px;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 999px;
+  background: var(--presentation-tint);
+  color: var(--presentation-primary);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .apartment-search__empty {
