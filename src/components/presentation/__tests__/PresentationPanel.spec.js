@@ -209,6 +209,37 @@ describe('PresentationPanel', () => {
     }
   })
 
+  it('copies a link to the selected ground-floor apartment', async () => {
+    const floor = createFloor(['available'])
+    floor.floorNumber = 0
+
+    const [apartment] = floor.apartments
+    apartment.id = 'A-0-3'
+
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
+
+    try {
+      const wrapper = mountPanel(floor)
+      await wrapper.setProps({ selectedApartment: apartment })
+
+      await wrapper.get('.apartment-details__share').trigger('click')
+      await flushPromises()
+
+      expect(writeText).toHaveBeenCalledOnce()
+
+      const [[link]] = writeText.mock.calls
+      const copiedUrl = new URL(link)
+
+      expect(copiedUrl.origin).toBe(window.location.origin)
+      expect(copiedUrl.pathname).toBe(window.location.pathname)
+      expect(copiedUrl.searchParams.get('floor')).toBe('0')
+      expect(copiedUrl.searchParams.get('apartment')).toBe('A-0-3')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it('ignores a second copy click while the first clipboard write is pending', async () => {
     const { promise, resolve } = Promise.withResolvers()
     const writeText = vi.fn().mockReturnValue(promise)
