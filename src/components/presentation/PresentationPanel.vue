@@ -1639,23 +1639,26 @@ watch(maxPriceInput, (value) => {
     right: 12px;
     bottom: 12px;
     left: 12px;
-    padding: 22px 16px;
+    padding: 1.25rem 1rem;
   }
 
   .apartment-row__select {
-    gap: 8px;
-    padding: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.625rem 0.75rem;
   }
 
   .apartment-row__favorite {
-    flex-basis: 36px;
-    width: 36px;
-    height: 36px;
-    margin-right: 4px;
+    flex-basis: 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: 0.25rem;
   }
 
   .apartment-row__status {
-    font-size: 7px;
+    font-size: 0.625rem;
   }
 }
 </style>

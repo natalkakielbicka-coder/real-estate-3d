@@ -129,19 +129,31 @@ defineEmits(['reset'])
 
 @media (max-width: 767px) {
   .presentation-intro {
-    grid-template-columns: 1fr;
-    gap: 22px;
-    min-height: 230px;
-    padding: 28px 24px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    min-height: 0;
+    padding: 1.5rem 1rem;
+  }
+
+  .presentation-intro h1 {
+    font-size: clamp(2rem, 8vw, 2.75rem);
+  }
+
+  .presentation-intro p {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
   }
 
   .presentation-intro__aside {
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 0.75rem;
   }
 
   .presentation-intro__accent {
-    font-size: 19px;
+    font-size: 1.125rem;
   }
 }
 </style>
