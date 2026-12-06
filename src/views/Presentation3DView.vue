@@ -297,7 +297,7 @@ usePresentationQuerySync({
 .floor-plan-modal__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(22, 30, 20, 0.65);
+  background: rgb(44 33 48 / 65%);
   backdrop-filter: blur(6px);
 }
 
@@ -309,9 +309,10 @@ usePresentationQuerySync({
   max-height: 90vh;
   overflow-y: auto;
   padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid #e3d4df;
   border-radius: 1.25rem;
-  background: #fff;
-  box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.2);
+  background: var(--presentation-surface);
+  box-shadow: 0 1.5rem 5rem rgb(44 33 48 / 28%);
 }
 
 .floor-plan-modal__header {
@@ -319,11 +320,13 @@ usePresentationQuerySync({
   justify-content: space-between;
   align-items: flex-start;
   gap: 1.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--presentation-tint);
 }
 
 .floor-plan-modal__eyebrow {
-  color: #899c80;
+  color: var(--presentation-primary);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -332,45 +335,41 @@ usePresentationQuerySync({
 
 .floor-plan-modal__header h2 {
   margin: 0.5rem 0;
-  color: #34452f;
+  color: var(--presentation-primary);
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.1;
 }
 
 .floor-plan-modal__header p {
   margin: 0;
-  color: #747e70;
+  color: var(--presentation-ink);
 }
 
 .floor-plan-modal__close {
-  flex-shrink: 0;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid #e2ded5;
+  padding: 0;
+  border: 1px solid transparent;
   border-radius: 50%;
-  background: #f7f4ee;
-  color: #34452f;
+  background: var(--presentation-accent);
+  color: var(--presentation-ink);
   font-size: 1.5rem;
+  line-height: 1;
   cursor: pointer;
 }
 
-.floor-plan-modal__body {
-  width: 100%;
-}
-
-.floor-plan-modal-enter-active,
-.floor-plan-modal-leave-active {
-  transition: opacity 0.25s ease;
-}
-
-.floor-plan-modal-enter-from,
-.floor-plan-modal-leave-to {
-  opacity: 0;
+.floor-plan-modal__close:hover {
+  border-color: var(--presentation-primary);
+  background: var(--presentation-tint);
 }
 
 .floor-plan-modal__close:focus-visible {
-  outline: 2px solid #899c80;
+  outline: 2px solid var(--presentation-primary);
   outline-offset: 3px;
 }
 
