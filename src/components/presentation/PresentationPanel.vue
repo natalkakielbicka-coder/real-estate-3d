@@ -824,43 +824,44 @@ watch(maxPriceInput, (value) => {
 /* Dostępność mieszkań */
 
 .floor-panel__availability {
-  margin-top: 22px;
-  padding: 16px;
-  border: 1px solid #ebe7df;
-  border-radius: 12px;
-  background: #faf8f4;
+  margin-top: 1.375rem;
+  padding: 1rem;
+  border: 1px solid #e3d4df;
+  border-radius: 0.75rem;
+  background: var(--presentation-tint);
 }
 
 .floor-panel__availability-header {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 10px;
-  color: #8b8f86;
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.floor-panel__availability-header strong {
-  color: #657d62;
-  font-size: 11px;
+  gap: 1rem;
+  margin-bottom: 0.625rem;
+  color: var(--presentation-ink);
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
+.floor-panel__availability-header strong {
+  color: var(--presentation-primary);
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .floor-panel__availability-track {
-  height: 4px;
+  height: 0.5rem;
   overflow: hidden;
   border-radius: 999px;
-  background: #e7e4dc;
+  background: #dbc7d8;
 }
 
 .floor-panel__availability-progress {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: #799274;
+  background: var(--presentation-primary);
 }
 
 .floor-panel__status-counts {
