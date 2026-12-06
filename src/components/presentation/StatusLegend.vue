@@ -25,8 +25,10 @@ const legendItems = Object.entries(apartmentStatuses).map(([status, config]) => 
 <style scoped>
 .status-legend {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  justify-content: flex-end;
+  gap: 0.375rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -35,32 +37,32 @@ const legendItems = Object.entries(apartmentStatuses).map(([status, config]) => 
 .status-legend__item {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  color: #777b72;
-  font-size: 8px;
-  line-height: 1;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  background: var(--presentation-tint);
+  color: var(--presentation-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
   white-space: nowrap;
 }
 
 .status-legend__dot {
-  width: 6px;
-  height: 6px;
+  width: 0.5rem;
+  height: 0.5rem;
   flex-shrink: 0;
   border-radius: 50%;
 }
 
 @media (max-width: 767px) {
   .status-legend {
-    gap: 10px;
+    gap: 0.25rem;
   }
 
   .status-legend__item {
-    font-size: 0;
-  }
-
-  .status-legend__dot {
-    width: 8px;
-    height: 8px;
+    padding: 0.1875rem 0.375rem;
+    font-size: 0.6875rem;
   }
 }
 </style>
