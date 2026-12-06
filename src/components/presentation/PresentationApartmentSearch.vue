@@ -25,7 +25,12 @@ const recentlyViewedApartments = computed(() =>
   props.recentlyViewedIds.map((id) => apartmentsById.get(id)).filter(Boolean),
 )
 
-const emit = defineEmits(['select-apartment', 'filter-results', 'clear-filter-results'])
+const emit = defineEmits([
+  'select-apartment',
+  'filter-results',
+  'clear-filter-results',
+  'clear-recently-viewed',
+])
 
 const isOpen = ref(false)
 const showResults = ref(false)
@@ -96,6 +101,11 @@ const resetFilters = () => {
   showResults.value = false
 
   emit('clear-filter-results')
+}
+
+const handleClearRecentlyViewed = () => {
+  emit('clear-recently-viewed')
+  searchTriggerRef.value?.focus()
 }
 
 const closeSearchAndRestoreFocus = () => {
@@ -320,7 +330,17 @@ onBeforeUnmount(() => {
           v-if="!showResults && recentlyViewedApartments.length"
           class="apartment-search__apartments"
         >
-          <h3 class="apartment-search__apartments-title">Ostatnio oglądane</h3>
+          <div class="apartment-search__recent-header">
+            <h3 class="apartment-search__apartments-title">Ostatnio oglądane</h3>
+
+            <button
+              type="button"
+              class="apartment-search__recent-clear"
+              @click="handleClearRecentlyViewed"
+            >
+              Wyczyść historię
+            </button>
+          </div>
 
           <ul class="apartment-search__recent-list">
             <li v-for="apartment in recentlyViewedApartments" :key="apartment.id">
@@ -618,8 +638,34 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
 }
 
-h3.apartment-search__apartments-title {
-  margin-top: 0;
+.apartment-search__recent-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem 0.75rem;
+  margin-bottom: 0.625rem;
+}
+
+.apartment-search__recent-header .apartment-search__apartments-title {
+  margin: 0;
+}
+
+.apartment-search__recent-clear {
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--presentation-primary);
+  font: inherit;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+  cursor: pointer;
+}
+
+.apartment-search__recent-clear:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: 2px;
 }
 
 .apartment-search__recent-list {
@@ -636,7 +682,7 @@ h3.apartment-search__apartments-title {
   align-items: baseline;
   gap: 0.375rem 0.75rem;
   width: 100%;
-  min-height: 2.75rem;
+  min-height: 2.25rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid transparent;
   border-radius: 0.5rem;
