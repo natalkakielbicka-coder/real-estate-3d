@@ -709,37 +709,38 @@ watch(maxPriceInput, (value) => {
   padding: 28px 24px;
   overflow-x: hidden;
   overflow-y: auto;
-  border: 1px solid #e2ded5;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 24px 70px rgba(72, 62, 47, 0.14);
+  border: 1px solid #e3d4df;
+  background: var(--presentation-surface);
+  box-shadow: 0 1.5rem 4rem rgb(68 35 79 / 18%);
 }
 
 .floor-panel__close {
   position: absolute;
   top: 18px;
   right: 18px;
+  display: grid;
+  place-items: center;
   width: 36px;
   height: 36px;
-  border: 1px solid #e1ddd4;
+  padding: 0;
+  border: 1px solid transparent;
   border-radius: 50%;
-  background: #f8f6f1;
-  color: #60645b;
-  font-size: 20px;
+  background: var(--presentation-accent);
+  color: var(--presentation-ink);
+  font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
 }
 
 .floor-panel__close:hover {
-  border-color: #c9c3b7;
-  background: #f2efe8;
-  color: #22251f;
+  border-color: var(--presentation-primary);
+  background: var(--presentation-tint);
 }
 
-.floor-panel__close:focus-visible,
-.floor-panel__back:focus-visible {
-  outline: 2px solid #9caa88;
-  outline-offset: 3px;
+.floor-panel__close:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: 2px;
 }
 
 .floor-panel__back {
