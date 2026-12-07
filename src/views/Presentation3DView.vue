@@ -23,6 +23,20 @@ const { favoriteIds, toggleFavorite, removeFavorite } = useFavorites()
 const { comparedApartmentIds, toggleApartmentComparison, isComparisonFull } =
   useApartmentComparison()
 
+const comparisonDialog = ref(null)
+const comparisonTitleId = `apartment-comparison-title-${useId()}`
+
+const openApartmentComparison = () => {
+  const dialog = comparisonDialog.value
+  if (!dialog || dialog.open || comparedApartmentIds.value.length < 2) return
+
+  dialog.showModal()
+}
+
+const closeApartmentComparison = () => {
+  comparisonDialog.value?.close()
+}
+
 let previousFocusedElement = null
 let previousBodyOverflow = ''
 
@@ -161,6 +175,7 @@ usePresentationQuerySync({
         :selected-floor="selectedFloor"
         :comparison-count="comparedApartmentIds.length"
         :recently-viewed-ids="recentlyViewedIds"
+        @open-comparison="openApartmentComparison"
         @clear-recently-viewed="clearRecentlyViewed"
         @select-floor="handleFloorSelectorSelect"
         @select-apartment="handleSearchApartmentSelect"
@@ -242,6 +257,18 @@ usePresentationQuerySync({
         </section>
       </div>
     </Transition>
+
+    <dialog
+      ref="comparisonDialog"
+      class="apartment-comparison"
+      :aria-labelledby="comparisonTitleId"
+    >
+      <h2 :id="comparisonTitleId">Porównanie mieszkań</h2>
+
+      <p>Wybrane mieszkania: {{ comparedApartmentIds.length }}</p>
+
+      <button type="button" @click="closeApartmentComparison">Zamknij porównanie</button>
+    </dialog>
   </main>
 </template>
 

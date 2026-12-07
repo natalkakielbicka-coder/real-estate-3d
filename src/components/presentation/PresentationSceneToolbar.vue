@@ -18,7 +18,13 @@ defineProps({
   },
 })
 
-defineEmits(['select-floor', 'select-apartment', 'filter-results', 'clear-filter-results'])
+defineEmits([
+  'select-floor',
+  'select-apartment',
+  'filter-results',
+  'clear-filter-results',
+  'open-comparison',
+])
 </script>
 
 <template>
@@ -48,7 +54,13 @@ defineEmits(['select-floor', 'select-apartment', 'filter-results', 'clear-filter
       />
 
       <div class="scene-toolbar__comparison">
-        <button type="button" class="scene-toolbar__compare" disabled>
+        <button
+          type="button"
+          class="scene-toolbar__compare"
+          :disabled="comparisonCount < 2"
+          aria-haspopup="dialog"
+          @click="$emit('open-comparison')"
+        >
           Porównaj
           <span class="scene-toolbar__compare-count">{{ comparisonCount }}</span>
         </button>
