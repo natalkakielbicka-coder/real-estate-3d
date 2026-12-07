@@ -381,6 +381,15 @@ watch(maxPriceInput, (value) => {
         </div>
 
         <button
+          type="button"
+          class="apartment-details__compare"
+          :aria-pressed="comparedApartmentIds.includes(selectedApartment.id)"
+          @click="emit('toggle-comparison', selectedApartment.id)"
+        >
+          {{ comparedApartmentIds.includes(selectedApartment.id) ? 'W porównaniu' : 'Porównaj' }}
+        </button>
+
+        <button
           v-if="selectedApartment.floorPlanType"
           type="button"
           class="apartment-details__floor-plan"
@@ -1301,6 +1310,37 @@ watch(maxPriceInput, (value) => {
   outline: 2px solid var(--presentation-primary);
   outline-offset: 3px;
 }
+
+.apartment-details__compare {
+  width: 100%;
+  min-height: 2.5rem;
+  margin-top: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #b99bb3;
+  border-radius: 0.625rem;
+  background: var(--presentation-surface);
+  color: var(--presentation-primary);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.apartment-details__compare:hover {
+  background: var(--presentation-tint);
+}
+
+.apartment-details__compare[aria-pressed='true'] {
+  border-color: var(--presentation-primary);
+  background: var(--presentation-accent);
+  color: var(--presentation-ink);
+}
+
+.apartment-details__compare:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: 3px;
+}
+
 /* Ulubione w szczegółach mieszkania */
 
 .floor-panel__favorite {
