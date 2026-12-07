@@ -10,6 +10,7 @@ import { usePresentationState } from '@/composables/usePresentationState'
 import { usePresentationQuerySync } from '@/composables/usePresentationQuerySync'
 import { useFavorites } from '@/composables/useFavorites'
 import { useRecentlyViewedApartments } from '@/composables/useRecentlyViewedApartments'
+import { useApartmentComparison } from '@/composables/useApartmentComparison'
 
 const threeScene = ref(null)
 const isFloorPlanOpen = ref(false)
@@ -19,6 +20,7 @@ const floorPlanTitleId = `floor-plan-title-${useId()}`
 const floorPlanCloseButton = ref(null)
 
 const { favoriteIds, toggleFavorite, removeFavorite } = useFavorites()
+const { comparedApartmentIds, toggleApartmentComparison } = useApartmentComparison()
 
 let previousFocusedElement = null
 let previousBodyOverflow = ''
@@ -185,6 +187,8 @@ usePresentationQuerySync({
         :selected-apartment="selectedApartment"
         :transition-direction="panelTransitionDirection"
         :favorite-ids="favoriteIds"
+        :compared-apartment-ids="comparedApartmentIds"
+        @toggle-comparison="toggleApartmentComparison"
         @close="handlePanelClose"
         @apartment-selected="handlePanelApartmentSelected"
         @apartment-back="handleApartmentBack"

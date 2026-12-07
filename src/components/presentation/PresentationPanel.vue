@@ -47,6 +47,10 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
+  comparedApartmentIds: {
+    type: Array,
+    default: () => [],
+  },
 })
 
 const emit = defineEmits([
@@ -58,6 +62,7 @@ const emit = defineEmits([
   'open-floor-plan',
   'toggle-favorite',
   'remove-favorite',
+  'toggle-comparison',
 ])
 
 const maxPrice = ref(null)
@@ -701,6 +706,15 @@ watch(maxPriceInput, (value) => {
                   {{ favoriteIds.includes(apartment.id) ? '♥' : '♡' }}
                 </span>
               </button>
+
+              <button
+                type="button"
+                class="apartment-row__compare"
+                :aria-pressed="comparedApartmentIds.includes(apartment.id)"
+                @click="emit('toggle-comparison', apartment.id)"
+              >
+                {{ comparedApartmentIds.includes(apartment.id) ? 'W porównaniu' : 'Porównaj' }}
+              </button>
             </div>
           </div>
         </div>
@@ -979,7 +993,8 @@ watch(maxPriceInput, (value) => {
 /* Karta pojedynczego mieszkania */
 
 .apartment-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: stretch;
   width: 100%;
   min-width: 0;
@@ -1080,6 +1095,35 @@ watch(maxPriceInput, (value) => {
 .apartment-row__status--sold {
   color: #9b6464;
   background: #f7eaea;
+}
+
+.apartment-row__compare {
+  grid-column: 1 / -1;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  border-top: 1px solid #e3d4df;
+  background: var(--presentation-surface);
+  color: var(--presentation-primary);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.apartment-row__compare:hover {
+  background: var(--presentation-tint);
+}
+
+.apartment-row__compare[aria-pressed='true'] {
+  background: var(--presentation-accent);
+  color: var(--presentation-ink);
+}
+
+.apartment-row__compare:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: -3px;
 }
 
 /* Serduszko przy mieszkaniu */
