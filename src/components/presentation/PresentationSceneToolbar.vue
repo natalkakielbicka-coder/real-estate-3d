@@ -53,8 +53,13 @@ defineEmits(['select-floor', 'select-apartment', 'filter-results', 'clear-filter
           <span class="scene-toolbar__compare-count">{{ comparisonCount }}</span>
         </button>
 
+        <p v-if="comparisonCount === 1" class="scene-toolbar__comparison-hint">
+          Dodaj jeszcze jedno mieszkanie, aby rozpocząć porównanie.
+        </p>
+
         <span class="scene-toolbar__comparison-status" role="status">
-          Wybrane mieszkania do porównania: {{ comparisonCount }}
+          Wybrane mieszkania do porównania: {{ comparisonCount }}.
+          <template v-if="comparisonCount === 1">Dodaj jeszcze jedno mieszkanie.</template>
         </span>
       </div>
 
@@ -159,6 +164,14 @@ defineEmits(['select-floor', 'select-apartment', 'filter-results', 'clear-filter
   color: var(--presentation-ink);
   text-align: center;
   font-variant-numeric: tabular-nums;
+}
+
+.scene-toolbar__comparison-hint {
+  max-width: 12rem;
+  margin: 0.375rem 0 0;
+  color: var(--presentation-ink);
+  font-size: 0.6875rem;
+  line-height: 1.4;
 }
 
 .scene-toolbar__comparison-status {
