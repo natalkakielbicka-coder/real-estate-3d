@@ -11,6 +11,7 @@ import { usePresentationQuerySync } from '@/composables/usePresentationQuerySync
 import { useFavorites } from '@/composables/useFavorites'
 import { useRecentlyViewedApartments } from '@/composables/useRecentlyViewedApartments'
 import { useApartmentComparison } from '@/composables/useApartmentComparison'
+import { formatFloorLabel } from '@/utils/apartmentFormatters'
 
 const threeScene = ref(null)
 const isFloorPlanOpen = ref(false)
@@ -20,7 +21,7 @@ const floorPlanTitleId = `floor-plan-title-${useId()}`
 const floorPlanCloseButton = ref(null)
 
 const { favoriteIds, toggleFavorite, removeFavorite } = useFavorites()
-const { comparedApartmentIds, toggleApartmentComparison, isComparisonFull } =
+const { comparedApartmentIds, comparedApartments, isComparisonFull, toggleApartmentComparison } =
   useApartmentComparison()
 
 const comparisonDialog = ref(null)
@@ -265,7 +266,24 @@ usePresentationQuerySync({
     >
       <h2 :id="comparisonTitleId">Porównanie mieszkań</h2>
 
-      <p>Wybrane mieszkania: {{ comparedApartmentIds.length }}</p>
+      <table class="apartment-comparison__table">
+        <thead>
+          <tr>
+            <th scope="col">Mieszkanie</th>
+            <th v-for="apartment in comparedApartments" :key="apartment.id" scope="col">
+              {{ apartment.number }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Piętro</th>
+            <td v-for="apartment in comparedApartments" :key="apartment.id">
+              {{ formatFloorLabel(apartment.floorNumber) }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
       <button type="button" @click="closeApartmentComparison">Zamknij porównanie</button>
     </dialog>
