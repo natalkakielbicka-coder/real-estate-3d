@@ -1,9 +1,15 @@
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import { buildings } from '@/data/buildings'
+import { getAllApartments } from '@/utils/getAllApartments'
 
 const storageKey = 'comparedApartments'
 const maxComparedApartments = 3
 
-const isValidApartmentId = (id) => typeof id === 'string' && id.trim() !== ''
+const apartmentsById = new Map(
+  getAllApartments(buildings).map((apartment) => [apartment.id, apartment]),
+)
+
+const isValidApartmentId = (id) => apartmentsById.has(id)
 
 const loadComparedApartmentIds = () => {
   try {
@@ -19,6 +25,10 @@ const loadComparedApartmentIds = () => {
 
 export const useApartmentComparison = () => {
   const comparedApartmentIds = ref(loadComparedApartmentIds())
+
+  const comparedApartments = computed(() =>
+    comparedApartmentIds.value.map((id) => apartmentsById.get(id)).filter(Boolean),
+  )
 
   const saveComparedApartmentIds = (ids) => {
     comparedApartmentIds.value = ids
@@ -45,5 +55,5 @@ export const useApartmentComparison = () => {
     saveComparedApartmentIds([...currentIds, apartmentId])
   }
 
-  return { comparedApartmentIds, toggleApartmentComparison }
+  return { comparedApartmentIds, comparedApartments, toggleApartmentComparison }
 }
