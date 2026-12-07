@@ -159,6 +159,7 @@ usePresentationQuerySync({
     <section class="presentation__stage">
       <PresentationSceneToolbar
         :selected-floor="selectedFloor"
+        :comparison-count="comparedApartmentIds.length"
         :recently-viewed-ids="recentlyViewedIds"
         @clear-recently-viewed="clearRecentlyViewed"
         @select-floor="handleFloorSelectorSelect"

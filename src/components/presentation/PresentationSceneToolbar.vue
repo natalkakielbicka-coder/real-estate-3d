@@ -12,6 +12,10 @@ defineProps({
     type: Array,
     default: () => [],
   },
+  comparisonCount: {
+    type: Number,
+    default: 0,
+  },
 })
 
 defineEmits(['select-floor', 'select-apartment', 'filter-results', 'clear-filter-results'])
@@ -42,6 +46,17 @@ defineEmits(['select-floor', 'select-apartment', 'filter-results', 'clear-filter
         @filter-results="$emit('filter-results', $event)"
         @clear-filter-results="$emit('clear-filter-results')"
       />
+
+      <div class="scene-toolbar__comparison">
+        <button type="button" class="scene-toolbar__compare" disabled>
+          Porównaj
+          <span class="scene-toolbar__compare-count">{{ comparisonCount }}</span>
+        </button>
+
+        <span class="scene-toolbar__comparison-status" role="status">
+          Wybrane mieszkania do porównania: {{ comparisonCount }}
+        </span>
+      </div>
 
       <StatusLegend />
     </div>
@@ -115,6 +130,46 @@ defineEmits(['select-floor', 'select-apartment', 'filter-results', 'clear-filter
   font-size: 13px;
 }
 
+.scene-toolbar__comparison {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.scene-toolbar__compare {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid #b99bb3;
+  border-radius: 0.625rem;
+  background: var(--presentation-surface);
+  color: var(--presentation-primary);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.scene-toolbar__compare-count {
+  min-width: 1.25rem;
+  padding: 0.125rem 0.25rem;
+  border-radius: 999px;
+  background: var(--presentation-accent);
+  color: var(--presentation-ink);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-toolbar__comparison-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (max-width: 1199px) {
   .scene-toolbar__left {
     gap: 14px;
@@ -160,6 +215,12 @@ defineEmits(['select-floor', 'select-apartment', 'filter-results', 'clear-filter
 
   .scene-toolbar__left {
     overflow-x: auto;
+  }
+}
+
+@media (max-width: 479px) {
+  .scene-toolbar__right {
+    flex-wrap: wrap;
   }
 }
 </style>
