@@ -51,6 +51,10 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
+  isComparisonFull: {
+    type: Boolean,
+    default: false,
+  },
 })
 
 const emit = defineEmits([
@@ -278,6 +282,12 @@ watch(maxPriceInput, (value) => {
       ×
     </button>
 
+    <div role="status">
+      <p v-if="isComparisonFull" class="floor-panel__comparison-limit">
+        Możesz porównać maksymalnie 3 mieszkania. Usuń jedno, aby dodać kolejne.
+      </p>
+    </div>
+
     <Transition
       :name="transitionDirection === 'backward' ? 'panel-content-back' : 'panel-content-forward'"
     >
@@ -384,6 +394,7 @@ watch(maxPriceInput, (value) => {
           type="button"
           class="apartment-details__compare"
           :aria-pressed="comparedApartmentIds.includes(selectedApartment.id)"
+          :disabled="isComparisonFull && !comparedApartmentIds.includes(selectedApartment.id)"
           @click="emit('toggle-comparison', selectedApartment.id)"
         >
           {{ comparedApartmentIds.includes(selectedApartment.id) ? 'W porównaniu' : 'Porównaj' }}
@@ -720,6 +731,7 @@ watch(maxPriceInput, (value) => {
                 type="button"
                 class="apartment-row__compare"
                 :aria-pressed="comparedApartmentIds.includes(apartment.id)"
+                :disabled="isComparisonFull && !comparedApartmentIds.includes(apartment.id)"
                 @click="emit('toggle-comparison', apartment.id)"
               >
                 {{ comparedApartmentIds.includes(apartment.id) ? 'W porównaniu' : 'Porównaj' }}
@@ -1703,6 +1715,23 @@ watch(maxPriceInput, (value) => {
   min-width: 0;
   padding: 0.5rem;
   font: inherit;
+}
+
+.floor-panel__comparison-limit {
+  margin: 0 3rem 1rem 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--presentation-tint);
+  color: var(--presentation-ink);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.apartment-row__compare:disabled,
+.apartment-details__compare:disabled {
+  background: var(--presentation-surface);
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 /* Dostępność i responsywność */

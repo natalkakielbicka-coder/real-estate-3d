@@ -26,6 +26,10 @@ const loadComparedApartmentIds = () => {
 export const useApartmentComparison = () => {
   const comparedApartmentIds = ref(loadComparedApartmentIds())
 
+  const isComparisonFull = computed(
+    () => comparedApartmentIds.value.length >= maxComparedApartments,
+  )
+
   const comparedApartments = computed(() =>
     comparedApartmentIds.value.map((id) => apartmentsById.get(id)).filter(Boolean),
   )
@@ -50,10 +54,10 @@ export const useApartmentComparison = () => {
       return
     }
 
-    if (currentIds.length >= maxComparedApartments) return
+    if (isComparisonFull.value) return
 
     saveComparedApartmentIds([...currentIds, apartmentId])
   }
 
-  return { comparedApartmentIds, comparedApartments, toggleApartmentComparison }
+  return { comparedApartmentIds, comparedApartments, isComparisonFull, toggleApartmentComparison }
 }

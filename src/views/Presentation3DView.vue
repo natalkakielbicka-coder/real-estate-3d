@@ -20,7 +20,8 @@ const floorPlanTitleId = `floor-plan-title-${useId()}`
 const floorPlanCloseButton = ref(null)
 
 const { favoriteIds, toggleFavorite, removeFavorite } = useFavorites()
-const { comparedApartmentIds, toggleApartmentComparison } = useApartmentComparison()
+const { comparedApartmentIds, toggleApartmentComparison, isComparisonFull } =
+  useApartmentComparison()
 
 let previousFocusedElement = null
 let previousBodyOverflow = ''
@@ -188,6 +189,7 @@ usePresentationQuerySync({
         :transition-direction="panelTransitionDirection"
         :favorite-ids="favoriteIds"
         :compared-apartment-ids="comparedApartmentIds"
+        :is-comparison-full="isComparisonFull"
         @toggle-comparison="toggleApartmentComparison"
         @close="handlePanelClose"
         @apartment-selected="handlePanelApartmentSelected"
