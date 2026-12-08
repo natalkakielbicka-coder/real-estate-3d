@@ -441,3 +441,34 @@ test('reopens a recently viewed apartment after reloading the page', async ({ pa
     (url) => url.searchParams.get('floor') === '0' && url.searchParams.get('apartment') === 'A-0-3',
   )
 })
+
+test('compares apartments from different floors', async ({ page }) => {
+  await page.goto('/?floor=0')
+
+  const toolbar = page.locator('.scene-toolbar')
+  const addToComparison = (number) =>
+    page
+      .locator('.apartment-row')
+      .filter({ has: page.getByText(number, { exact: true }) })
+      .getByRole('button', { name: 'Porównaj', exact: true })
+
+  await addToComparison('0.3').click()
+  await toolbar.getByRole('button', { name: /^Piętro 1:/ }).click()
+  await addToComparison('1.1').click()
+
+  await toolbar.getByRole('button', { name: /^Porównaj\s+2$/ }).click()
+
+  const dialog = page.getByRole('dialog', { name: 'Porównanie mieszkań' })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('columnheader')).toHaveText(['Mieszkanie', '0.3', '1.1'])
+
+  const floorRow = dialog.getByRole('row').filter({
+    has: page.getByRole('rowheader', { name: 'Piętro', exact: true }),
+  })
+  await expect(floorRow.getByRole('cell')).toHaveText(['Parter', 'Piętro 1'])
+
+  const priceRow = dialog.getByRole('row').filter({
+    has: page.getByRole('rowheader', { name: 'Cena', exact: true }),
+  })
+  await expect(priceRow.getByRole('cell')).toHaveText([/^668\s720\s*zł/, /^484\s500\s*zł/])
+})

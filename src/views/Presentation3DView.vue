@@ -792,4 +792,10 @@ usePresentationQuerySync({
     background: var(--presentation-tint);
   }
 }
+
+@media (min-width: 768px) {
+  .presentation__stage {
+    z-index: auto;
+  }
+}
 </style>
