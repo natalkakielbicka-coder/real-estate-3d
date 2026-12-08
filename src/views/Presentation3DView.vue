@@ -17,6 +17,8 @@ import {
   formatPricePerSquareMeter,
   getRoomsLabel,
 } from '@/utils/apartmentFormatters'
+import { apartmentStatusLabels } from '@/constants/apartmentStatuses'
+import { getBalconyLabel } from '@/utils/getBalconyLabel'
 
 const threeScene = ref(null)
 const isFloorPlanOpen = ref(false)
@@ -309,6 +311,18 @@ usePresentationQuerySync({
             <th scope="row">Liczba pokoi</th>
             <td v-for="apartment in comparedApartments" :key="apartment.id">
               {{ getRoomsLabel(apartment.rooms) }}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Balkon</th>
+            <td v-for="apartment in comparedApartments" :key="apartment.id">
+              {{ getBalconyLabel(apartment.balcony) }}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Status</th>
+            <td v-for="apartment in comparedApartments" :key="apartment.id">
+              {{ apartmentStatusLabels[apartment.status] ?? '—' }}
             </td>
           </tr>
         </tbody>
