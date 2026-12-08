@@ -59,7 +59,7 @@ defineEmits([
           class="scene-toolbar__compare"
           :disabled="comparisonCount < 2"
           aria-haspopup="dialog"
-          @click="$emit('open-comparison')"
+          @click="$emit('open-comparison', $event)"
         >
           Porównaj
           <span class="scene-toolbar__compare-count">{{ comparisonCount }}</span>

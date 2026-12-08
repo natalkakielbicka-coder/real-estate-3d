@@ -54,16 +54,34 @@ const lowestPricePerSquareMeter = computed(() =>
 
 const comparisonDialog = ref(null)
 const comparisonTitleId = `apartment-comparison-title-${useId()}`
+let comparisonOpener = null
 
-const openApartmentComparison = () => {
+const openApartmentComparison = (event) => {
   const dialog = comparisonDialog.value
   if (!dialog || dialog.open || comparedApartmentIds.value.length < 2) return
 
+  comparisonOpener = event.currentTarget
   dialog.showModal()
 }
 
 const closeApartmentComparison = () => {
   comparisonDialog.value?.close()
+}
+
+const restoreComparisonFocus = async () => {
+  const opener = comparisonOpener
+  comparisonOpener = null
+
+  await nextTick()
+
+  if (!opener?.isConnected || comparisonDialog.value?.open) return
+
+  if (!opener.disabled) {
+    opener.focus()
+    return
+  }
+
+  opener.closest('.scene-toolbar')?.querySelector('.apartment-search__trigger')?.focus()
 }
 
 const handleClearApartmentComparison = () => {
@@ -323,6 +341,7 @@ usePresentationQuerySync({
       ref="comparisonDialog"
       class="apartment-comparison"
       :aria-labelledby="comparisonTitleId"
+      @close="restoreComparisonFocus"
     >
       <h2 :id="comparisonTitleId">Porównanie mieszkań</h2>
 
