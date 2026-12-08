@@ -343,112 +343,120 @@ usePresentationQuerySync({
       :aria-labelledby="comparisonTitleId"
       @close="restoreComparisonFocus"
     >
-      <h2 :id="comparisonTitleId">Porównanie mieszkań</h2>
+      <header class="apartment-comparison__header">
+        <h2 :id="comparisonTitleId">Porównanie mieszkań</h2>
 
-      <table class="apartment-comparison__table">
-        <thead>
-          <tr>
-            <th scope="col">Mieszkanie</th>
-            <th v-for="apartment in comparedApartments" :key="apartment.id" scope="col">
-              {{ apartment.number }}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Piętro</th>
-            <td v-for="apartment in comparedApartments" :key="apartment.id">
-              {{ formatFloorLabel(apartment.floorNumber) }}
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Cena</th>
-            <td v-for="apartment in comparedApartments" :key="apartment.id">
-              {{ formatPrice(apartment.price) }}
-              <strong
-                v-if="isLowestPrice(apartment.price, lowestTotalPrice)"
-                class="apartment-comparison__lowest-price"
-              >
-                Najniższa cena
-              </strong>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Cena za m²</th>
-            <td v-for="apartment in comparedApartments" :key="apartment.id">
-              {{ formatPricePerSquareMeter(apartment.price, apartment.area) }}
-              <strong
-                v-if="
-                  isLowestPrice(
-                    getApartmentPricePerSquareMeter(apartment),
-                    lowestPricePerSquareMeter,
-                  )
-                "
-                class="apartment-comparison__lowest-price"
-              >
-                Najniższa za m²
-              </strong>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Powierzchnia</th>
-            <td v-for="apartment in comparedApartments" :key="apartment.id">
-              {{ apartment.area }} m²
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Liczba pokoi</th>
-            <td v-for="apartment in comparedApartments" :key="apartment.id">
-              {{ getRoomsLabel(apartment.rooms) }}
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Balkon</th>
-            <td v-for="apartment in comparedApartments" :key="apartment.id">
-              {{ getBalconyLabel(apartment.balcony) }}
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Status</th>
-            <td v-for="apartment in comparedApartments" :key="apartment.id">
-              {{ apartmentStatusLabels[apartment.status] ?? '—' }}
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Akcje</th>
-            <td v-for="(apartment, index) in comparedApartments" :key="apartment.id">
-              <button
-                type="button"
-                class="apartment-comparison__open"
-                :aria-label="`Otwórz szczegóły mieszkania ${apartment.number}`"
-                :disabled="!isApartmentSelectable(apartment)"
-                @click="openApartmentFromComparison(apartment)"
-              >
-                Otwórz szczegóły
-              </button>
-              <button
-                type="button"
-                class="apartment-comparison__remove"
-                :aria-label="`Usuń z porównania mieszkanie ${apartment.number}`"
-                @click="removeApartmentFromComparison(apartment.id, index)"
-              >
-                Usuń z porównania
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+        <button type="button" class="apartment-comparison__close" @click="closeApartmentComparison">
+          Zamknij porównanie
+        </button>
+      </header>
 
+      <div
+        class="apartment-comparison__scroll"
+        role="region"
+        aria-label="Tabela porównania mieszkań"
+        tabindex="0"
+      >
+        <table class="apartment-comparison__table">
+          <thead>
+            <tr>
+              <th scope="col">Mieszkanie</th>
+              <th v-for="apartment in comparedApartments" :key="apartment.id" scope="col">
+                {{ apartment.number }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Piętro</th>
+              <td v-for="apartment in comparedApartments" :key="apartment.id">
+                {{ formatFloorLabel(apartment.floorNumber) }}
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Cena</th>
+              <td v-for="apartment in comparedApartments" :key="apartment.id">
+                {{ formatPrice(apartment.price) }}
+                <strong
+                  v-if="isLowestPrice(apartment.price, lowestTotalPrice)"
+                  class="apartment-comparison__lowest-price"
+                >
+                  Najniższa cena
+                </strong>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Cena za m²</th>
+              <td v-for="apartment in comparedApartments" :key="apartment.id">
+                {{ formatPricePerSquareMeter(apartment.price, apartment.area) }}
+                <strong
+                  v-if="
+                    isLowestPrice(
+                      getApartmentPricePerSquareMeter(apartment),
+                      lowestPricePerSquareMeter,
+                    )
+                  "
+                  class="apartment-comparison__lowest-price"
+                >
+                  Najniższa za m²
+                </strong>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Powierzchnia</th>
+              <td v-for="apartment in comparedApartments" :key="apartment.id">
+                {{ apartment.area }} m²
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Liczba pokoi</th>
+              <td v-for="apartment in comparedApartments" :key="apartment.id">
+                {{ getRoomsLabel(apartment.rooms) }}
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Balkon</th>
+              <td v-for="apartment in comparedApartments" :key="apartment.id">
+                {{ getBalconyLabel(apartment.balcony) }}
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Status</th>
+              <td v-for="apartment in comparedApartments" :key="apartment.id">
+                {{ apartmentStatusLabels[apartment.status] ?? '—' }}
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Akcje</th>
+              <td v-for="(apartment, index) in comparedApartments" :key="apartment.id">
+                <button
+                  type="button"
+                  class="apartment-comparison__open"
+                  :aria-label="`Otwórz szczegóły mieszkania ${apartment.number}`"
+                  :disabled="!isApartmentSelectable(apartment)"
+                  @click="openApartmentFromComparison(apartment)"
+                >
+                  Otwórz szczegóły
+                </button>
+                <button
+                  type="button"
+                  class="apartment-comparison__remove"
+                  :aria-label="`Usuń z porównania mieszkanie ${apartment.number}`"
+                  @click="removeApartmentFromComparison(apartment.id, index)"
+                >
+                  Usuń z porównania
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <button
         type="button"
         class="apartment-comparison__clear"
         @click="handleClearApartmentComparison"
       >
         Wyczyść porównanie
-      </button>
-
-      <button type="button" class="apartment-comparison__close" @click="closeApartmentComparison">
-        Zamknij porównanie
       </button>
     </dialog>
   </main>
@@ -706,6 +714,45 @@ usePresentationQuerySync({
   margin-right: 0.5rem;
 }
 
+.apartment-comparison[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  overflow: hidden;
+}
+
+.apartment-comparison__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.apartment-comparison__header h2,
+.apartment-comparison__header .apartment-comparison__close {
+  margin: 0;
+}
+
+.apartment-comparison__scroll {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.apartment-comparison__scroll:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: 2px;
+}
+
+.apartment-comparison__scroll .apartment-comparison__table {
+  margin-bottom: 0;
+}
+
+.apartment-comparison__clear {
+  justify-self: start;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .floor-plan-modal-enter-active,
   .floor-plan-modal-leave-active {
@@ -730,6 +777,19 @@ usePresentationQuerySync({
   .floor-plan-modal__dialog {
     max-height: 95vh;
     padding: 1rem;
+  }
+
+  .apartment-comparison__table {
+    min-width: 30rem;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .apartment-comparison__table tr > th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--presentation-tint);
   }
 }
 </style>
