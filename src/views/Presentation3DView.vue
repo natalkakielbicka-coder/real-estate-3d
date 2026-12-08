@@ -1,5 +1,5 @@
 <script setup>
-import { nextTick, onBeforeUnmount, ref, watch, useId } from 'vue'
+import { nextTick, onBeforeUnmount, ref, watch, useId, computed } from 'vue'
 import ThreeScene from '../components/three/ThreeScene.vue'
 import PresentationPanel from '../components/presentation/PresentationPanel.vue'
 import PresentationHeader from '../components/presentation/PresentationHeader.vue'
@@ -19,6 +19,7 @@ import {
 } from '@/utils/apartmentFormatters'
 import { apartmentStatusLabels } from '@/constants/apartmentStatuses'
 import { getBalconyLabel } from '@/utils/getBalconyLabel'
+import { getApartmentPricePerSquareMeter } from '@/utils/getApartmentPricePerSquareMeter'
 
 const threeScene = ref(null)
 const isFloorPlanOpen = ref(false)
@@ -30,6 +31,20 @@ const floorPlanCloseButton = ref(null)
 const { favoriteIds, toggleFavorite, removeFavorite } = useFavorites()
 const { comparedApartmentIds, comparedApartments, isComparisonFull, toggleApartmentComparison } =
   useApartmentComparison()
+
+const getLowestPrice = (prices) =>
+  Math.min(...prices.filter(Number.isFinite).map((price) => Math.round(price)))
+
+const isLowestPrice = (price, lowestPrice) =>
+  Number.isFinite(price) && Math.round(price) === lowestPrice
+
+const lowestTotalPrice = computed(() =>
+  getLowestPrice(comparedApartments.value.map((apartment) => apartment.price)),
+)
+
+const lowestPricePerSquareMeter = computed(() =>
+  getLowestPrice(comparedApartments.value.map(getApartmentPricePerSquareMeter)),
+)
 
 const comparisonDialog = ref(null)
 const comparisonTitleId = `apartment-comparison-title-${useId()}`
@@ -293,12 +308,29 @@ usePresentationQuerySync({
             <th scope="row">Cena</th>
             <td v-for="apartment in comparedApartments" :key="apartment.id">
               {{ formatPrice(apartment.price) }}
+              <strong
+                v-if="isLowestPrice(apartment.price, lowestTotalPrice)"
+                class="apartment-comparison__lowest-price"
+              >
+                Najniższa cena
+              </strong>
             </td>
           </tr>
           <tr>
             <th scope="row">Cena za m²</th>
             <td v-for="apartment in comparedApartments" :key="apartment.id">
               {{ formatPricePerSquareMeter(apartment.price, apartment.area) }}
+              <strong
+                v-if="
+                  isLowestPrice(
+                    getApartmentPricePerSquareMeter(apartment),
+                    lowestPricePerSquareMeter,
+                  )
+                "
+                class="apartment-comparison__lowest-price"
+              >
+                Najniższa za m²
+              </strong>
             </td>
           </tr>
           <tr>
@@ -479,6 +511,18 @@ usePresentationQuerySync({
 .floor-plan-modal__close:focus-visible {
   outline: 2px solid var(--presentation-primary);
   outline-offset: 3px;
+}
+
+.apartment-comparison__lowest-price {
+  display: block;
+  width: fit-content;
+  margin-top: 0.375rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--presentation-accent);
+  color: var(--presentation-ink);
+  font-size: 0.6875rem;
+  line-height: 1.3;
 }
 
 @media (prefers-reduced-motion: reduce) {
