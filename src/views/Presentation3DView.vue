@@ -20,6 +20,7 @@ import {
 import { apartmentStatusLabels } from '@/constants/apartmentStatuses'
 import { getBalconyLabel } from '@/utils/getBalconyLabel'
 import { getApartmentPricePerSquareMeter } from '@/utils/getApartmentPricePerSquareMeter'
+import { isApartmentSelectable } from '@/utils/isApartmentSelectable'
 
 const threeScene = ref(null)
 const isFloorPlanOpen = ref(false)
@@ -110,6 +111,13 @@ const {
   handleSearchResults,
   handleSearchClear,
 } = usePresentationState({ threeScene })
+
+const openApartmentFromComparison = (apartment) => {
+  if (!isApartmentSelectable(apartment)) return
+
+  closeApartmentComparison()
+  handleSearchApartmentSelect(apartment)
+}
 
 const { recentlyViewedIds, rememberApartment, clearRecentlyViewed } = useRecentlyViewedApartments()
 
@@ -390,6 +398,15 @@ usePresentationQuerySync({
           <tr>
             <th scope="row">Akcje</th>
             <td v-for="(apartment, index) in comparedApartments" :key="apartment.id">
+              <button
+                type="button"
+                class="apartment-comparison__open"
+                :aria-label="`Otwórz szczegóły mieszkania ${apartment.number}`"
+                :disabled="!isApartmentSelectable(apartment)"
+                @click="openApartmentFromComparison(apartment)"
+              >
+                Otwórz szczegóły
+              </button>
               <button
                 type="button"
                 class="apartment-comparison__remove"
