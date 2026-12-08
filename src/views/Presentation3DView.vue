@@ -447,7 +447,9 @@ usePresentationQuerySync({
         Wyczyść porównanie
       </button>
 
-      <button type="button" @click="closeApartmentComparison">Zamknij porównanie</button>
+      <button type="button" class="apartment-comparison__close" @click="closeApartmentComparison">
+        Zamknij porównanie
+      </button>
     </dialog>
   </main>
 </template>
@@ -610,6 +612,98 @@ usePresentationQuerySync({
   color: var(--presentation-ink);
   font-size: 0.6875rem;
   line-height: 1.3;
+}
+
+.apartment-comparison {
+  width: min(48rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid #e3d4df;
+  border-radius: 1rem;
+  background: var(--presentation-surface);
+  color: var(--presentation-ink);
+  box-shadow: 0 1.5rem 4rem rgb(44 33 48 / 28%);
+}
+
+.apartment-comparison::backdrop {
+  background: rgb(44 33 48 / 65%);
+}
+
+.apartment-comparison h2 {
+  margin: 0 0 1rem;
+  color: var(--presentation-primary);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 400;
+}
+
+.apartment-comparison__table {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.apartment-comparison__table th,
+.apartment-comparison__table td {
+  padding: 0.625rem;
+  border-bottom: 1px solid #e3d4df;
+  text-align: left;
+  vertical-align: top;
+}
+
+.apartment-comparison__table thead th {
+  background: var(--presentation-tint);
+  color: var(--presentation-primary);
+}
+
+.apartment-comparison__table tbody th {
+  color: var(--presentation-primary);
+  font-weight: 600;
+}
+
+.apartment-comparison button {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #b99bb3;
+  border-radius: 0.5rem;
+  background: var(--presentation-surface);
+  color: var(--presentation-primary);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.apartment-comparison button:hover:not(:disabled) {
+  border-color: var(--presentation-primary);
+  background: var(--presentation-tint);
+}
+
+.apartment-comparison button:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: 2px;
+}
+
+.apartment-comparison button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.apartment-comparison button.apartment-comparison__close {
+  margin-inline-start: 0.5rem;
+  border-color: var(--presentation-primary);
+  background: var(--presentation-primary);
+  color: var(--presentation-surface);
+}
+
+.apartment-comparison button.apartment-comparison__close:hover {
+  background: var(--presentation-ink);
+}
+
+.apartment-comparison__open {
+  margin-bottom: 0.375rem;
+  margin-right: 0.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
