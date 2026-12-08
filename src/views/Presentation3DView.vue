@@ -11,7 +11,11 @@ import { usePresentationQuerySync } from '@/composables/usePresentationQuerySync
 import { useFavorites } from '@/composables/useFavorites'
 import { useRecentlyViewedApartments } from '@/composables/useRecentlyViewedApartments'
 import { useApartmentComparison } from '@/composables/useApartmentComparison'
-import { formatFloorLabel } from '@/utils/apartmentFormatters'
+import {
+  formatFloorLabel,
+  formatPrice,
+  formatPricePerSquareMeter,
+} from '@/utils/apartmentFormatters'
 
 const threeScene = ref(null)
 const isFloorPlanOpen = ref(false)
@@ -280,6 +284,18 @@ usePresentationQuerySync({
             <th scope="row">Piętro</th>
             <td v-for="apartment in comparedApartments" :key="apartment.id">
               {{ formatFloorLabel(apartment.floorNumber) }}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Cena</th>
+            <td v-for="apartment in comparedApartments" :key="apartment.id">
+              {{ formatPrice(apartment.price) }}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Cena za m²</th>
+            <td v-for="apartment in comparedApartments" :key="apartment.id">
+              {{ formatPricePerSquareMeter(apartment.price, apartment.area) }}
             </td>
           </tr>
         </tbody>
