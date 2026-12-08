@@ -60,6 +60,26 @@ const closeApartmentComparison = () => {
   comparisonDialog.value?.close()
 }
 
+const removeApartmentFromComparison = async (apartmentId, columnIndex) => {
+  if (!comparedApartmentIds.value.includes(apartmentId)) return
+
+  toggleApartmentComparison(apartmentId)
+
+  if (comparedApartmentIds.value.length < 2) {
+    closeApartmentComparison()
+    return
+  }
+
+  await nextTick()
+
+  const dialog = comparisonDialog.value
+  if (!dialog?.open) return
+
+  const removeButtons = dialog.querySelectorAll('.apartment-comparison__remove')
+  const nextButton = removeButtons[columnIndex] ?? removeButtons[columnIndex - 1]
+  nextButton?.focus()
+}
+
 let previousFocusedElement = null
 let previousBodyOverflow = ''
 
@@ -355,6 +375,19 @@ usePresentationQuerySync({
             <th scope="row">Status</th>
             <td v-for="apartment in comparedApartments" :key="apartment.id">
               {{ apartmentStatusLabels[apartment.status] ?? '—' }}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Akcje</th>
+            <td v-for="(apartment, index) in comparedApartments" :key="apartment.id">
+              <button
+                type="button"
+                class="apartment-comparison__remove"
+                :aria-label="`Usuń z porównania mieszkanie ${apartment.number}`"
+                @click="removeApartmentFromComparison(apartment.id, index)"
+              >
+                Usuń z porównania
+              </button>
             </td>
           </tr>
         </tbody>
