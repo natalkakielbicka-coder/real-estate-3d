@@ -38,7 +38,11 @@ export const useApartmentComparison = () => {
     comparedApartmentIds.value = ids
 
     try {
-      localStorage.setItem(storageKey, JSON.stringify(ids))
+      if (ids.length === 0) {
+        localStorage.removeItem(storageKey)
+      } else {
+        localStorage.setItem(storageKey, JSON.stringify(ids))
+      }
     } catch {
       // Keep the selection in memory if storage is unavailable.
     }
@@ -59,5 +63,15 @@ export const useApartmentComparison = () => {
     saveComparedApartmentIds([...currentIds, apartmentId])
   }
 
-  return { comparedApartmentIds, comparedApartments, isComparisonFull, toggleApartmentComparison }
+  const clearApartmentComparison = () => {
+    saveComparedApartmentIds([])
+  }
+
+  return {
+    comparedApartmentIds,
+    comparedApartments,
+    isComparisonFull,
+    toggleApartmentComparison,
+    clearApartmentComparison,
+  }
 }

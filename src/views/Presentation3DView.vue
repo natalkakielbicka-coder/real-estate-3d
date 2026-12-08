@@ -29,8 +29,13 @@ const floorPlanTitleId = `floor-plan-title-${useId()}`
 const floorPlanCloseButton = ref(null)
 
 const { favoriteIds, toggleFavorite, removeFavorite } = useFavorites()
-const { comparedApartmentIds, comparedApartments, isComparisonFull, toggleApartmentComparison } =
-  useApartmentComparison()
+const {
+  comparedApartmentIds,
+  comparedApartments,
+  isComparisonFull,
+  toggleApartmentComparison,
+  clearApartmentComparison,
+} = useApartmentComparison()
 
 const getLowestPrice = (prices) =>
   Math.min(...prices.filter(Number.isFinite).map((price) => Math.round(price)))
@@ -58,6 +63,11 @@ const openApartmentComparison = () => {
 
 const closeApartmentComparison = () => {
   comparisonDialog.value?.close()
+}
+
+const handleClearApartmentComparison = () => {
+  clearApartmentComparison()
+  closeApartmentComparison()
 }
 
 const removeApartmentFromComparison = async (apartmentId, columnIndex) => {
@@ -392,6 +402,14 @@ usePresentationQuerySync({
           </tr>
         </tbody>
       </table>
+
+      <button
+        type="button"
+        class="apartment-comparison__clear"
+        @click="handleClearApartmentComparison"
+      >
+        Wyczyść porównanie
+      </button>
 
       <button type="button" @click="closeApartmentComparison">Zamknij porównanie</button>
     </dialog>
