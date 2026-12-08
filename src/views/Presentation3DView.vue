@@ -15,6 +15,7 @@ import {
   formatFloorLabel,
   formatPrice,
   formatPricePerSquareMeter,
+  getRoomsLabel,
 } from '@/utils/apartmentFormatters'
 
 const threeScene = ref(null)
@@ -296,6 +297,18 @@ usePresentationQuerySync({
             <th scope="row">Cena za m²</th>
             <td v-for="apartment in comparedApartments" :key="apartment.id">
               {{ formatPricePerSquareMeter(apartment.price, apartment.area) }}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Powierzchnia</th>
+            <td v-for="apartment in comparedApartments" :key="apartment.id">
+              {{ apartment.area }} m²
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Liczba pokoi</th>
+            <td v-for="apartment in comparedApartments" :key="apartment.id">
+              {{ getRoomsLabel(apartment.rooms) }}
             </td>
           </tr>
         </tbody>
