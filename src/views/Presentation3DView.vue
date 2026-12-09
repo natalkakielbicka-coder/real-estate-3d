@@ -89,6 +89,13 @@ const handleClearApartmentComparison = () => {
   closeApartmentComparison()
 }
 
+const clearComparisonFromToolbar = (event) => {
+  const toolbar = event.currentTarget.closest('.scene-toolbar')
+
+  clearApartmentComparison()
+  toolbar?.querySelector('.apartment-search__trigger')?.focus()
+}
+
 const removeApartmentFromComparison = async (apartmentId, columnIndex) => {
   if (!comparedApartmentIds.value.includes(apartmentId)) return
 
@@ -255,6 +262,7 @@ usePresentationQuerySync({
         :comparison-count="comparedApartmentIds.length"
         :recently-viewed-ids="recentlyViewedIds"
         @open-comparison="openApartmentComparison"
+        @clear-comparison="clearComparisonFromToolbar"
         @clear-recently-viewed="clearRecentlyViewed"
         @select-floor="handleFloorSelectorSelect"
         @select-apartment="handleSearchApartmentSelect"

@@ -24,6 +24,7 @@ defineEmits([
   'filter-results',
   'clear-filter-results',
   'open-comparison',
+  'clear-comparison',
 ])
 </script>
 
@@ -63,6 +64,16 @@ defineEmits([
         >
           Porównaj
           <span class="scene-toolbar__compare-count">{{ comparisonCount }}</span>
+        </button>
+
+        <button
+          v-if="comparisonCount > 0"
+          type="button"
+          class="scene-toolbar__comparison-clear"
+          aria-label="Wyczyść porównanie"
+          @click="$emit('clear-comparison', $event)"
+        >
+          Wyczyść
         </button>
 
         <p v-if="comparisonCount === 1" class="scene-toolbar__comparison-hint">
@@ -193,6 +204,26 @@ defineEmits([
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.scene-toolbar__comparison-clear {
+  min-height: 2.75rem;
+  margin-inline-start: 0.375rem;
+  padding: 0.375rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--presentation-primary);
+  font: inherit;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+  cursor: pointer;
+}
+
+.scene-toolbar__comparison-clear:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: 2px;
 }
 
 @media (max-width: 1199px) {
