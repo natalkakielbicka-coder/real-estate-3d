@@ -471,4 +471,12 @@ test('compares apartments from different floors', async ({ page }) => {
     has: page.getByRole('rowheader', { name: 'Cena', exact: true }),
   })
   await expect(priceRow.getByRole('cell')).toHaveText([/^668\s720\s*zł/, /^484\s500\s*zł/])
+
+  await dialog.getByRole('button', { name: 'Zamknij porównanie', exact: true }).click()
+  await expect(dialog).toBeHidden()
+
+  const floorPanel = page.locator('.floor-panel')
+  await floorPanel.getByRole('button', { name: 'Zamknij panel', exact: true }).click()
+
+  await expect(floorPanel).toHaveCount(0)
 })
