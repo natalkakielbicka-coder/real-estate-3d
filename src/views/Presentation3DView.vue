@@ -38,6 +38,22 @@ const {
   clearApartmentComparison,
 } = useApartmentComparison()
 
+const comparisonSort = ref('selection')
+
+const orderedComparedApartments = computed(() => {
+  const apartments = comparedApartments.value
+
+  if (comparisonSort.value === 'price') {
+    return [...apartments].sort((first, second) => first.price - second.price)
+  }
+
+  if (comparisonSort.value === 'area') {
+    return [...apartments].sort((first, second) => second.area - first.area)
+  }
+
+  return apartments
+})
+
 const getLowestPrice = (prices) =>
   Math.min(...prices.filter(Number.isFinite).map((price) => Math.round(price)))
 
@@ -371,6 +387,15 @@ usePresentationQuerySync({
           <input v-model="showOnlyComparisonDifferences" type="checkbox" />
           Pokaż tylko różnice
         </label>
+
+        <label class="apartment-comparison__sort">
+          Kolejność kolumn
+          <select v-model="comparisonSort">
+            <option value="selection">Kolejność dodania</option>
+            <option value="price">Najniższa cena</option>
+            <option value="area">Największa powierzchnia</option>
+          </select>
+        </label>
       </header>
 
       <div
@@ -383,7 +408,7 @@ usePresentationQuerySync({
           <thead>
             <tr>
               <th scope="col">Mieszkanie</th>
-              <th v-for="apartment in comparedApartments" :key="apartment.id" scope="col">
+              <th v-for="apartment in orderedComparedApartments" :key="apartment.id" scope="col">
                 {{ apartment.number }}
               </th>
             </tr>
@@ -392,14 +417,14 @@ usePresentationQuerySync({
           <tbody>
             <tr v-if="shouldShowComparisonRow((apartment) => apartment.floorNumber)">
               <th scope="row">Piętro</th>
-              <td v-for="apartment in comparedApartments" :key="apartment.id">
+              <td v-for="apartment in orderedComparedApartments" :key="apartment.id">
                 {{ formatFloorLabel(apartment.floorNumber) }}
               </td>
             </tr>
 
             <tr v-if="shouldShowComparisonRow((apartment) => formatPrice(apartment.price))">
               <th scope="row">Cena</th>
-              <td v-for="apartment in comparedApartments" :key="apartment.id">
+              <td v-for="apartment in orderedComparedApartments" :key="apartment.id">
                 {{ formatPrice(apartment.price) }}
 
                 <strong
@@ -428,7 +453,7 @@ usePresentationQuerySync({
             >
               <th scope="row">Cena za m²</th>
 
-              <td v-for="apartment in comparedApartments" :key="apartment.id">
+              <td v-for="apartment in orderedComparedApartments" :key="apartment.id">
                 {{ formatPricePerSquareMeter(apartment.price, apartment.area) }}
 
                 <strong
@@ -459,21 +484,21 @@ usePresentationQuerySync({
 
             <tr v-if="shouldShowComparisonRow((apartment) => apartment.area)">
               <th scope="row">Powierzchnia</th>
-              <td v-for="apartment in comparedApartments" :key="apartment.id">
+              <td v-for="apartment in orderedComparedApartments" :key="apartment.id">
                 {{ apartment.area }} m²
               </td>
             </tr>
 
             <tr v-if="shouldShowComparisonRow((apartment) => apartment.rooms)">
               <th scope="row">Liczba pokoi</th>
-              <td v-for="apartment in comparedApartments" :key="apartment.id">
+              <td v-for="apartment in orderedComparedApartments" :key="apartment.id">
                 {{ getRoomsLabel(apartment.rooms) }}
               </td>
             </tr>
 
             <tr v-if="shouldShowComparisonRow((apartment) => getBalconyLabel(apartment.balcony))">
               <th scope="row">Balkon</th>
-              <td v-for="apartment in comparedApartments" :key="apartment.id">
+              <td v-for="apartment in orderedComparedApartments" :key="apartment.id">
                 {{ getBalconyLabel(apartment.balcony) }}
               </td>
             </tr>
@@ -486,14 +511,14 @@ usePresentationQuerySync({
               "
             >
               <th scope="row">Status</th>
-              <td v-for="apartment in comparedApartments" :key="apartment.id">
+              <td v-for="apartment in orderedComparedApartments" :key="apartment.id">
                 {{ apartmentStatusLabels[apartment.status] ?? '—' }}
               </td>
             </tr>
 
             <tr>
               <th scope="row">Akcje</th>
-              <td v-for="(apartment, index) in comparedApartments" :key="apartment.id">
+              <td v-for="(apartment, index) in orderedComparedApartments" :key="apartment.id">
                 <button
                   type="button"
                   class="apartment-comparison__open"
@@ -849,6 +874,31 @@ usePresentationQuerySync({
   color: var(--presentation-primary);
   font-size: 0.6875rem;
   line-height: 1.4;
+}
+
+.apartment-comparison__sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+  color: var(--presentation-primary);
+  font-size: 0.8125rem;
+}
+
+.apartment-comparison__sort select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid #b99bb3;
+  border-radius: 0.5rem;
+  background: var(--presentation-surface);
+  color: var(--presentation-ink);
+  font: inherit;
+}
+
+.apartment-comparison__sort select:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
