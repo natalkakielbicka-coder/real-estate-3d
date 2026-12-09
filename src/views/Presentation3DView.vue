@@ -282,28 +282,28 @@ usePresentationQuerySync({
           @apartment-selected="handleSceneApartmentSelected"
         />
       </div>
-    </section>
 
-    <Transition name="panel">
-      <PresentationPanel
-        v-if="selectedFloor"
-        :selected-floor="selectedFloor"
-        :selected-apartment="selectedApartment"
-        :transition-direction="panelTransitionDirection"
-        :favorite-ids="favoriteIds"
-        :compared-apartment-ids="comparedApartmentIds"
-        :is-comparison-full="isComparisonFull"
-        @toggle-comparison="toggleApartmentComparison"
-        @close="handlePanelClose"
-        @apartment-selected="handlePanelApartmentSelected"
-        @apartment-back="handleApartmentBack"
-        @apartment-hover="handleApartmentHover"
-        @apartment-hover-end="handleApartmentHoverEnd"
-        @open-floor-plan="openFloorPlan"
-        @toggle-favorite="toggleFavorite"
-        @remove-favorite="removeFavorite"
-      />
-    </Transition>
+      <Transition name="panel">
+        <PresentationPanel
+          v-if="selectedFloor"
+          :selected-floor="selectedFloor"
+          :selected-apartment="selectedApartment"
+          :transition-direction="panelTransitionDirection"
+          :favorite-ids="favoriteIds"
+          :compared-apartment-ids="comparedApartmentIds"
+          :is-comparison-full="isComparisonFull"
+          @toggle-comparison="toggleApartmentComparison"
+          @close="handlePanelClose"
+          @apartment-selected="handlePanelApartmentSelected"
+          @apartment-back="handleApartmentBack"
+          @apartment-hover="handleApartmentHover"
+          @apartment-hover-end="handleApartmentHoverEnd"
+          @open-floor-plan="openFloorPlan"
+          @toggle-favorite="toggleFavorite"
+          @remove-favorite="removeFavorite"
+        />
+      </Transition>
+    </section>
 
     <Transition name="floor-plan-modal">
       <div v-if="isFloorPlanOpen && selectedApartment" class="floor-plan-modal">
@@ -761,6 +761,14 @@ usePresentationQuerySync({
   justify-self: start;
 }
 
+.presentation__stage > .presentation__floor-panel {
+  grid-area: 2 / 1 / 3 / 2;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  max-height: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .floor-plan-modal-enter-active,
   .floor-plan-modal-leave-active {
@@ -799,11 +807,10 @@ usePresentationQuerySync({
     z-index: 1;
     background: var(--presentation-tint);
   }
-}
 
-@media (min-width: 768px) {
-  .presentation__stage {
-    z-index: auto;
+  .presentation__stage > .presentation__floor-panel {
+    left: 12px;
+    width: auto;
   }
 }
 </style>
