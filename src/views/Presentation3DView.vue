@@ -401,12 +401,21 @@ usePresentationQuerySync({
               <th scope="row">Cena</th>
               <td v-for="apartment in comparedApartments" :key="apartment.id">
                 {{ formatPrice(apartment.price) }}
+
                 <strong
                   v-if="isLowestPrice(apartment.price, lowestTotalPrice)"
                   class="apartment-comparison__lowest-price"
                 >
                   Najniższa cena
                 </strong>
+
+                <small
+                  v-else-if="Number.isFinite(apartment.price)"
+                  class="apartment-comparison__price-difference"
+                >
+                  +{{ formatPrice(Math.round(apartment.price) - lowestTotalPrice) }}
+                  względem najtańszego
+                </small>
               </td>
             </tr>
 
@@ -818,6 +827,14 @@ usePresentationQuerySync({
 .apartment-comparison__differences input {
   margin: 0;
   accent-color: var(--presentation-primary);
+}
+
+.apartment-comparison__price-difference {
+  display: block;
+  margin-top: 0.375rem;
+  color: var(--presentation-primary);
+  font-size: 0.6875rem;
+  line-height: 1.4;
 }
 
 @media (prefers-reduced-motion: reduce) {
