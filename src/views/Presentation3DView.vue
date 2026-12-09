@@ -427,8 +427,10 @@ usePresentationQuerySync({
               "
             >
               <th scope="row">Cena za m²</th>
+
               <td v-for="apartment in comparedApartments" :key="apartment.id">
                 {{ formatPricePerSquareMeter(apartment.price, apartment.area) }}
+
                 <strong
                   v-if="
                     isLowestPrice(
@@ -440,6 +442,18 @@ usePresentationQuerySync({
                 >
                   Najniższa za m²
                 </strong>
+
+                <small
+                  v-else-if="Number.isFinite(getApartmentPricePerSquareMeter(apartment))"
+                  class="apartment-comparison__price-difference"
+                >
+                  +{{
+                    formatPrice(
+                      Math.round(getApartmentPricePerSquareMeter(apartment)) -
+                        lowestPricePerSquareMeter,
+                    )
+                  }}/m² względem najniższej stawki
+                </small>
               </td>
             </tr>
 
