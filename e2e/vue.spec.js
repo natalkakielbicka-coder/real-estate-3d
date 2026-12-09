@@ -472,6 +472,18 @@ test('compares apartments from different floors', async ({ page }) => {
   })
   await expect(priceRow.getByRole('cell')).toHaveText([/^668\s720\s*zł/, /^484\s500\s*zł/])
 
+  const sort = dialog.getByRole('combobox', { name: /Kolejność kolumn/ })
+
+  await sort.selectOption('price-per-square-meter')
+
+  await expect(dialog.getByRole('columnheader')).toHaveText(['Mieszkanie', '1.1', '0.3'])
+  await expect(floorRow.getByRole('cell')).toHaveText(['Piętro 1', 'Parter'])
+  await expect(priceRow.getByRole('cell')).toHaveText([/^484\s500\s*zł/, /^668\s720\s*zł/])
+
+  await sort.selectOption('selection')
+
+  await expect(dialog.getByRole('columnheader')).toHaveText(['Mieszkanie', '0.3', '1.1'])
+
   await dialog.getByRole('button', { name: 'Zamknij porównanie', exact: true }).click()
   await expect(dialog).toBeHidden()
 
