@@ -47,6 +47,19 @@ const orderedComparedApartments = computed(() => {
     return [...apartments].sort((first, second) => first.price - second.price)
   }
 
+  if (comparisonSort.value === 'price-per-square-meter') {
+    return [...apartments].sort((first, second) => {
+      const firstPrice = getApartmentPricePerSquareMeter(first)
+      const secondPrice = getApartmentPricePerSquareMeter(second)
+
+      if (firstPrice === secondPrice) return 0
+      if (firstPrice === null) return 1
+      if (secondPrice === null) return -1
+
+      return Math.round(firstPrice) - Math.round(secondPrice)
+    })
+  }
+
   if (comparisonSort.value === 'area') {
     return [...apartments].sort((first, second) => second.area - first.area)
   }
@@ -393,6 +406,7 @@ usePresentationQuerySync({
           <select v-model="comparisonSort">
             <option value="selection">Kolejność dodania</option>
             <option value="price">Najniższa cena</option>
+            <option value="price-per-square-meter">Najniższa cena za m²</option>
             <option value="area">Największa powierzchnia</option>
           </select>
         </label>
