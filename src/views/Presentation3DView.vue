@@ -94,6 +94,7 @@ const comparisonDialog = ref(null)
 const comparisonTitleId = `apartment-comparison-title-${useId()}`
 
 const comparisonCopyMessage = ref('')
+const manualComparisonLink = ref('')
 const isCopyingComparisonLink = ref(false)
 
 const copyComparisonLink = async () => {
@@ -103,13 +104,15 @@ const copyComparisonLink = async () => {
   const link = buildApartmentComparisonUrl(window.location.href, apartmentIds)
 
   comparisonCopyMessage.value = ''
+  manualComparisonLink.value = ''
   isCopyingComparisonLink.value = true
 
   try {
     await navigator.clipboard.writeText(link)
     comparisonCopyMessage.value = 'Skopiowano link do porównania.'
   } catch {
-    comparisonCopyMessage.value = 'Nie udało się skopiować linku.'
+    manualComparisonLink.value = link
+    comparisonCopyMessage.value = 'Schowek jest niedostępny. Skopiuj link z pola poniżej.'
   } finally {
     isCopyingComparisonLink.value = false
   }
@@ -123,6 +126,7 @@ const openApartmentComparison = (event) => {
 
   comparisonOpener = event.currentTarget
   comparisonCopyMessage.value = ''
+  manualComparisonLink.value = ''
   dialog.showModal()
 }
 
@@ -605,6 +609,16 @@ usePresentationQuerySync({
         <div class="apartment-comparison__copy-status" role="status">
           {{ comparisonCopyMessage }}
         </div>
+
+        <label v-if="manualComparisonLink" class="apartment-comparison__copy-fallback">
+          Skopiuj link ręcznie
+          <input
+            type="text"
+            :value="manualComparisonLink"
+            readonly
+            @focus="$event.target.select()"
+          />
+        </label>
       </div>
     </dialog>
   </main>
@@ -970,6 +984,24 @@ usePresentationQuerySync({
 
 .apartment-comparison__copy-status:not(:empty) {
   margin-top: 0.5rem;
+}
+
+.apartment-comparison__copy-fallback {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.apartment-comparison__copy-fallback input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.5rem;
+  border: 1px solid #b99bb3;
+  border-radius: 0.5rem;
+  background: var(--presentation-surface);
+  color: var(--presentation-ink);
+  font: inherit;
 }
 
 @media (prefers-reduced-motion: reduce) {
