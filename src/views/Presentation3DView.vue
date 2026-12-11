@@ -21,6 +21,7 @@ import { apartmentStatusLabels } from '@/constants/apartmentStatuses'
 import { getBalconyLabel } from '@/utils/getBalconyLabel'
 import { getApartmentPricePerSquareMeter } from '@/utils/getApartmentPricePerSquareMeter'
 import { isApartmentSelectable } from '@/utils/isApartmentSelectable'
+import { buildApartmentComparisonUrl } from '@/utils/buildApartmentComparisonUrl'
 
 const threeScene = ref(null)
 const isFloorPlanOpen = ref(false)
@@ -91,6 +92,29 @@ const shouldShowComparisonRow = (getValue) => {
 
 const comparisonDialog = ref(null)
 const comparisonTitleId = `apartment-comparison-title-${useId()}`
+
+const comparisonCopyMessage = ref('')
+const isCopyingComparisonLink = ref(false)
+
+const copyComparisonLink = async () => {
+  if (isCopyingComparisonLink.value) return
+
+  const apartmentIds = orderedComparedApartments.value.map((apartment) => apartment.id)
+  const link = buildApartmentComparisonUrl(window.location.href, apartmentIds)
+
+  comparisonCopyMessage.value = ''
+  isCopyingComparisonLink.value = true
+
+  try {
+    await navigator.clipboard.writeText(link)
+    comparisonCopyMessage.value = 'Skopiowano link do porównania.'
+  } catch {
+    comparisonCopyMessage.value = 'Nie udało się skopiować linku.'
+  } finally {
+    isCopyingComparisonLink.value = false
+  }
+}
+
 let comparisonOpener = null
 
 const openApartmentComparison = (event) => {
@@ -98,6 +122,7 @@ const openApartmentComparison = (event) => {
   if (!dialog || dialog.open || comparedApartmentIds.value.length < 2) return
 
   comparisonOpener = event.currentTarget
+  comparisonCopyMessage.value = ''
   dialog.showModal()
 }
 
@@ -557,13 +582,30 @@ usePresentationQuerySync({
         </table>
       </div>
 
-      <button
-        type="button"
-        class="apartment-comparison__clear"
-        @click="handleClearApartmentComparison"
-      >
-        Wyczyść porównanie
-      </button>
+      <div class="apartment-comparison__footer">
+        <div class="apartment-comparison__footer-actions">
+          <button
+            type="button"
+            class="apartment-comparison__copy"
+            :disabled="isCopyingComparisonLink"
+            @click="copyComparisonLink"
+          >
+            Kopiuj link do porównania
+          </button>
+
+          <button
+            type="button"
+            class="apartment-comparison__clear"
+            @click="handleClearApartmentComparison"
+          >
+            Wyczyść porównanie
+          </button>
+        </div>
+
+        <div class="apartment-comparison__copy-status" role="status">
+          {{ comparisonCopyMessage }}
+        </div>
+      </div>
     </dialog>
   </main>
 </template>
@@ -913,6 +955,21 @@ usePresentationQuerySync({
 .apartment-comparison__sort select:focus-visible {
   outline: 2px solid var(--presentation-primary);
   outline-offset: 2px;
+}
+
+.apartment-comparison__footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.apartment-comparison__copy-status {
+  color: var(--presentation-primary);
+  font-size: 0.75rem;
+}
+
+.apartment-comparison__copy-status:not(:empty) {
+  margin-top: 0.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
