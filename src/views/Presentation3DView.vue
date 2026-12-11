@@ -22,6 +22,10 @@ import { getBalconyLabel } from '@/utils/getBalconyLabel'
 import { getApartmentPricePerSquareMeter } from '@/utils/getApartmentPricePerSquareMeter'
 import { isApartmentSelectable } from '@/utils/isApartmentSelectable'
 import { buildApartmentComparisonUrl } from '@/utils/buildApartmentComparisonUrl'
+import { useRoute, useRouter } from 'vue-router'
+
+const route = useRoute()
+const router = useRouter()
 
 const threeScene = ref(null)
 const isFloorPlanOpen = ref(false)
@@ -165,6 +169,12 @@ const restoreComparisonFocus = async () => {
   const opener = comparisonOpener
   comparisonOpener = null
   sharedComparison.value = null
+
+  if (Object.hasOwn(route.query, 'compare')) {
+    const query = { ...route.query }
+    delete query.compare
+    void router.replace({ query, hash: route.hash })
+  }
 
   await nextTick()
 
