@@ -492,3 +492,63 @@ test('compares apartments from different floors', async ({ page }) => {
 
   await expect(floorPanel).toHaveCount(0)
 })
+
+test('opens a shared comparison without overwriting the saved selection', async ({
+  page,
+  browser,
+}) => {
+  const storageKey = 'comparedApartments'
+  const sharedIds = ['A-1-1', 'A-0-3']
+  const savedIds = ['A-0-1', 'A-0-2']
+
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async (link) => sessionStorage.setItem('copiedComparisonLink', link),
+      },
+    })
+  })
+
+  await page.goto('/')
+  await page.evaluate(
+    ({ storageKey, sharedIds }) => localStorage.setItem(storageKey, JSON.stringify(sharedIds)),
+    { storageKey, sharedIds },
+  )
+  await page.reload()
+
+  await page.getByRole('button', { name: /^Porównaj\s+2$/ }).click()
+  await page.getByRole('button', { name: 'Kopiuj link do porównania' }).click()
+
+  const link = await page.evaluate(() => sessionStorage.getItem('copiedComparisonLink'))
+  expect(new URL(link).searchParams.getAll('compare')).toEqual(sharedIds)
+
+  const recipient = await browser.newContext({
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: new URL(link).origin,
+          localStorage: [{ name: storageKey, value: JSON.stringify(savedIds) }],
+        },
+      ],
+    },
+  })
+
+  try {
+    const receivedPage = await recipient.newPage()
+    await receivedPage.goto(link)
+
+    const dialog = receivedPage.getByRole('dialog', { name: 'Porównanie mieszkań' })
+    await expect(dialog.getByRole('columnheader')).toHaveText(['Mieszkanie', '1.1', '0.3'])
+
+    const readSelection = () =>
+      receivedPage.evaluate((key) => JSON.parse(localStorage.getItem(key)), storageKey)
+
+    expect(await readSelection()).toEqual(savedIds)
+
+    await dialog.getByRole('button', { name: 'Zapisz to porównanie' }).click()
+    await expect.poll(readSelection).toEqual(sharedIds)
+  } finally {
+    await recipient.close()
+  }
+})
