@@ -1,5 +1,5 @@
 <script setup>
-import { nextTick, onBeforeUnmount, ref, watch, useId, computed } from 'vue'
+import { nextTick, onBeforeUnmount, ref, watch, useId, computed, onMounted } from 'vue'
 import ThreeScene from '../components/three/ThreeScene.vue'
 import PresentationPanel from '../components/presentation/PresentationPanel.vue'
 import PresentationHeader from '../components/presentation/PresentationHeader.vue'
@@ -33,13 +33,20 @@ const floorPlanCloseButton = ref(null)
 const { favoriteIds, toggleFavorite, removeFavorite } = useFavorites()
 const {
   comparedApartmentIds,
-  comparedApartments,
+  comparedApartments: savedComparedApartments,
+  readSharedComparison,
   isComparisonFull,
   toggleApartmentComparison,
   clearApartmentComparison,
 } = useApartmentComparison()
 
 const comparisonSort = ref('selection')
+
+const sharedComparison = ref(null)
+
+const comparedApartments = computed(
+  () => sharedComparison.value?.apartments ?? savedComparedApartments.value,
+)
 
 const orderedComparedApartments = computed(() => {
   const apartments = comparedApartments.value
@@ -134,9 +141,22 @@ const closeApartmentComparison = () => {
   comparisonDialog.value?.close()
 }
 
+onMounted(() => {
+  const preview = readSharedComparison(window.location.href)
+  const dialog = comparisonDialog.value
+
+  if (!dialog || dialog.open || !preview.hasComparison || preview.apartments.length < 2) return
+
+  sharedComparison.value = preview
+  comparisonSort.value = 'selection'
+  showOnlyComparisonDifferences.value = false
+  dialog.showModal()
+})
+
 const restoreComparisonFocus = async () => {
   const opener = comparisonOpener
   comparisonOpener = null
+  sharedComparison.value = null
 
   await nextTick()
 
@@ -429,6 +449,10 @@ usePresentationQuerySync({
           <input v-model="showOnlyComparisonDifferences" type="checkbox" />
           Pokaż tylko różnice
         </label>
+
+        <p v-if="sharedComparison" class="apartment-comparison__shared-note">
+          Udostępnione porównanie. Twój zapisany wybór pozostaje bez zmian.
+        </p>
 
         <label class="apartment-comparison__sort">
           Kolejność kolumn
@@ -1002,6 +1026,14 @@ usePresentationQuerySync({
   background: var(--presentation-surface);
   color: var(--presentation-ink);
   font: inherit;
+}
+
+.apartment-comparison__shared-note {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--presentation-primary);
+  font-size: 0.8125rem;
+  line-height: 1.4;
 }
 
 @media (prefers-reduced-motion: reduce) {

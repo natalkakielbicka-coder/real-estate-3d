@@ -1,6 +1,7 @@
 import { computed, ref } from 'vue'
 import { buildings } from '@/data/buildings'
 import { getAllApartments } from '@/utils/getAllApartments'
+import { parseApartmentComparisonUrl } from '@/utils/parseApartmentComparisonUrl'
 
 const storageKey = 'comparedApartments'
 const maxComparedApartments = 3
@@ -67,11 +68,21 @@ export const useApartmentComparison = () => {
     saveComparedApartmentIds([])
   }
 
+  const readSharedComparison = (url) => {
+    const result = parseApartmentComparisonUrl(url, apartmentsById.keys(), maxComparedApartments)
+
+    return {
+      ...result,
+      apartments: result.apartmentIds.map((id) => apartmentsById.get(id)),
+    }
+  }
+
   return {
     comparedApartmentIds,
     comparedApartments,
     isComparisonFull,
     toggleApartmentComparison,
     clearApartmentComparison,
+    readSharedComparison,
   }
 }
