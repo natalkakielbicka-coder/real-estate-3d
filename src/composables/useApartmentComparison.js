@@ -77,6 +77,10 @@ export const useApartmentComparison = () => {
     }
   }
 
+  const saveSharedComparison = (apartmentIds) => {
+    saveComparedApartmentIds(apartmentIds.slice(0, maxComparedApartments))
+  }
+
   return {
     comparedApartmentIds,
     comparedApartments,
@@ -84,5 +88,6 @@ export const useApartmentComparison = () => {
     toggleApartmentComparison,
     clearApartmentComparison,
     readSharedComparison,
+    saveSharedComparison,
   }
 }

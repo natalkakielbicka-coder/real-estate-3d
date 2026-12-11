@@ -38,11 +38,19 @@ const {
   isComparisonFull,
   toggleApartmentComparison,
   clearApartmentComparison,
+  saveSharedComparison,
 } = useApartmentComparison()
 
 const comparisonSort = ref('selection')
 
 const sharedComparison = ref(null)
+
+const handleSaveSharedComparison = () => {
+  if (!sharedComparison.value) return
+
+  saveSharedComparison(sharedComparison.value.apartmentIds)
+  sharedComparison.value = null
+}
 
 const comparedApartments = computed(
   () => sharedComparison.value?.apartments ?? savedComparedApartments.value,
@@ -627,6 +635,10 @@ usePresentationQuerySync({
             @click="handleClearApartmentComparison"
           >
             Wyczyść porównanie
+          </button>
+
+          <button v-if="sharedComparison" type="button" @click="handleSaveSharedComparison">
+            Zapisz to porównanie
           </button>
         </div>
 
