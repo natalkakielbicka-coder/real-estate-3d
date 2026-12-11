@@ -1115,4 +1115,23 @@ usePresentationQuerySync({
     width: auto;
   }
 }
+
+@media (max-width: 479px) {
+  .apartment-comparison__footer-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .apartment-comparison__footer-actions > button {
+    min-width: 0;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .apartment-comparison__footer-actions > button:only-child {
+    grid-column: 1 / -1;
+  }
+}
 </style>
