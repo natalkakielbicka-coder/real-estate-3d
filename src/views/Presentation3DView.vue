@@ -157,7 +157,7 @@ onMounted(() => {
   const preview = readSharedComparison(window.location.href)
   const dialog = comparisonDialog.value
 
-  if (!dialog || dialog.open || !preview.hasComparison || preview.apartments.length < 2) return
+  if (!dialog || dialog.open || !preview.hasComparison) return
 
   sharedComparison.value = preview
   comparisonSort.value = 'selection'
@@ -470,6 +470,10 @@ usePresentationQuerySync({
 
         <p v-if="sharedComparison" class="apartment-comparison__shared-note">
           Udostępnione porównanie. Twój zapisany wybór pozostaje bez zmian.
+          <span v-if="sharedComparison?.missingApartmentIds?.length">
+            Liczba mieszkań pominiętych z powodu braku w katalogu:
+            {{ sharedComparison.missingApartmentIds.length }}.
+          </span>
         </p>
 
         <label class="apartment-comparison__sort">
@@ -489,7 +493,11 @@ usePresentationQuerySync({
         aria-label="Tabela porównania mieszkań"
         tabindex="0"
       >
-        <table class="apartment-comparison__table">
+        <p v-if="comparedApartments.length < 2">
+          W tym linku są mniej niż dwa mieszkania z aktualnego katalogu.
+        </p>
+
+        <table v-else class="apartment-comparison__table">
           <thead>
             <tr>
               <th scope="col">Mieszkanie</th>
@@ -631,6 +639,7 @@ usePresentationQuerySync({
       <div class="apartment-comparison__footer">
         <div class="apartment-comparison__footer-actions">
           <button
+            v-if="comparedApartments.length >= 2"
             type="button"
             class="apartment-comparison__copy"
             :disabled="isCopyingComparisonLink"
@@ -647,7 +656,11 @@ usePresentationQuerySync({
             Wyczyść porównanie
           </button>
 
-          <button v-if="sharedComparison" type="button" @click="handleSaveSharedComparison">
+          <button
+            v-if="sharedComparison && comparedApartments.length >= 2"
+            type="button"
+            @click="handleSaveSharedComparison"
+          >
             Zapisz to porównanie
           </button>
         </div>
