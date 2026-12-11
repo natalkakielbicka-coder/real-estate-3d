@@ -49,11 +49,18 @@ const comparisonSort = ref('selection')
 
 const sharedComparison = ref(null)
 
-const handleSaveSharedComparison = () => {
+const handleSaveSharedComparison = async () => {
   if (!sharedComparison.value) return
 
   saveSharedComparison(sharedComparison.value.apartmentIds)
   sharedComparison.value = null
+
+  await nextTick()
+
+  const dialog = comparisonDialog.value
+  if (dialog?.open) {
+    dialog.querySelector('.apartment-comparison__close')?.focus()
+  }
 }
 
 const comparedApartments = computed(
