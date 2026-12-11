@@ -185,7 +185,13 @@ const restoreComparisonFocus = async () => {
 
   await nextTick()
 
-  if (!opener?.isConnected || comparisonDialog.value?.open) return
+  const dialog = comparisonDialog.value
+  if (!dialog || dialog.open) return
+
+  if (!opener?.isConnected) {
+    dialog.closest('.presentation')?.querySelector('.apartment-search__trigger')?.focus()
+    return
+  }
 
   if (!opener.disabled) {
     opener.focus()
