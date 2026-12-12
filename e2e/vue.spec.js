@@ -548,6 +548,7 @@ test('opens a shared comparison without overwriting the saved selection', async 
 
     await dialog.getByRole('button', { name: 'Zapisz to porównanie' }).click()
     await expect.poll(readSelection).toEqual(sharedIds)
+    await expect(dialog.getByRole('button', { name: 'Zamknij porównanie' })).toBeFocused()
   } finally {
     await recipient.close()
   }
