@@ -54,6 +54,7 @@ const handleSaveSharedComparison = async () => {
 
   saveSharedComparison(sharedComparison.value.apartmentIds)
   sharedComparison.value = null
+  comparisonCopyMessage.value = 'Zapisano porównanie.'
 
   await nextTick()
 
@@ -672,6 +673,7 @@ usePresentationQuerySync({
           <button
             v-if="sharedComparison && comparedApartments.length >= 2"
             type="button"
+            :disabled="isCopyingComparisonLink"
             @click="handleSaveSharedComparison"
           >
             Zapisz to porównanie
