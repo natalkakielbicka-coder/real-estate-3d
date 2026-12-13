@@ -16,6 +16,10 @@ defineProps({
     type: Number,
     default: 0,
   },
+  favoriteIds: {
+    type: Array,
+    default: () => [],
+  },
 })
 
 defineEmits([
@@ -49,6 +53,7 @@ defineEmits([
     <div class="scene-toolbar__right">
       <PresentationApartmentSearch
         :recently-viewed-ids="recentlyViewedIds"
+        :favorite-ids="favoriteIds"
         @select-apartment="$emit('select-apartment', $event)"
         @filter-results="$emit('filter-results', $event)"
         @clear-filter-results="$emit('clear-filter-results')"

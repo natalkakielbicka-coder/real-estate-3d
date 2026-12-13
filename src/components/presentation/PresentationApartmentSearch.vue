@@ -17,6 +17,10 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
+  favoriteIds: {
+    type: Array,
+    default: () => [],
+  },
 })
 
 const allApartments = getAllApartments(buildings)
@@ -368,7 +372,16 @@ onBeforeUnmount(() => {
                 :disabled="!isApartmentSelectable(apartment)"
                 @click="handleApartmentSelect(apartment)"
               >
-                <strong>{{ apartment.number }}</strong>
+                <strong>
+                  <span>{{ apartment.number }}</span>
+                  <span
+                    v-if="favoriteIds.includes(apartment.id)"
+                    role="img"
+                    aria-label="W ulubionych"
+                  >
+                    ♥
+                  </span>
+                </strong>
                 <span class="apartment-search__recent-floor">
                   {{ formatFloorLabel(apartment.floorNumber) }}
                 </span>

@@ -391,6 +391,7 @@ usePresentationQuerySync({
         :selected-floor="selectedFloor"
         :comparison-count="comparedApartmentIds.length"
         :recently-viewed-ids="recentlyViewedIds"
+        :favorite-ids="favoriteIds"
         @open-comparison="openApartmentComparison"
         @clear-comparison="clearComparisonFromToolbar"
         @clear-recently-viewed="clearRecentlyViewed"
