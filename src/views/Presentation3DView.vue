@@ -124,6 +124,15 @@ const comparisonCopyMessage = ref('')
 const manualComparisonLink = ref('')
 const isCopyingComparisonLink = ref(false)
 
+const comparisonLinkKey = computed(() =>
+  JSON.stringify(orderedComparedApartments.value.map((apartment) => apartment.id)),
+)
+
+watch(comparisonLinkKey, () => {
+  comparisonCopyMessage.value = ''
+  manualComparisonLink.value = ''
+})
+
 const copyComparisonLink = async () => {
   if (isCopyingComparisonLink.value) return
 
@@ -133,11 +142,14 @@ const copyComparisonLink = async () => {
   comparisonCopyMessage.value = ''
   manualComparisonLink.value = ''
   isCopyingComparisonLink.value = true
+  const linkKey = comparisonLinkKey.value
 
   try {
     await navigator.clipboard.writeText(link)
+    if (linkKey !== comparisonLinkKey.value) return
     comparisonCopyMessage.value = 'Skopiowano link do porównania.'
   } catch {
+    if (linkKey !== comparisonLinkKey.value) return
     manualComparisonLink.value = link
     comparisonCopyMessage.value = 'Schowek jest niedostępny. Skopiuj link z pola poniżej.'
   } finally {
