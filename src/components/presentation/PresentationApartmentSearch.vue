@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref, useId, watch, computed } from 'vue'
+import { onBeforeUnmount, onMounted, ref, useId, watch, computed, nextTick } from 'vue'
 import { buildings } from '../../data/buildings'
 import {
   getRoomsLabel,
@@ -41,6 +41,7 @@ const isOpen = ref(false)
 const showResults = ref(false)
 const searchRef = ref(null)
 const searchTriggerRef = ref(null)
+const searchSubmitRef = ref(null)
 const searchPanelId = useId()
 const rangeErrorId = `${searchPanelId}-range-error`
 
@@ -111,12 +112,15 @@ const handleApartmentSelect = (apartment) => {
   showResults.value = false
 }
 
-const resetFilters = () => {
+const resetFilters = async () => {
   resetSearchFilters()
 
   showResults.value = false
 
   emit('clear-filter-results')
+
+  await nextTick()
+  searchSubmitRef.value?.focus()
 }
 
 const recentHistoryCleared = ref(false)
@@ -349,6 +353,7 @@ onBeforeUnmount(() => {
         </button>
 
         <button
+          ref="searchSubmitRef"
           type="button"
           class="apartment-search__submit"
           :disabled="Boolean(rangeError)"
