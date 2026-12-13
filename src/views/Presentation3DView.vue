@@ -500,6 +500,10 @@ usePresentationQuerySync({
             Liczba mieszkań pominiętych z powodu braku w katalogu:
             {{ sharedComparison.missingApartmentIds.length }}.
           </span>
+
+          <span v-if="sharedComparison?.omittedByLimit">
+            Liczba mieszkań pominiętych z powodu limitu: {{ sharedComparison.omittedByLimit }}.
+          </span>
         </p>
 
         <label class="apartment-comparison__sort">
