@@ -630,11 +630,16 @@ onBeforeUnmount(() => {
 
 .apartment-search__results {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  margin-top: 22px;
-  padding-top: 16px;
-  border-top: 1px solid #ebe7df;
+  gap: 0.375rem 0.75rem;
+  margin-top: 1rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.625rem;
+  background: var(--presentation-tint);
+  color: var(--presentation-ink);
+  font-size: 0.75rem;
 }
 
 .apartment-search__results span {
@@ -643,9 +648,10 @@ onBeforeUnmount(() => {
 }
 
 .apartment-search__results strong {
-  color: #34452f;
-  font-size: 11px;
-  font-weight: 600;
+  color: var(--presentation-primary);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .apartment-search__apartments {
