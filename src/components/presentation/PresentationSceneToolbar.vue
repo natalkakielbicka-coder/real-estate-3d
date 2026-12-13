@@ -29,6 +29,7 @@ defineEmits([
   'clear-filter-results',
   'open-comparison',
   'clear-comparison',
+  'clear-recently-viewed',
 ])
 </script>
 
@@ -54,6 +55,7 @@ defineEmits([
       <PresentationApartmentSearch
         :recently-viewed-ids="recentlyViewedIds"
         :favorite-ids="favoriteIds"
+        @clear-recently-viewed="$emit('clear-recently-viewed')"
         @select-apartment="$emit('select-apartment', $event)"
         @filter-results="$emit('filter-results', $event)"
         @clear-filter-results="$emit('clear-filter-results')"
