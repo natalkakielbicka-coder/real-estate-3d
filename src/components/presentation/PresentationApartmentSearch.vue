@@ -68,6 +68,17 @@ const {
   resetFilters: resetSearchFilters,
 } = useApartmentSearch(allApartments)
 
+const activeFilterCount = computed(() => {
+  const hasValue = (value) => value !== '' && value != null
+
+  return [
+    selectedRooms.value.length > 0,
+    selectedStatuses.value.length > 0,
+    hasValue(minArea.value) || hasValue(maxArea.value),
+    hasValue(minPrice.value) || hasValue(maxPrice.value),
+  ].filter(Boolean).length
+})
+
 watch(rangeError, (error) => {
   if (error) {
     showResults.value = false
@@ -311,6 +322,10 @@ onBeforeUnmount(() => {
 
         <p v-if="rangeError" :id="rangeErrorId" class="apartment-search__error" role="alert">
           {{ rangeError }}
+        </p>
+
+        <p v-if="activeFilterCount" class="apartment-search__meta">
+          Aktywne filtry: {{ activeFilterCount }}
         </p>
 
         <button type="button" class="apartment-search__reset" @click="resetFilters">
