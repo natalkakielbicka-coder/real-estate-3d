@@ -339,7 +339,12 @@ onBeforeUnmount(() => {
           Aktywne filtry: {{ activeFilterCount }}
         </p>
 
-        <button type="button" class="apartment-search__reset" @click="resetFilters">
+        <button
+          type="button"
+          class="apartment-search__reset"
+          :disabled="activeFilterCount === 0 && !showResults"
+          @click="resetFilters"
+        >
           Wyczyść filtry
         </button>
 
@@ -944,8 +949,13 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 
-.apartment-search__reset:hover {
+.apartment-search__reset:hover:not(:disabled) {
   color: var(--presentation-ink);
+}
+
+.apartment-search__reset:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .apartment-search__error {
