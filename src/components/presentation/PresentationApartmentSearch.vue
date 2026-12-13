@@ -347,7 +347,9 @@ onBeforeUnmount(() => {
           class="apartment-search__apartments"
         >
           <div class="apartment-search__recent-header">
-            <h3 class="apartment-search__apartments-title">Ostatnio oglądane</h3>
+            <h3 class="apartment-search__apartments-title">
+              Ostatnio oglądane ({{ recentlyViewedApartments.length }})
+            </h3>
 
             <button
               type="button"
