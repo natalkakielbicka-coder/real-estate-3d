@@ -119,8 +119,15 @@ const resetFilters = () => {
   emit('clear-filter-results')
 }
 
+const recentHistoryCleared = ref(false)
+
+watch(isOpen, (open) => {
+  if (!open) recentHistoryCleared.value = false
+})
+
 const handleClearRecentlyViewed = () => {
   emit('clear-recently-viewed')
+  recentHistoryCleared.value = true
   searchTriggerRef.value?.focus()
 }
 
@@ -362,6 +369,12 @@ onBeforeUnmount(() => {
             >
               Wyczyść historię
             </button>
+          </div>
+
+          <div role="status">
+            <p v-if="recentHistoryCleared" class="apartment-search__meta">
+              Wyczyszczono historię oglądania.
+            </p>
           </div>
 
           <ul class="apartment-search__recent-list">
