@@ -1180,5 +1180,18 @@ onBeforeUnmount(() => {
     gap: 0.25rem 0.5rem;
     padding-inline: 0.625rem;
   }
+
+  .apartment-search__apartment {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .apartment-search__result-labels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+  }
 }
 </style>
