@@ -561,3 +561,29 @@ test('opens a shared comparison without overwriting the saved selection', async 
     await recipient.close()
   }
 })
+
+test('opens the first apartment after sorting search results by price', async ({ page }) => {
+  await page.goto('/')
+
+  const search = page.locator('.apartment-search')
+  await search.getByRole('button', { name: /Znajdź mieszkanie/ }).click()
+  await search.getByRole('spinbutton', { name: 'Cena od', exact: true }).fill('470000')
+  await search.getByRole('spinbutton', { name: 'Cena do', exact: true }).fill('490000')
+  await search.getByRole('button', { name: /Pokaż mieszkania/ }).click()
+
+  const results = search.locator('.apartment-search__apartment')
+  await expect(results.locator('strong')).toHaveText(['0.1', '1.1'])
+
+  await search.getByRole('combobox', { name: 'Sortuj wyniki' }).selectOption('price-desc')
+  await expect(results.locator('strong')).toHaveText(['1.1', '0.1'])
+
+  await results.first().click()
+
+  const details = page.locator('.floor-panel__content').filter({
+    has: page.locator('.apartment-details'),
+  })
+  await expect(details.locator('.floor-panel__title')).toHaveText('1.1')
+  await expect(page).toHaveURL(
+    (url) => url.searchParams.get('floor') === '1' && url.searchParams.get('apartment') === 'A-1-1',
+  )
+})
