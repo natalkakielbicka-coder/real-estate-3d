@@ -1165,5 +1165,20 @@ onBeforeUnmount(() => {
     padding-inline: 0.375rem;
     overflow-wrap: anywhere;
   }
+
+  .apartment-search__sort {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .apartment-search__sort select {
+    max-width: 100%;
+    font-size: 0.8125rem;
+  }
+
+  .apartment-search__results {
+    gap: 0.25rem 0.5rem;
+    padding-inline: 0.625rem;
+  }
 }
 </style>
