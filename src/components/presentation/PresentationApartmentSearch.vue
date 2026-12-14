@@ -453,7 +453,7 @@ onBeforeUnmount(() => {
             Pasujące mieszkania
           </span>
 
-          <label v-if="filteredApartments.length > 1">
+          <label v-if="filteredApartments.length > 1" class="apartment-search__sort">
             Sortuj wyniki
             <select v-model="resultSort">
               <option value="default">Domyślnie</option>
@@ -1012,6 +1012,34 @@ onBeforeUnmount(() => {
 .apartment-search__options button:focus-visible,
 .apartment-search__submit:focus-visible,
 .apartment-search__reset:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: 2px;
+}
+
+.apartment-search__sort {
+  display: grid;
+  gap: 0.375rem;
+  margin-bottom: 0.75rem;
+  color: var(--presentation-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.apartment-search__sort select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #b99bb3;
+  border-radius: 0.5rem;
+  background: var(--presentation-surface);
+  color: var(--presentation-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.apartment-search__sort select:focus-visible {
   outline: 2px solid var(--presentation-primary);
   outline-offset: 2px;
 }
