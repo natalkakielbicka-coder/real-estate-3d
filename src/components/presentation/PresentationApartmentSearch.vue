@@ -524,9 +524,13 @@ onBeforeUnmount(() => {
             </button>
           </div>
 
-          <p v-else class="apartment-search__empty">
-            Brak mieszkań spełniających wybrane kryteria.
-          </p>
+          <div v-else>
+            <p class="apartment-search__empty">Brak mieszkań spełniających wybrane kryteria.</p>
+
+            <button type="button" class="apartment-search__reset" @click="resetFilters">
+              Wyczyść filtry i wróć do wyszukiwania
+            </button>
+          </div>
         </div>
       </div>
     </Transition>
