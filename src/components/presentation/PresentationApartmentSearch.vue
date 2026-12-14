@@ -126,6 +126,15 @@ const handleSubmit = () => {
   )
 }
 
+const searchResultsRef = ref(null)
+
+const submitSearchFromKeyboard = async () => {
+  handleSubmit()
+  await nextTick()
+
+  searchResultsRef.value?.querySelector('button:not(:disabled)')?.focus()
+}
+
 const handleApartmentSelect = (apartment) => {
   emit('select-apartment', apartment)
 
@@ -265,7 +274,7 @@ onBeforeUnmount(() => {
                   aria-label="Powierzchnia od"
                   :aria-invalid="areaRangeError ? true : undefined"
                   :aria-describedby="areaRangeError ? rangeErrorId : undefined"
-                  @keydown.enter.prevent="handleSubmit"
+                  @keydown.enter.prevent="submitSearchFromKeyboard"
                 />
 
                 <span>m²</span>
@@ -284,7 +293,7 @@ onBeforeUnmount(() => {
                   aria-label="Powierzchnia do"
                   :aria-invalid="areaRangeError ? true : undefined"
                   :aria-describedby="areaRangeError ? rangeErrorId : undefined"
-                  @keydown.enter.prevent="handleSubmit"
+                  @keydown.enter.prevent="submitSearchFromKeyboard"
                 />
 
                 <span>m²</span>
@@ -310,7 +319,7 @@ onBeforeUnmount(() => {
                   aria-label="Cena od"
                   :aria-invalid="!areaRangeError && priceRangeError ? true : undefined"
                   :aria-describedby="!areaRangeError && priceRangeError ? rangeErrorId : undefined"
-                  @keydown.enter.prevent="handleSubmit"
+                  @keydown.enter.prevent="submitSearchFromKeyboard"
                 />
 
                 <span>zł</span>
@@ -330,7 +339,7 @@ onBeforeUnmount(() => {
                   aria-label="Cena do"
                   :aria-invalid="!areaRangeError && priceRangeError ? true : undefined"
                   :aria-describedby="!areaRangeError && priceRangeError ? rangeErrorId : undefined"
-                  @keydown.enter.prevent="handleSubmit"
+                  @keydown.enter.prevent="submitSearchFromKeyboard"
                 />
 
                 <span>zł</span>
