@@ -181,9 +181,11 @@ const closeSearchAndRestoreFocus = () => {
 }
 
 const handleKeydown = (event) => {
-  if (event.key === 'Escape' && isOpen.value) {
-    closeSearchAndRestoreFocus()
-  }
+  if (!isOpen.value || event.key !== 'Escape' || event.defaultPrevented) return
+  if (!searchRef.value?.contains(document.activeElement)) return
+
+  event.preventDefault()
+  closeSearchAndRestoreFocus()
 }
 
 const handleClickOutside = (event) => {
