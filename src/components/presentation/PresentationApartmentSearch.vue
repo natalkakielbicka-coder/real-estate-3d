@@ -481,8 +481,22 @@ onBeforeUnmount(() => {
                 </span>
               </div>
 
-              <span class="apartment-search__floor">
-                {{ formatFloorLabel(apartment.floorNumber) }}
+              <span class="apartment-search__result-labels">
+                <span class="apartment-search__floor">
+                  {{ formatFloorLabel(apartment.floorNumber) }}
+                </span>
+
+                <span
+                  v-if="apartmentStatuses[apartment.status]"
+                  class="apartment-search__recent-status"
+                >
+                  <span
+                    class="apartment-search__recent-status-dot"
+                    :style="{ backgroundColor: apartmentStatuses[apartment.status].cssColor }"
+                    aria-hidden="true"
+                  ></span>
+                  {{ apartmentStatuses[apartment.status].label }}
+                </span>
               </span>
             </button>
           </div>
@@ -1042,6 +1056,12 @@ onBeforeUnmount(() => {
 .apartment-search__sort select:focus-visible {
   outline: 2px solid var(--presentation-primary);
   outline-offset: 2px;
+}
+
+.apartment-search__result-labels {
+  display: grid;
+  justify-items: end;
+  gap: 0.375rem;
 }
 
 @media (max-width: 767px) {
