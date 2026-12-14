@@ -73,6 +73,26 @@ const {
   resetFilters: resetSearchFilters,
 } = useApartmentSearch(allApartments)
 
+const resultSort = ref('default')
+
+const sortedApartments = computed(() => {
+  const apartments = filteredApartments.value
+
+  if (resultSort.value === 'price-asc') {
+    return [...apartments].sort((a, b) => a.price - b.price)
+  }
+
+  if (resultSort.value === 'price-desc') {
+    return [...apartments].sort((a, b) => b.price - a.price)
+  }
+
+  if (resultSort.value === 'area-desc') {
+    return [...apartments].sort((a, b) => b.area - a.area)
+  }
+
+  return apartments
+})
+
 const activeFilterCount = computed(() => {
   const hasValue = (value) => value !== '' && value != null
 
@@ -433,9 +453,19 @@ onBeforeUnmount(() => {
             Pasujące mieszkania
           </span>
 
+          <label v-if="filteredApartments.length > 1">
+            Sortuj wyniki
+            <select v-model="resultSort">
+              <option value="default">Domyślnie</option>
+              <option value="price-asc">Najniższa cena</option>
+              <option value="price-desc">Najwyższa cena</option>
+              <option value="area-desc">Największa powierzchnia</option>
+            </select>
+          </label>
+
           <div v-if="filteredApartments.length" class="apartment-search__apartments-list">
             <button
-              v-for="apartment in filteredApartments"
+              v-for="apartment in sortedApartments"
               :key="apartment.id"
               type="button"
               class="apartment-search__apartment"
