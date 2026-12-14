@@ -6,6 +6,7 @@ import {
   formatFloorLabel,
   formatPrice,
   getApartmentsCountLabel,
+  formatPricePerSquareMeter,
 } from '../../utils/apartmentFormatters'
 import { getAllApartments } from '../../utils/getAllApartments'
 import { isApartmentSelectable } from '../../utils/isApartmentSelectable'
@@ -478,6 +479,9 @@ onBeforeUnmount(() => {
                 <span class="apartment-search__meta">
                   {{ getRoomsLabel(apartment.rooms) }} · {{ apartment.area }} m²
                   <span class="apartment-search__price">{{ formatPrice(apartment.price) }}</span>
+                  <span class="apartment-search__price-per-meter">
+                    {{ formatPricePerSquareMeter(apartment.price, apartment.area) }}
+                  </span>
                 </span>
               </div>
 
@@ -1062,6 +1066,13 @@ onBeforeUnmount(() => {
   display: grid;
   justify-items: end;
   gap: 0.375rem;
+}
+
+.apartment-search__price-per-meter {
+  display: block;
+  margin-top: 0.125rem;
+  color: #65556a;
+  font-size: 0.6875rem;
 }
 
 @media (max-width: 767px) {
