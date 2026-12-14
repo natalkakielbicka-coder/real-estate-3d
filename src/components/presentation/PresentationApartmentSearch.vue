@@ -144,6 +144,16 @@ const resetFilters = async () => {
   searchSubmitRef.value?.focus()
 }
 
+const clearPriceFilter = async () => {
+  minPrice.value = ''
+  maxPrice.value = ''
+
+  if (showResults.value) handleSubmit()
+
+  await nextTick()
+  if (isOpen.value) searchSubmitRef.value?.focus()
+}
+
 const recentHistoryCleared = ref(false)
 
 watch(isOpen, (open) => {
@@ -371,6 +381,15 @@ onBeforeUnmount(() => {
           @click="resetFilters"
         >
           Wyczyść filtry
+        </button>
+
+        <button
+          v-if="minPrice !== '' || maxPrice !== ''"
+          type="button"
+          class="apartment-search__reset"
+          @click="clearPriceFilter"
+        >
+          Usuń filtr ceny
         </button>
 
         <button
