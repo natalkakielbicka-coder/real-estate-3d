@@ -87,6 +87,10 @@ const sortedApartments = computed(() => {
     return [...apartments].sort((a, b) => b.price - a.price)
   }
 
+  if (resultSort.value === 'area-asc') {
+    return [...apartments].sort((a, b) => a.area - b.area)
+  }
+
   if (resultSort.value === 'area-desc') {
     return [...apartments].sort((a, b) => b.area - a.area)
   }
@@ -490,6 +494,7 @@ onBeforeUnmount(() => {
               <option value="default">Domyślnie</option>
               <option value="price-asc">Najniższa cena</option>
               <option value="price-desc">Najwyższa cena</option>
+              <option value="area-asc">Najmniejsza powierzchnia</option>
               <option value="area-desc">Największa powierzchnia</option>
             </select>
           </label>
