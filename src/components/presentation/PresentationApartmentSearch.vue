@@ -148,6 +148,7 @@ const handleApartmentSelect = (apartment) => {
 
 const resetFilters = async () => {
   resetSearchFilters()
+  resultSort.value = 'default'
 
   showResults.value = false
 
