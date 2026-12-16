@@ -559,6 +559,10 @@ onBeforeUnmount(() => {
               Wyczyść filtry i wróć do wyszukiwania
             </button>
           </div>
+
+          <button type="button" class="apartment-search__empty-reset" @click="resetFilters">
+            Wyczyść filtry
+          </button>
         </div>
       </div>
     </Transition>
