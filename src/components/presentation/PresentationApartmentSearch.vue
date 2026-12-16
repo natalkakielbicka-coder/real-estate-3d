@@ -87,6 +87,10 @@ const sortedApartments = computed(() => {
     return [...apartments].sort((a, b) => b.price - a.price)
   }
 
+  if (resultSort.value === 'floor-asc') {
+    return [...apartments].sort((a, b) => a.floorNumber - b.floorNumber)
+  }
+
   if (resultSort.value === 'area-asc') {
     return [...apartments].sort((a, b) => a.area - b.area)
   }
@@ -493,6 +497,7 @@ onBeforeUnmount(() => {
             Sortuj wyniki
             <select v-model="resultSort">
               <option value="default">Domyślnie</option>
+              <option value="floor-asc">Od najniższego piętra</option>
               <option value="price-asc">Najniższa cena</option>
               <option value="price-desc">Najwyższa cena</option>
               <option value="area-asc">Najmniejsza powierzchnia</option>
