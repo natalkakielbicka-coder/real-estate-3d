@@ -493,6 +493,10 @@ onBeforeUnmount(() => {
             Pasujące mieszkania
           </span>
 
+          <p class="apartment-search__result-count">
+            Liczba wyników: <strong>{{ sortedApartments.length }}</strong>
+          </p>
+
           <label v-if="filteredApartments.length > 1" class="apartment-search__sort">
             Sortuj wyniki
             <select v-model="resultSort" :disabled="sortedApartments.length < 2">
@@ -1118,6 +1122,11 @@ onBeforeUnmount(() => {
   margin-top: 0.125rem;
   color: #65556a;
   font-size: 0.6875rem;
+}
+
+.apartment-search__result-count {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
 }
 
 @media (max-width: 767px) {
