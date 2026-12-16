@@ -495,7 +495,7 @@ onBeforeUnmount(() => {
 
           <label v-if="filteredApartments.length > 1" class="apartment-search__sort">
             Sortuj wyniki
-            <select v-model="resultSort">
+            <select v-model="resultSort" :disabled="sortedApartments.length < 2">
               <option value="default">Domyślnie</option>
               <option value="floor-asc">Od najniższego piętra</option>
               <option value="price-asc">Najniższa cena</option>
