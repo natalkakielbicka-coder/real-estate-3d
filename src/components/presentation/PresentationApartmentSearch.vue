@@ -930,6 +930,8 @@ onBeforeUnmount(() => {
 }
 
 .apartment-search__apartment:focus-visible {
+  border-color: var(--presentation-primary);
+  background: var(--presentation-tint);
   outline: 2px solid var(--presentation-primary);
   outline-offset: -2px;
 }
