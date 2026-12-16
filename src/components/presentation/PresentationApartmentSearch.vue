@@ -242,7 +242,7 @@ onBeforeUnmount(() => {
 
           <button
             type="button"
-            class="apartment-search__close"
+            class="apartment-search__close floor-panel__close-focus"
             aria-label="Zamknij wyszukiwarkę"
             @click="closeSearchAndRestoreFocus"
           >
@@ -1166,6 +1166,11 @@ onBeforeUnmount(() => {
 
 .apartment-search__empty-reset:focus-visible {
   outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.floor-panel__close-focus:focus-visible {
+  outline: 2px solid var(--presentation-primary, #5f3478);
   outline-offset: 3px;
 }
 
