@@ -1227,7 +1227,7 @@ onBeforeUnmount(() => {
 
   .apartment-search__sort select {
     max-width: 100%;
-    font-size: 0.8125rem;
+    font-size: 1rem;
   }
 
   .apartment-search__results {
