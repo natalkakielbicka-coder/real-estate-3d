@@ -762,13 +762,6 @@ onBeforeUnmount(() => {
   opacity: 0;
 }
 
-.apartment-search__option--active {
-  border-color: #899c80 !important;
-  background: #eef2eb !important;
-  color: #34452f !important;
-  font-weight: 600;
-}
-
 .apartment-search__results {
   display: flex;
   flex-wrap: wrap;
