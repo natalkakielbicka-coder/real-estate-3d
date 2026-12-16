@@ -1118,6 +1118,12 @@ onBeforeUnmount(() => {
   font-size: 0.6875rem;
 }
 
+.apartment-search__price,
+.apartment-search__price-per-meter,
+.apartment-search__recent-price {
+  font-variant-numeric: tabular-nums;
+}
+
 .apartment-search__result-count {
   margin: 0 0 0.5rem;
   font-size: 0.875rem;
