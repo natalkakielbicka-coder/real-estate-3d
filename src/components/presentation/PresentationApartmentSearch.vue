@@ -552,7 +552,7 @@ onBeforeUnmount(() => {
             </button>
           </div>
 
-          <div v-else>
+          <div v-else class="apartment-search__empty">
             <p class="apartment-search__empty">Brak mieszkań spełniających wybrane kryteria.</p>
 
             <button type="button" class="apartment-search__reset" @click="resetFilters">
@@ -978,13 +978,6 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 
-.apartment-search__empty {
-  margin: 0;
-  color: #8a8e85;
-  font-size: 10px;
-  line-height: 1.5;
-}
-
 .apartment-search__range {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1137,6 +1130,42 @@ onBeforeUnmount(() => {
 
 .apartment-search__result-count:empty {
   margin: 0;
+}
+
+.apartment-search__empty {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #e4d8f1;
+  border-radius: 0.75rem;
+  background: #f7f2fc;
+  color: #44295d;
+}
+
+.apartment-search__empty p {
+  margin: 0;
+}
+
+.apartment-search__empty-reset {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.apartment-search__empty-reset:hover {
+  background: #ede3f7;
+}
+
+.apartment-search__empty-reset:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 @media (max-width: 767px) {
