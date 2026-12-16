@@ -493,10 +493,6 @@ onBeforeUnmount(() => {
             Pasujące mieszkania
           </span>
 
-          <p class="apartment-search__result-count">
-            Liczba wyników: <strong>{{ sortedApartments.length }}</strong>
-          </p>
-
           <label v-if="filteredApartments.length > 1" class="apartment-search__sort">
             Sortuj wyniki
             <select v-model="resultSort" :disabled="sortedApartments.length < 2">
@@ -508,6 +504,12 @@ onBeforeUnmount(() => {
               <option value="area-desc">Największa powierzchnia</option>
             </select>
           </label>
+
+          <p class="apartment-search__result-count" role="status" aria-atomic="true">
+            <template v-if="showResults">
+              Liczba wyników: <strong>{{ sortedApartments.length }}</strong>
+            </template>
+          </p>
 
           <div v-if="filteredApartments.length" class="apartment-search__apartments-list">
             <button
@@ -1127,6 +1129,10 @@ onBeforeUnmount(() => {
 .apartment-search__result-count {
   margin: 0 0 0.5rem;
   font-size: 0.875rem;
+}
+
+.apartment-search__result-count:empty {
+  margin: 0;
 }
 
 @media (max-width: 767px) {
