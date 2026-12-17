@@ -122,6 +122,33 @@ test('keeps a favorite selected when opening apartment details', async ({ page }
   )
 })
 
+test('opens a saved favorite from apartment search after reload', async ({ page }) => {
+  await page.goto('/?floor=0&apartment=A-0-3')
+
+  const favorite = page.locator('.floor-panel__favorite:visible')
+  await expect(favorite).toHaveAttribute('aria-pressed', 'false')
+  await favorite.click()
+  await expect(favorite).toHaveAttribute('aria-pressed', 'true')
+
+  await page.goto('/?floor=0')
+  await expect(page).toHaveURL((url) => !url.searchParams.has('apartment'))
+
+  const search = page.locator('.apartment-search')
+  await search.getByRole('button', { name: /Znajdź mieszkanie/ }).click()
+  await search.getByRole('checkbox', { name: 'Tylko ulubione' }).check()
+  await search.getByRole('button', { name: /Pokaż mieszkania/ }).click()
+
+  const results = search.locator('.apartment-search__apartment')
+  await expect(results).toHaveCount(1)
+  await expect(results).toHaveAccessibleName(/^0\.3\s/)
+  await results.click()
+
+  await expect(page).toHaveURL(
+    (url) => url.searchParams.get('floor') === '0' && url.searchParams.get('apartment') === 'A-0-3',
+  )
+  await expect(favorite).toHaveAttribute('aria-pressed', 'true')
+})
+
 test('restores an apartment favorite after reloading the page', async ({ page }) => {
   await page.goto('/?floor=0')
 
