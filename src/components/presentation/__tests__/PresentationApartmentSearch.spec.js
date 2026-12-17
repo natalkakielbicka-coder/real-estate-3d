@@ -339,3 +339,34 @@ it('clears the area range and keeps the other search filters', async () => {
   expect(status.attributes('aria-pressed')).toBe('true')
   expect(resultNumbers()).toContain('0.3')
 })
+
+it('updates favorite search results when the favorite IDs change', async () => {
+  const wrapper = mount(PresentationApartmentSearch, {
+    props: { favoriteIds: ['A-0-1', 'A-0-3'] },
+  })
+
+  await wrapper.get('.apartment-search__trigger').trigger('click')
+  await wrapper.get('input[type="checkbox"]').setValue(true)
+  await wrapper.get('.apartment-search__submit').trigger('click')
+
+  const resultNumbers = () =>
+    wrapper.findAll('.apartment-search__apartment strong').map((number) => number.text())
+  const resultCount = () => wrapper.get('.apartment-search__result-count strong').text()
+
+  expect(resultNumbers()).toHaveLength(2)
+  expect(resultNumbers()).toEqual(expect.arrayContaining(['0.1', '0.3']))
+  expect(resultCount()).toBe('2')
+
+  await wrapper.setProps({ favoriteIds: ['A-0-3'] })
+
+  expect(resultNumbers()).toEqual(['0.3'])
+  expect(resultCount()).toBe('1')
+
+  await wrapper.setProps({ favoriteIds: [] })
+
+  expect(resultNumbers()).toEqual([])
+  expect(resultCount()).toBe('0')
+  expect(wrapper.get('.apartment-search__empty > p').text()).toBe(
+    'Nie masz jeszcze ulubionych mieszkań.',
+  )
+})
