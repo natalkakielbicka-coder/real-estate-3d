@@ -126,6 +126,29 @@ const activeFilterCount = computed(() => {
   ].filter(Boolean).length
 })
 
+const formatRangeSummary = (label, min, max, format) => {
+  const limits = [
+    min !== '' && min != null ? `od ${format(min)}` : '',
+    max !== '' && max != null ? `do ${format(max)}` : '',
+  ].filter(Boolean)
+
+  return limits.length ? `${label} ${limits.join(' ')}` : ''
+}
+
+const activeFilterSummary = computed(() =>
+  [
+    ...selectedRooms.value.map((rooms) => (rooms === 4 ? '4+ pokoje' : getRoomsLabel(rooms))),
+    ...statusOptions
+      .filter(({ value }) => selectedStatuses.value.includes(value))
+      .map(({ label }) => label),
+    formatRangeSummary('Powierzchnia', minArea.value, maxArea.value, (area) => `${area} m²`),
+    formatRangeSummary('Cena', minPrice.value, maxPrice.value, formatPrice),
+    balcony.value === 'with-balcony' ? 'Z balkonem' : '',
+    balcony.value === 'without-balcony' ? 'Bez balkonu' : '',
+    favoritesOnly.value ? 'Tylko ulubione' : '',
+  ].filter(Boolean),
+)
+
 watch(rangeError, (error) => {
   if (error) {
     showResults.value = false
@@ -569,6 +592,16 @@ onBeforeUnmount(() => {
               Liczba wyników: <strong>{{ sortedApartments.length }}</strong>
             </template>
           </p>
+
+          <ul
+            v-if="activeFilterSummary.length"
+            class="apartment-search__filter-summary"
+            aria-label="Aktywne filtry"
+          >
+            <li v-for="label in activeFilterSummary" :key="label">
+              {{ label }}
+            </li>
+          </ul>
 
           <div v-if="filteredApartments.length" class="apartment-search__apartments-list">
             <button
