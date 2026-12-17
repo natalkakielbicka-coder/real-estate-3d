@@ -172,6 +172,16 @@ const clearPriceFilter = async () => {
   if (isOpen.value) searchSubmitRef.value?.focus()
 }
 
+const clearAreaFilter = async () => {
+  minArea.value = ''
+  maxArea.value = ''
+
+  if (showResults.value) handleSubmit()
+
+  await nextTick()
+  if (isOpen.value) searchSubmitRef.value?.focus()
+}
+
 const recentHistoryCleared = ref(false)
 
 watch(isOpen, (open) => {
@@ -410,6 +420,15 @@ onBeforeUnmount(() => {
           @click="clearPriceFilter"
         >
           Usuń filtr ceny
+        </button>
+
+        <button
+          v-if="minArea !== '' || maxArea !== ''"
+          type="button"
+          class="apartment-search__reset"
+          @click="clearAreaFilter"
+        >
+          Usuń filtr powierzchni
         </button>
 
         <button
