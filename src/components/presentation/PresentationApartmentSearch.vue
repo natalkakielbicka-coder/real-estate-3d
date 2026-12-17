@@ -66,7 +66,7 @@ const {
   maxArea,
   minPrice,
   maxPrice,
-  filteredApartments,
+  filteredApartments: apartmentsMatchingFilters,
   rangeError,
   areaRangeError,
   priceRangeError,
@@ -76,6 +76,16 @@ const {
 } = useApartmentSearch(allApartments)
 
 const resultSort = ref('default')
+
+const favoritesOnly = ref(false)
+
+const filteredApartments = computed(() => {
+  const apartments = apartmentsMatchingFilters.value
+
+  if (!favoritesOnly.value) return apartments
+
+  return apartments.filter((apartment) => props.favoriteIds.includes(apartment.id))
+})
 
 const sortedApartments = computed(() => {
   const apartments = filteredApartments.value
@@ -110,6 +120,7 @@ const activeFilterCount = computed(() => {
     selectedRooms.value.length > 0,
     selectedStatuses.value.length > 0,
     balcony.value !== 'any',
+    favoritesOnly.value,
     hasValue(minArea.value) || hasValue(maxArea.value),
     hasValue(minPrice.value) || hasValue(maxPrice.value),
   ].filter(Boolean).length
@@ -154,6 +165,7 @@ const handleApartmentSelect = (apartment) => {
 
 const resetFilters = async () => {
   resetSearchFilters()
+  favoritesOnly.value = false
   resultSort.value = 'default'
 
   showResults.value = false
@@ -398,6 +410,13 @@ onBeforeUnmount(() => {
               <option value="with-balcony">Z balkonem</option>
               <option value="without-balcony">Bez balkonu</option>
             </select>
+          </label>
+        </div>
+
+        <div class="apartment-search__section">
+          <label>
+            <input v-model="favoritesOnly" type="checkbox" />
+            Tylko ulubione
           </label>
         </div>
 
