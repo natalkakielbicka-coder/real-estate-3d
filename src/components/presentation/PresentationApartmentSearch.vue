@@ -1280,6 +1280,27 @@ onBeforeUnmount(() => {
   outline-offset: 3px;
 }
 
+.apartment-search__filter-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.apartment-search__filter-summary li {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  background: var(--presentation-tint);
+  color: var(--presentation-ink);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 767px) {
   .apartment-search {
     position: static;
