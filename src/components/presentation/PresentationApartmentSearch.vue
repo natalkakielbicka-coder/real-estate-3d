@@ -196,6 +196,14 @@ const clearAreaFilter = async () => {
   if (isOpen.value) searchSubmitRef.value?.focus()
 }
 
+const clearFavoritesFilter = async () => {
+  favoritesOnly.value = false
+  handleSubmit()
+
+  await nextTick()
+  if (isOpen.value) searchSubmitRef.value?.focus()
+}
+
 const recentHistoryCleared = ref(false)
 
 watch(isOpen, (open) => {
@@ -604,11 +612,25 @@ onBeforeUnmount(() => {
           </div>
 
           <div v-else class="apartment-search__empty">
-            <p class="apartment-search__empty">Brak mieszkań spełniających wybrane kryteria.</p>
+            <template v-if="favoritesOnly && favoriteIds.length === 0">
+              <p>Nie masz jeszcze ulubionych mieszkań.</p>
 
-            <button type="button" class="apartment-search__reset" @click="resetFilters">
-              Wyczyść filtry i wróć do wyszukiwania
-            </button>
+              <button
+                type="button"
+                class="apartment-search__empty-reset"
+                @click="clearFavoritesFilter"
+              >
+                Szukaj we wszystkich mieszkaniach
+              </button>
+            </template>
+
+            <template v-else>
+              <p>Brak mieszkań spełniających wybrane kryteria.</p>
+
+              <button type="button" class="apartment-search__empty-reset" @click="resetFilters">
+                Wyczyść filtry i wróć do wyszukiwania
+              </button>
+            </template>
           </div>
 
           <button type="button" class="apartment-search__empty-reset" @click="resetFilters">
