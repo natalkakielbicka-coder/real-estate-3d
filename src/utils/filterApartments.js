@@ -6,6 +6,7 @@ export const filterApartments = (apartments, filters = {}) => {
     maxArea = '',
     minPrice = '',
     maxPrice = '',
+    balcony = 'any',
   } = filters
 
   return apartments.filter((apartment) => {
@@ -23,6 +24,14 @@ export const filterApartments = (apartments, filters = {}) => {
 
     const matchesMaxPrice =
       maxPrice === '' || maxPrice == null || apartment.price <= Number(maxPrice)
+
+    if (balcony === 'with-balcony' && apartment.hasBalcony !== true) {
+      return false
+    }
+
+    if (balcony === 'without-balcony' && apartment.hasBalcony !== false) {
+      return false
+    }
 
     return (
       matchesRooms &&
