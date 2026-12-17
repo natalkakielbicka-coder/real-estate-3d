@@ -263,7 +263,7 @@ it('shows an empty search state and replaces it with matching apartments', async
   const submit = wrapper.get('.apartment-search__submit')
   await submit.trigger('click')
 
-  expect(wrapper.get('.apartment-search__empty').text()).toBe(
+  expect(wrapper.get('.apartment-search__empty > p').text()).toBe(
     'Brak mieszkań spełniających wybrane kryteria.',
   )
   expect(wrapper.find('.apartment-search__apartments-title').exists()).toBe(false)
@@ -296,4 +296,46 @@ it('emits the selected apartment and closes the search panel', async () => {
   expect(trigger.attributes('aria-expanded')).toBe('false')
   expect(wrapper.get('.apartment-search__panel').isVisible()).toBe(false)
   expect(wrapper.find('.apartment-search__apartments').exists()).toBe(false)
+})
+
+it('clears the area range and keeps the other search filters', async () => {
+  const wrapper = mount(PresentationApartmentSearch)
+
+  await wrapper.get('.apartment-search__trigger').trigger('click')
+
+  const minArea = wrapper.get('input[aria-label="Powierzchnia od"]')
+  const maxArea = wrapper.get('input[aria-label="Powierzchnia do"]')
+  const minPrice = wrapper.get('input[aria-label="Cena od"]')
+  const maxPrice = wrapper.get('input[aria-label="Cena do"]')
+  const rooms = wrapper
+    .findAll('.apartment-search__options button')
+    .find((button) => button.text() === '3')
+  const status = wrapper
+    .findAll('.apartment-search__options button')
+    .find((button) => button.text() === 'Dostępne')
+  const resultNumbers = () =>
+    wrapper.findAll('.apartment-search__apartment strong').map((number) => number.text())
+
+  await rooms.trigger('click')
+  await status.trigger('click')
+  await minPrice.setValue('500000')
+  await maxPrice.setValue('700000')
+  await minArea.setValue('100')
+  await maxArea.setValue('120')
+  await wrapper.get('.apartment-search__submit').trigger('click')
+
+  expect(resultNumbers()).not.toContain('0.3')
+
+  const clearArea = wrapper
+    .findAll('button')
+    .find((button) => button.text() === 'Usuń filtr powierzchni')
+  await clearArea.trigger('click')
+
+  expect(minArea.element.value).toBe('')
+  expect(maxArea.element.value).toBe('')
+  expect(minPrice.element.value).toBe('500000')
+  expect(maxPrice.element.value).toBe('700000')
+  expect(rooms.attributes('aria-pressed')).toBe('true')
+  expect(status.attributes('aria-pressed')).toBe('true')
+  expect(resultNumbers()).toContain('0.3')
 })
