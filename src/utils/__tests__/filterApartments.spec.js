@@ -184,4 +184,22 @@ describe('filterApartments', () => {
 
     expect(apartments).toEqual(original)
   })
+
+  it.each([
+    ['with-balcony', ['A-1']],
+    ['without-balcony', ['A-2']],
+    ['any', ['A-1', 'A-2', 'A-3']],
+  ])('applies the %s balcony option together with the room filter', (balcony, expectedIds) => {
+    const apartments = [
+      { id: 'A-1', rooms: 2, hasBalcony: true },
+      { id: 'A-2', rooms: 2, hasBalcony: false },
+      { id: 'A-3', rooms: 2 },
+      { id: 'A-4', rooms: 3, hasBalcony: true },
+      { id: 'A-5', rooms: 3, hasBalcony: false },
+    ]
+
+    const results = filterApartments(apartments, { balcony, rooms: [2] })
+
+    expect(results.map((apartment) => apartment.id)).toEqual(expectedIds)
+  })
 })
