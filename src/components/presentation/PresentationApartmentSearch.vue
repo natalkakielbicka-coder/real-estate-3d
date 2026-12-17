@@ -61,6 +61,7 @@ const statusOptions = [
 const {
   selectedRooms,
   selectedStatuses,
+  balcony,
   minArea,
   maxArea,
   minPrice,
@@ -108,6 +109,7 @@ const activeFilterCount = computed(() => {
   return [
     selectedRooms.value.length > 0,
     selectedStatuses.value.length > 0,
+    balcony.value !== 'any',
     hasValue(minArea.value) || hasValue(maxArea.value),
     hasValue(minPrice.value) || hasValue(maxPrice.value),
   ].filter(Boolean).length
@@ -386,6 +388,17 @@ onBeforeUnmount(() => {
               {{ status.label }}
             </button>
           </div>
+        </div>
+
+        <div class="apartment-search__section">
+          <label class="apartment-search__sort">
+            Balkon
+            <select v-model="balcony">
+              <option value="any">Dowolnie</option>
+              <option value="with-balcony">Z balkonem</option>
+              <option value="without-balcony">Bez balkonu</option>
+            </select>
+          </label>
         </div>
 
         <div class="apartment-search__results" aria-live="polite" aria-atomic="true">

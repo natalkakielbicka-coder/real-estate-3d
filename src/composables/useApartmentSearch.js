@@ -11,6 +11,7 @@ const toggleValue = (list, value) => {
 export const useApartmentSearch = (apartments) => {
   const selectedRooms = ref([])
   const selectedStatuses = ref([])
+  const balcony = ref('any')
 
   const minArea = ref('')
   const maxArea = ref('')
@@ -21,6 +22,7 @@ export const useApartmentSearch = (apartments) => {
   const filters = computed(() => ({
     rooms: selectedRooms.value,
     statuses: selectedStatuses.value,
+    balcony: balcony.value,
     minArea: minArea.value,
     maxArea: maxArea.value,
     minPrice: minPrice.value,
@@ -44,6 +46,7 @@ export const useApartmentSearch = (apartments) => {
   const resetFilters = () => {
     selectedRooms.value = []
     selectedStatuses.value = []
+    balcony.value = 'any'
 
     minArea.value = ''
     maxArea.value = ''
@@ -55,6 +58,7 @@ export const useApartmentSearch = (apartments) => {
   return {
     selectedRooms,
     selectedStatuses,
+    balcony,
     minArea,
     maxArea,
     minPrice,
