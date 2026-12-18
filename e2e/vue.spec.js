@@ -149,6 +149,36 @@ test('opens a saved favorite from apartment search after reload', async ({ page 
   await expect(favorite).toHaveAttribute('aria-pressed', 'true')
 })
 
+test('filters apartment search by balcony and opens a matching result', async ({ page }) => {
+  await page.goto('/?floor=0')
+
+  const search = page.locator('.apartment-search')
+  await search.getByRole('button', { name: /Znajdź mieszkanie/ }).click()
+
+  const balcony = search.getByRole('combobox', { name: 'Balkon', exact: true })
+  const submit = search.getByRole('button', { name: /Pokaż mieszkania/ })
+  const results = search.locator('.apartment-search__apartments-list')
+  const withBalcony = results.getByRole('button', { name: /^0\.3\s/ })
+  const withoutBalcony = results.getByRole('button', { name: /^0\.2\s/ })
+
+  await balcony.selectOption('without-balcony')
+  await submit.click()
+
+  await expect(withoutBalcony).toBeVisible()
+  await expect(withBalcony).toHaveCount(0)
+
+  await balcony.selectOption('with-balcony')
+  await submit.click()
+
+  await expect(withBalcony).toBeVisible()
+  await expect(withoutBalcony).toHaveCount(0)
+
+  await withBalcony.click()
+  await expect(page).toHaveURL(
+    (url) => url.searchParams.get('floor') === '0' && url.searchParams.get('apartment') === 'A-0-3',
+  )
+})
+
 test('restores an apartment favorite after reloading the page', async ({ page }) => {
   await page.goto('/?floor=0')
 
