@@ -145,11 +145,20 @@ const removeRoomFilter = async (rooms) => {
   if (isOpen.value) searchSubmitRef.value?.focus()
 }
 
+const removeStatusFilter = async (status) => {
+  toggleStatus(status)
+  handleSubmit()
+
+  await nextTick()
+  if (isOpen.value) searchSubmitRef.value?.focus()
+}
+
+const activeStatusOptions = computed(() =>
+  statusOptions.filter(({ value }) => selectedStatuses.value.includes(value)),
+)
+
 const activeFilterSummary = computed(() =>
   [
-    ...statusOptions
-      .filter(({ value }) => selectedStatuses.value.includes(value))
-      .map(({ label }) => label),
     formatRangeSummary('Powierzchnia', minArea.value, maxArea.value, (area) => `${area} m²`),
     formatRangeSummary('Cena', minPrice.value, maxPrice.value, formatPrice),
     balcony.value === 'with-balcony' ? 'Z balkonem' : '',
@@ -621,7 +630,7 @@ onBeforeUnmount(() => {
           </p>
 
           <ul
-            v-if="selectedRooms.length || activeFilterSummary.length"
+            v-if="selectedRooms.length || activeStatusOptions.length || activeFilterSummary.length"
             class="apartment-search__filter-summary"
             aria-label="Aktywne filtry"
           >
@@ -632,6 +641,16 @@ onBeforeUnmount(() => {
                 @click="removeRoomFilter(rooms)"
               >
                 {{ formatRoomFilterLabel(rooms) }} <span aria-hidden="true">×</span>
+              </button>
+            </li>
+
+            <li v-for="{ value, label } in activeStatusOptions" :key="`status-${value}`">
+              <button
+                type="button"
+                :aria-label="`Usuń filtr: ${label}`"
+                @click="removeStatusFilter(value)"
+              >
+                {{ label }} <span aria-hidden="true">×</span>
               </button>
             </li>
 
