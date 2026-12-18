@@ -32,4 +32,15 @@ describe('sortApartmentsByPricePerSquareMeter', () => {
   it('handles an empty array', () => {
     expect(sortApartmentsByPricePerSquareMeter([])).toEqual([])
   })
+
+  it('sorts by price per square meter even when total prices suggest the opposite order', () => {
+    const apartments = [
+      { id: 'A-1', price: 400000, area: 25 },
+      { id: 'A-2', price: 500000, area: 50 },
+    ]
+
+    const sortedApartments = sortApartmentsByPricePerSquareMeter(apartments)
+
+    expect(sortedApartments.map(({ id }) => id)).toEqual(['A-2', 'A-1'])
+  })
 })
