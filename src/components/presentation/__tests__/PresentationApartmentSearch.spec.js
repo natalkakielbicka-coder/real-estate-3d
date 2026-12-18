@@ -370,3 +370,40 @@ it('updates favorite search results when the favorite IDs change', async () => {
     'Nie masz jeszcze ulubionych mieszkań.',
   )
 })
+
+it('updates search results when a room filter tag is removed', async () => {
+  const wrapper = mount(PresentationApartmentSearch, {
+    props: { favoriteIds: ['A-0-1', 'A-0-3'] },
+  })
+
+  await wrapper.get('.apartment-search__trigger').trigger('click')
+
+  const favorites = wrapper.get('input[type="checkbox"]')
+  const rooms = wrapper
+    .findAll('.apartment-search__options button')
+    .find((button) => button.text() === '3')
+
+  const resultNumbers = () =>
+    wrapper.findAll('.apartment-search__apartment strong').map((number) => number.text())
+  const resultCount = () => wrapper.get('.apartment-search__result-count strong').text()
+  const removeRoomSelector = 'button[aria-label="Usuń filtr: 3 pokoje"]'
+
+  await favorites.setValue(true)
+  await rooms.trigger('click')
+  await wrapper.get('.apartment-search__submit').trigger('click')
+
+  expect(resultNumbers()).toEqual(['0.3'])
+  expect(resultCount()).toBe('1')
+
+  await wrapper.get(removeRoomSelector).trigger('click')
+
+  expect(wrapper.find(removeRoomSelector).exists()).toBe(false)
+  expect(rooms.attributes('aria-pressed')).toBe('false')
+  expect(favorites.element.checked).toBe(true)
+  expect(resultNumbers().sort()).toEqual(['0.1', '0.3'])
+  expect(resultCount()).toBe('2')
+
+  const filterEvents = wrapper.emitted('filter-results')
+  expect(filterEvents).toHaveLength(2)
+  expect([...filterEvents[1][0]].sort()).toEqual(['A-0-1', 'A-0-3'])
+})
