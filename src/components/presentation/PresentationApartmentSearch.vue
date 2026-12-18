@@ -254,6 +254,17 @@ const clearFavoritesFilter = async () => {
   if (isOpen.value) searchSubmitRef.value?.focus()
 }
 
+const openFavoriteSearch = async () => {
+  resetSearchFilters()
+  resultSort.value = 'default'
+  favoritesOnly.value = true
+  isOpen.value = true
+  handleSubmit()
+
+  await nextTick()
+  if (isOpen.value) searchSubmitRef.value?.focus()
+}
+
 const recentHistoryCleared = ref(false)
 
 watch(isOpen, (open) => {
@@ -312,6 +323,16 @@ onBeforeUnmount(() => {
       <span>
         {{ isOpen ? '×' : '⌕' }}
       </span>
+    </button>
+
+    <button
+      v-if="!isOpen && favoriteIds.length"
+      type="button"
+      class="apartment-search__trigger apartment-search__favorites-shortcut"
+      :aria-controls="searchPanelId"
+      @click="openFavoriteSearch"
+    >
+      Ulubione ({{ favoriteIds.length }})
     </button>
 
     <Transition name="search-panel">
@@ -754,6 +775,10 @@ onBeforeUnmount(() => {
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
+}
+
+.apartment-search__favorites-shortcut {
+  margin-inline-start: 0.5rem;
 }
 
 .apartment-search__trigger:hover {
