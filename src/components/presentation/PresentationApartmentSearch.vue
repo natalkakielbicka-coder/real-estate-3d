@@ -219,6 +219,15 @@ const clearAreaFilter = async () => {
   if (isOpen.value) searchSubmitRef.value?.focus()
 }
 
+const clearBalconyFilter = async () => {
+  balcony.value = 'any'
+
+  if (showResults.value) handleSubmit()
+
+  await nextTick()
+  if (isOpen.value) searchSubmitRef.value?.focus()
+}
+
 const clearFavoritesFilter = async () => {
   favoritesOnly.value = false
   handleSubmit()
@@ -492,6 +501,15 @@ onBeforeUnmount(() => {
           @click="clearAreaFilter"
         >
           Usuń filtr powierzchni
+        </button>
+
+        <button
+          v-if="balcony !== 'any'"
+          type="button"
+          class="apartment-search__reset"
+          @click="clearBalconyFilter"
+        >
+          Usuń filtr balkonu
         </button>
 
         <button
