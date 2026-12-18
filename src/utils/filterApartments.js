@@ -25,11 +25,11 @@ export const filterApartments = (apartments, filters = {}) => {
     const matchesMaxPrice =
       maxPrice === '' || maxPrice == null || apartment.price <= Number(maxPrice)
 
-    if (balcony === 'with-balcony' && apartment.hasBalcony !== true) {
+    if (balcony === 'with-balcony' && apartment.balcony !== true) {
       return false
     }
 
-    if (balcony === 'without-balcony' && apartment.hasBalcony !== false) {
+    if (balcony === 'without-balcony' && apartment.balcony !== false) {
       return false
     }
 
