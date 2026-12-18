@@ -1357,6 +1357,35 @@ onBeforeUnmount(() => {
   overflow-wrap: anywhere;
 }
 
+.apartment-search__filter-summary li:has(> button) {
+  padding: 0;
+  background: transparent;
+}
+
+.apartment-search__filter-summary button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  max-width: 100%;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--presentation-primary);
+  border-radius: 0.5rem;
+  background: var(--presentation-tint);
+  color: var(--presentation-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.apartment-search__filter-summary button:hover {
+  background: var(--presentation-accent);
+}
+
+.apartment-search__filter-summary button:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: 2px;
+}
+
 @media (max-width: 767px) {
   .apartment-search {
     position: static;
