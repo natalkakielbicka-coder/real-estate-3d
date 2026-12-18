@@ -135,9 +135,18 @@ const formatRangeSummary = (label, min, max, format) => {
   return limits.length ? `${label} ${limits.join(' ')}` : ''
 }
 
+const formatRoomFilterLabel = (rooms) => (rooms === 4 ? '4+ pokoje' : getRoomsLabel(rooms))
+
+const removeRoomFilter = async (rooms) => {
+  toggleRoom(rooms)
+  handleSubmit()
+
+  await nextTick()
+  if (isOpen.value) searchSubmitRef.value?.focus()
+}
+
 const activeFilterSummary = computed(() =>
   [
-    ...selectedRooms.value.map((rooms) => (rooms === 4 ? '4+ pokoje' : getRoomsLabel(rooms))),
     ...statusOptions
       .filter(({ value }) => selectedStatuses.value.includes(value))
       .map(({ label }) => label),
@@ -612,10 +621,20 @@ onBeforeUnmount(() => {
           </p>
 
           <ul
-            v-if="activeFilterSummary.length"
+            v-if="selectedRooms.length || activeFilterSummary.length"
             class="apartment-search__filter-summary"
             aria-label="Aktywne filtry"
           >
+            <li v-for="rooms in selectedRooms" :key="`rooms-${rooms}`">
+              <button
+                type="button"
+                :aria-label="`Usuń filtr: ${formatRoomFilterLabel(rooms)}`"
+                @click="removeRoomFilter(rooms)"
+              >
+                {{ formatRoomFilterLabel(rooms) }} <span aria-hidden="true">×</span>
+              </button>
+            </li>
+
             <li v-for="label in activeFilterSummary" :key="label">
               {{ label }}
             </li>
