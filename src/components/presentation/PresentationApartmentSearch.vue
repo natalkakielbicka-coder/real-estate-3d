@@ -9,6 +9,7 @@ import {
   formatPricePerSquareMeter,
 } from '../../utils/apartmentFormatters'
 import { getAllApartments } from '../../utils/getAllApartments'
+import { sortApartmentsByPricePerSquareMeter } from '../../utils/sortApartmentsByPricePerSquareMeter'
 import { isApartmentSelectable } from '../../utils/isApartmentSelectable'
 import { useApartmentSearch } from '../../composables/useApartmentSearch'
 import { apartmentStatuses } from '../../constants/apartmentStatuses'
@@ -96,6 +97,10 @@ const sortedApartments = computed(() => {
 
   if (resultSort.value === 'price-desc') {
     return [...apartments].sort((a, b) => b.price - a.price)
+  }
+
+  if (resultSort.value === 'price-per-meter-asc') {
+    return sortApartmentsByPricePerSquareMeter([...apartments])
   }
 
   if (resultSort.value === 'floor-asc') {
@@ -639,6 +644,7 @@ onBeforeUnmount(() => {
               <option value="floor-asc">Od najniższego piętra</option>
               <option value="price-asc">Najniższa cena</option>
               <option value="price-desc">Najwyższa cena</option>
+              <option value="price-per-meter-asc">Najniższa cena za m²</option>
               <option value="area-asc">Najmniejsza powierzchnia</option>
               <option value="area-desc">Największa powierzchnia</option>
             </select>
