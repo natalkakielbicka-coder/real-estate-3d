@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { buildings } from '../../data/buildings'
 import { filterApartments } from '../filterApartments'
+import { getAllApartments } from '../getAllApartments'
 
 const apartments = [
   {
@@ -191,15 +193,31 @@ describe('filterApartments', () => {
     ['any', ['A-1', 'A-2', 'A-3']],
   ])('applies the %s balcony option together with the room filter', (balcony, expectedIds) => {
     const apartments = [
-      { id: 'A-1', rooms: 2, hasBalcony: true },
-      { id: 'A-2', rooms: 2, hasBalcony: false },
+      { id: 'A-1', rooms: 2, balcony: true },
+      { id: 'A-2', rooms: 2, balcony: false },
       { id: 'A-3', rooms: 2 },
-      { id: 'A-4', rooms: 3, hasBalcony: true },
-      { id: 'A-5', rooms: 3, hasBalcony: false },
+      { id: 'A-4', rooms: 3, balcony: true },
+      { id: 'A-5', rooms: 3, balcony: false },
     ]
 
     const results = filterApartments(apartments, { balcony, rooms: [2] })
 
     expect(results.map((apartment) => apartment.id)).toEqual(expectedIds)
+  })
+
+  it('filters apartments by balcony using the same data as the search', () => {
+    const apartments = getAllApartments(buildings)
+    const groundFloorApartments = apartments.filter((apartment) => apartment.floorNumber === 0)
+
+    const getResultNumbers = (balcony) =>
+      filterApartments(groundFloorApartments, { balcony }).map((apartment) => apartment.number)
+
+    const withBalcony = getResultNumbers('with-balcony')
+    const withoutBalcony = getResultNumbers('without-balcony')
+
+    expect(withBalcony).toContain('0.3')
+    expect(withBalcony).not.toContain('0.2')
+    expect(withoutBalcony).toContain('0.2')
+    expect(withoutBalcony).not.toContain('0.3')
   })
 })
