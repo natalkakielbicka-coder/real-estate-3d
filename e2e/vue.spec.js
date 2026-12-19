@@ -532,6 +532,19 @@ test('compares apartments from different floors', async ({ page }) => {
   })
   await expect(floorRow.getByRole('cell')).toHaveText(['Parter', 'Piętro 1'])
 
+  const balconyRow = dialog.getByRole('row').filter({
+    has: page.getByRole('rowheader', { name: 'Balkon', exact: true }),
+  })
+  const differencesOnly = dialog.getByRole('checkbox', { name: 'Pokaż tylko różnice' })
+
+  await expect(balconyRow.getByRole('cell')).toHaveText(['Balkon', 'Balkon'])
+
+  await differencesOnly.check()
+  await expect(balconyRow).toHaveCount(0)
+
+  await differencesOnly.uncheck()
+  await expect(balconyRow.getByRole('cell')).toHaveText(['Balkon', 'Balkon'])
+
   const priceRow = dialog.getByRole('row').filter({
     has: page.getByRole('rowheader', { name: 'Cena', exact: true }),
   })
