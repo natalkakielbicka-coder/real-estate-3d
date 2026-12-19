@@ -713,6 +713,13 @@ onBeforeUnmount(() => {
                 </span>
 
                 <span
+                  v-if="typeof apartment.balcony === 'boolean'"
+                  class="apartment-search__balcony"
+                >
+                  {{ apartment.balcony ? 'Balkon' : 'Bez balkonu' }}
+                </span>
+
+                <span
                   v-if="apartmentStatuses[apartment.status]"
                   class="apartment-search__recent-status"
                 >
