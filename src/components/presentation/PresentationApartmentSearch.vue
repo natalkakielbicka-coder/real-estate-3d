@@ -696,7 +696,17 @@ onBeforeUnmount(() => {
               @click="handleApartmentSelect(apartment)"
             >
               <div>
-                <strong>{{ apartment.number }}</strong>
+                <div class="apartment-search__result-heading">
+                  <strong>{{ apartment.number }}</strong>
+                  <span
+                    v-if="favoriteIds.includes(apartment.id)"
+                    class="apartment-search__favorite-marker"
+                    role="img"
+                    aria-label="W ulubionych"
+                  >
+                    ♥
+                  </span>
+                </div>
 
                 <span class="apartment-search__meta">
                   {{ getRoomsLabel(apartment.rooms) }} · {{ apartment.area }} m²
@@ -1146,6 +1156,18 @@ onBeforeUnmount(() => {
   margin-bottom: 0.25rem;
   color: var(--presentation-primary);
   font-size: 0.9375rem;
+}
+
+.apartment-search__result-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+}
+
+.apartment-search__favorite-marker {
+  color: var(--presentation-primary);
+  font-size: 0.875rem;
+  line-height: 1;
 }
 
 .apartment-search__meta {
