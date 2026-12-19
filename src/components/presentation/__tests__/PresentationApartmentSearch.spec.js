@@ -408,6 +408,38 @@ it('updates search results when a room filter tag is removed', async () => {
   expect([...filterEvents[1][0]].sort()).toEqual(['A-0-1', 'A-0-3'])
 })
 
+it('keeps the price limit when the balcony filter tag is removed', async () => {
+  const wrapper = mount(PresentationApartmentSearch, {
+    props: { favoriteIds: ['A-0-1', 'A-0-2', 'A-0-3'] },
+  })
+
+  await wrapper.get('.apartment-search__trigger').trigger('click')
+
+  const maxPrice = wrapper.get('input[aria-label="Cena do"]')
+  const balcony = wrapper.get('select option[value="with-balcony"]').element.closest('select')
+  const balconySelect = wrapper.findAll('select').find((select) => select.element === balcony)
+  const removeBalcony = 'button[aria-label="Usuń filtr balkonu"]'
+  const resultNumbers = () =>
+    wrapper
+      .findAll('.apartment-search__apartment strong')
+      .map((number) => number.text())
+      .sort()
+
+  await wrapper.get('input[type="checkbox"]').setValue(true)
+  await maxPrice.setValue('600000')
+  await balconySelect.setValue('with-balcony')
+  await wrapper.get('.apartment-search__submit').trigger('click')
+
+  expect(resultNumbers()).toEqual(['0.1'])
+
+  await wrapper.get(removeBalcony).trigger('click')
+
+  expect(wrapper.find(removeBalcony).exists()).toBe(false)
+  expect(balconySelect.element.value).toBe('any')
+  expect(maxPrice.element.value).toBe('600000')
+  expect(resultNumbers()).toEqual(['0.1', '0.2'])
+})
+
 it('shows balcony information on search result cards', async () => {
   const wrapper = mount(PresentationApartmentSearch)
 
