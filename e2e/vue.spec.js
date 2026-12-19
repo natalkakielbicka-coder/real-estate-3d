@@ -590,6 +590,42 @@ test('compares apartments from different floors', async ({ page }) => {
   await expect(floorPanel).toHaveCount(0)
 })
 
+test('highlights different apartments for the lowest total price and price per square meter', async ({
+  page,
+}) => {
+  await page.goto('/?floor=0')
+
+  const toolbar = page.locator('.scene-toolbar')
+  const addToComparison = (number) =>
+    page
+      .locator('.apartment-row')
+      .filter({ has: page.getByText(number, { exact: true }) })
+      .getByRole('button', { name: 'Porównaj', exact: true })
+
+  await addToComparison('0.2').click()
+  await toolbar.getByRole('button', { name: /^Piętro 1:/ }).click()
+  await addToComparison('1.1').click()
+  await toolbar.getByRole('button', { name: /^Porównaj\s+2$/ }).click()
+
+  const dialog = page.getByRole('dialog', { name: 'Porównanie mieszkań' })
+  await expect(dialog.getByRole('columnheader')).toHaveText(['Mieszkanie', '0.2', '1.1'])
+
+  const getPriceCells = (rowName) =>
+    dialog
+      .getByRole('row')
+      .filter({ has: page.getByRole('rowheader', { name: rowName, exact: true }) })
+      .getByRole('cell')
+
+  const totalPriceCells = getPriceCells('Cena')
+  const pricePerMeterCells = getPriceCells('Cena za m²')
+
+  await expect(totalPriceCells.nth(1)).toContainText('Najniższa cena')
+  await expect(totalPriceCells.nth(0)).not.toContainText('Najniższa cena')
+
+  await expect(pricePerMeterCells.nth(0)).toContainText('Najniższa za m²')
+  await expect(pricePerMeterCells.nth(1)).not.toContainText('Najniższa za m²')
+})
+
 test('opens a shared comparison without overwriting the saved selection', async ({
   page,
   browser,
