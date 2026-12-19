@@ -23,6 +23,14 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
+  comparedApartmentIds: {
+    type: Array,
+    default: () => [],
+  },
+  isComparisonFull: {
+    type: Boolean,
+    default: false,
+  },
 })
 
 const allApartments = getAllApartments(buildings)
@@ -789,10 +797,12 @@ onBeforeUnmount(() => {
                 v-if="isApartmentSelectable(apartment)"
                 type="button"
                 class="apartment-search__compare"
+                :aria-pressed="comparedApartmentIds.includes(apartment.id)"
                 :aria-label="`Porównaj mieszkanie ${apartment.number}`"
+                :disabled="isComparisonFull && !comparedApartmentIds.includes(apartment.id)"
                 @click="emit('toggle-compare', apartment.id)"
               >
-                Porównaj
+                {{ comparedApartmentIds.includes(apartment.id) ? 'W porównaniu' : 'Porównaj' }}
               </button>
             </div>
           </div>

@@ -20,6 +20,14 @@ defineProps({
     type: Array,
     default: () => [],
   },
+  comparedApartmentIds: {
+    type: Array,
+    default: () => [],
+  },
+  isComparisonFull: {
+    type: Boolean,
+    default: false,
+  },
 })
 
 defineEmits([
@@ -56,6 +64,8 @@ defineEmits([
       <PresentationApartmentSearch
         :recently-viewed-ids="recentlyViewedIds"
         :favorite-ids="favoriteIds"
+        :compared-apartment-ids="comparedApartmentIds"
+        :is-comparison-full="isComparisonFull"
         @clear-recently-viewed="$emit('clear-recently-viewed')"
         @select-apartment="$emit('select-apartment', $event)"
         @filter-results="$emit('filter-results', $event)"

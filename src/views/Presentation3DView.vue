@@ -390,6 +390,8 @@ usePresentationQuerySync({
       <PresentationSceneToolbar
         :selected-floor="selectedFloor"
         :comparison-count="comparedApartmentIds.length"
+        :compared-apartment-ids="comparedApartmentIds"
+        :is-comparison-full="isComparisonFull"
         :recently-viewed-ids="recentlyViewedIds"
         :favorite-ids="favoriteIds"
         @open-comparison="openApartmentComparison"
