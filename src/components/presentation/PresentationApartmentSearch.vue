@@ -1073,6 +1073,45 @@ onBeforeUnmount(() => {
   flex-direction: column;
 }
 
+.apartment-search__result-row {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.apartment-search__compare {
+  justify-self: end;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--presentation-primary);
+  border-radius: 0.5rem;
+  background: var(--presentation-surface);
+  color: var(--presentation-primary);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.apartment-search__compare:hover:not(:disabled) {
+  background: var(--presentation-tint);
+}
+
+.apartment-search__compare[aria-pressed='true'] {
+  background: var(--presentation-accent);
+  color: var(--presentation-ink);
+}
+
+.apartment-search__compare:focus-visible {
+  outline: 2px solid var(--presentation-primary);
+  outline-offset: 2px;
+}
+
+.apartment-search__compare:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .apartment-search__apartments-title {
   display: block;
   margin-bottom: 10px;
