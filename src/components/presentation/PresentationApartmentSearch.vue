@@ -166,7 +166,6 @@ const activeFilterSummary = computed(() =>
   [
     formatRangeSummary('Powierzchnia', minArea.value, maxArea.value, (area) => `${area} m²`),
     formatRangeSummary('Cena', minPrice.value, maxPrice.value, formatPrice),
-    favoritesOnly.value ? 'Tylko ulubione' : '',
   ].filter(Boolean),
 )
 
@@ -659,6 +658,7 @@ onBeforeUnmount(() => {
               selectedRooms.length ||
               activeStatusOptions.length ||
               balcony !== 'any' ||
+              favoritesOnly ||
               activeFilterSummary.length
             "
             class="apartment-search__filter-summary"
@@ -688,6 +688,16 @@ onBeforeUnmount(() => {
               <button type="button" aria-label="Usuń filtr balkonu" @click="clearBalconyFilter">
                 {{ balcony === 'with-balcony' ? 'Z balkonem' : 'Bez balkonu' }}
                 <span aria-hidden="true">×</span>
+              </button>
+            </li>
+
+            <li v-if="favoritesOnly">
+              <button
+                type="button"
+                aria-label="Usuń filtr Tylko ulubione"
+                @click="clearFavoritesFilter"
+              >
+                Tylko ulubione <span aria-hidden="true">×</span>
               </button>
             </li>
 
