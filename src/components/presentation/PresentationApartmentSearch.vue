@@ -37,6 +37,7 @@ const emit = defineEmits([
   'filter-results',
   'clear-filter-results',
   'clear-recently-viewed',
+  'toggle-compare',
 ])
 
 const isOpen = ref(false)
@@ -720,61 +721,80 @@ onBeforeUnmount(() => {
           </ul>
 
           <div v-if="filteredApartments.length" class="apartment-search__apartments-list">
-            <button
+            <div
               v-for="apartment in sortedApartments"
               :key="apartment.id"
-              type="button"
-              class="apartment-search__apartment"
-              :disabled="!isApartmentSelectable(apartment)"
-              @click="handleApartmentSelect(apartment)"
+              class="apartment-search__result-row"
             >
-              <div>
-                <div class="apartment-search__result-heading">
-                  <strong>{{ apartment.number }}</strong>
-                  <span
-                    v-if="favoriteIds.includes(apartment.id)"
-                    class="apartment-search__favorite-marker"
-                    role="img"
-                    aria-label="W ulubionych"
-                  >
-                    ♥
+              <button
+                type="button"
+                class="apartment-search__apartment"
+                :disabled="!isApartmentSelectable(apartment)"
+                @click="handleApartmentSelect(apartment)"
+              >
+                <div>
+                  <div class="apartment-search__result-heading">
+                    <strong>{{ apartment.number }}</strong>
+
+                    <span
+                      v-if="favoriteIds.includes(apartment.id)"
+                      class="apartment-search__favorite-marker"
+                      role="img"
+                      aria-label="W ulubionych"
+                    >
+                      ♥
+                    </span>
+                  </div>
+
+                  <span class="apartment-search__meta">
+                    {{ getRoomsLabel(apartment.rooms) }} · {{ apartment.area }} m²
+
+                    <span class="apartment-search__price">
+                      {{ formatPrice(apartment.price) }}
+                    </span>
+
+                    <span class="apartment-search__price-per-meter">
+                      {{ formatPricePerSquareMeter(apartment.price, apartment.area) }}
+                    </span>
                   </span>
                 </div>
 
-                <span class="apartment-search__meta">
-                  {{ getRoomsLabel(apartment.rooms) }} · {{ apartment.area }} m²
-                  <span class="apartment-search__price">{{ formatPrice(apartment.price) }}</span>
-                  <span class="apartment-search__price-per-meter">
-                    {{ formatPricePerSquareMeter(apartment.price, apartment.area) }}
+                <span class="apartment-search__result-labels">
+                  <span class="apartment-search__floor">
+                    {{ formatFloorLabel(apartment.floorNumber) }}
+                  </span>
+
+                  <span
+                    v-if="typeof apartment.balcony === 'boolean'"
+                    class="apartment-search__balcony"
+                  >
+                    {{ apartment.balcony ? 'Balkon' : 'Bez balkonu' }}
+                  </span>
+
+                  <span
+                    v-if="apartmentStatuses[apartment.status]"
+                    class="apartment-search__recent-status"
+                  >
+                    <span
+                      class="apartment-search__recent-status-dot"
+                      :style="{ backgroundColor: apartmentStatuses[apartment.status].cssColor }"
+                      aria-hidden="true"
+                    ></span>
+                    {{ apartmentStatuses[apartment.status].label }}
                   </span>
                 </span>
-              </div>
+              </button>
 
-              <span class="apartment-search__result-labels">
-                <span class="apartment-search__floor">
-                  {{ formatFloorLabel(apartment.floorNumber) }}
-                </span>
-
-                <span
-                  v-if="typeof apartment.balcony === 'boolean'"
-                  class="apartment-search__balcony"
-                >
-                  {{ apartment.balcony ? 'Balkon' : 'Bez balkonu' }}
-                </span>
-
-                <span
-                  v-if="apartmentStatuses[apartment.status]"
-                  class="apartment-search__recent-status"
-                >
-                  <span
-                    class="apartment-search__recent-status-dot"
-                    :style="{ backgroundColor: apartmentStatuses[apartment.status].cssColor }"
-                    aria-hidden="true"
-                  ></span>
-                  {{ apartmentStatuses[apartment.status].label }}
-                </span>
-              </span>
-            </button>
+              <button
+                v-if="isApartmentSelectable(apartment)"
+                type="button"
+                class="apartment-search__compare"
+                :aria-label="`Porównaj mieszkanie ${apartment.number}`"
+                @click="emit('toggle-compare', apartment.id)"
+              >
+                Porównaj
+              </button>
+            </div>
           </div>
 
           <div v-else class="apartment-search__empty">

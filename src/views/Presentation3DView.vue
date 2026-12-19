@@ -399,6 +399,7 @@ usePresentationQuerySync({
         @select-apartment="handleSearchApartmentSelect"
         @filter-results="handleSearchResults"
         @clear-filter-results="handleSearchClear"
+        @toggle-compare="toggleApartmentComparison"
       />
 
       <div

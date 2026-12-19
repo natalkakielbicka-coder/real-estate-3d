@@ -30,6 +30,7 @@ defineEmits([
   'open-comparison',
   'clear-comparison',
   'clear-recently-viewed',
+  'toggle-compare',
 ])
 </script>
 
@@ -59,6 +60,7 @@ defineEmits([
         @select-apartment="$emit('select-apartment', $event)"
         @filter-results="$emit('filter-results', $event)"
         @clear-filter-results="$emit('clear-filter-results')"
+        @toggle-compare="$emit('toggle-compare', $event)"
       />
 
       <div class="scene-toolbar__comparison">
