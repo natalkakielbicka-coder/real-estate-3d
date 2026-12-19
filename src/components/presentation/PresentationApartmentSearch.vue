@@ -565,7 +565,7 @@ onBeforeUnmount(() => {
           @click="handleSubmit"
         >
           Pokaż mieszkania
-          <span>→</span>
+          <span aria-hidden="true">{{ rangeError ? '→' : filteredApartments.length }}</span>
         </button>
 
         <div
