@@ -166,8 +166,6 @@ const activeFilterSummary = computed(() =>
   [
     formatRangeSummary('Powierzchnia', minArea.value, maxArea.value, (area) => `${area} m²`),
     formatRangeSummary('Cena', minPrice.value, maxPrice.value, formatPrice),
-    balcony.value === 'with-balcony' ? 'Z balkonem' : '',
-    balcony.value === 'without-balcony' ? 'Bez balkonu' : '',
     favoritesOnly.value ? 'Tylko ulubione' : '',
   ].filter(Boolean),
 )
@@ -657,7 +655,12 @@ onBeforeUnmount(() => {
           </p>
 
           <ul
-            v-if="selectedRooms.length || activeStatusOptions.length || activeFilterSummary.length"
+            v-if="
+              selectedRooms.length ||
+              activeStatusOptions.length ||
+              balcony !== 'any' ||
+              activeFilterSummary.length
+            "
             class="apartment-search__filter-summary"
             aria-label="Aktywne filtry"
           >
@@ -678,6 +681,13 @@ onBeforeUnmount(() => {
                 @click="removeStatusFilter(value)"
               >
                 {{ label }} <span aria-hidden="true">×</span>
+              </button>
+            </li>
+
+            <li v-if="balcony !== 'any'">
+              <button type="button" aria-label="Usuń filtr balkonu" @click="clearBalconyFilter">
+                {{ balcony === 'with-balcony' ? 'Z balkonem' : 'Bez balkonu' }}
+                <span aria-hidden="true">×</span>
               </button>
             </li>
 
