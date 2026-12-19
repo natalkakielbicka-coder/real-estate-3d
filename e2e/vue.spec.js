@@ -550,6 +550,12 @@ test('compares apartments from different floors', async ({ page }) => {
   })
   await expect(priceRow.getByRole('cell')).toHaveText([/^668\s720\s*zł/, /^484\s500\s*zł/])
 
+  const priceCells = priceRow.getByRole('cell')
+
+  await expect(priceCells.nth(1).getByText('Najniższa cena', { exact: true })).toBeVisible()
+
+  await expect(priceCells.nth(0)).toContainText(/\+\s*184\s220\s*zł względem najtańszego/)
+
   const sort = dialog.getByRole('combobox', { name: /Kolejność kolumn/ })
 
   await sort.selectOption('price-per-square-meter')
