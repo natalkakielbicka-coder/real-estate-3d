@@ -481,3 +481,29 @@ it('shows balcony information on search result cards', async () => {
   expect(getBalconyLabel('0.3')).toBe('Balkon')
   expect(getBalconyLabel('0.2')).toBe('Bez balkonu')
 })
+
+it('adds an apartment to comparison from search without opening its details', async () => {
+  const wrapper = mount(PresentationApartmentSearch)
+
+  await wrapper.get('.apartment-search__trigger').trigger('click')
+  await wrapper.get('.apartment-search__submit').trigger('click')
+
+  const compare = wrapper.get('button[aria-label="Porównaj mieszkanie 0.3"]')
+
+  expect(compare.attributes('aria-pressed')).toBe('false')
+  await compare.trigger('click')
+
+  expect(wrapper.emitted('toggle-compare')).toEqual([['A-0-3']])
+  expect(wrapper.emitted('select-apartment')).toBeUndefined()
+  expect(wrapper.get('.apartment-search__trigger').attributes('aria-expanded')).toBe('true')
+
+  await wrapper.setProps({
+    comparedApartmentIds: ['A-0-3'],
+    isComparisonFull: true,
+  })
+
+  expect(compare.attributes('aria-pressed')).toBe('true')
+  expect(compare.text()).toBe('W porównaniu')
+  expect(compare.element.disabled).toBe(false)
+  expect(wrapper.get('button[aria-label="Porównaj mieszkanie 0.1"]').element.disabled).toBe(true)
+})
