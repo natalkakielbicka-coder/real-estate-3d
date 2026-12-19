@@ -440,6 +440,28 @@ it('keeps the price limit when the balcony filter tag is removed', async () => {
   expect(resultNumbers()).toEqual(['0.1', '0.2'])
 })
 
+it('switches between ascending and descending price per square meter', async () => {
+  const wrapper = mount(PresentationApartmentSearch, {
+    props: { favoriteIds: ['A-0-1', 'A-0-2', 'A-0-3'] },
+  })
+
+  await wrapper.get('.apartment-search__trigger').trigger('click')
+  await wrapper.get('input[type="checkbox"]').setValue(true)
+  await wrapper.get('.apartment-search__submit').trigger('click')
+
+  const sort = wrapper.get(
+    '.apartment-search__sort select:has(option[value="price-per-meter-asc"])',
+  )
+  const resultNumbers = () =>
+    wrapper.findAll('.apartment-search__apartment strong').map((number) => number.text())
+
+  await sort.setValue('price-per-meter-desc')
+  expect(resultNumbers()).toEqual(['0.3', '0.2', '0.1'])
+
+  await sort.setValue('price-per-meter-asc')
+  expect(resultNumbers()).toEqual(['0.1', '0.2', '0.3'])
+})
+
 it('shows balcony information on search result cards', async () => {
   const wrapper = mount(PresentationApartmentSearch)
 
