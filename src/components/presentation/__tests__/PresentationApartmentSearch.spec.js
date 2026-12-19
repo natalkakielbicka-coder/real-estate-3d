@@ -407,3 +407,23 @@ it('updates search results when a room filter tag is removed', async () => {
   expect(filterEvents).toHaveLength(2)
   expect([...filterEvents[1][0]].sort()).toEqual(['A-0-1', 'A-0-3'])
 })
+
+it('shows balcony information on search result cards', async () => {
+  const wrapper = mount(PresentationApartmentSearch)
+
+  await wrapper.get('.apartment-search__trigger').trigger('click')
+  await wrapper.get('.apartment-search__submit').trigger('click')
+
+  const getBalconyLabel = (apartmentNumber) => {
+    const card = wrapper
+      .findAll('.apartment-search__apartment')
+      .find((result) => result.get('strong').text() === apartmentNumber)
+
+    expect(card, `Brakuje wyniku dla mieszkania ${apartmentNumber}`).toBeDefined()
+
+    return card.get('.apartment-search__balcony').text()
+  }
+
+  expect(getBalconyLabel('0.3')).toBe('Balkon')
+  expect(getBalconyLabel('0.2')).toBe('Bez balkonu')
+})
