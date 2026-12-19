@@ -103,6 +103,10 @@ const sortedApartments = computed(() => {
     return sortApartmentsByPricePerSquareMeter([...apartments])
   }
 
+  if (resultSort.value === 'price-per-meter-desc') {
+    return sortApartmentsByPricePerSquareMeter([...apartments], 'desc')
+  }
+
   if (resultSort.value === 'floor-asc') {
     return [...apartments].sort((a, b) => a.floorNumber - b.floorNumber)
   }
@@ -642,6 +646,7 @@ onBeforeUnmount(() => {
               <option value="price-asc">Najniższa cena</option>
               <option value="price-desc">Najwyższa cena</option>
               <option value="price-per-meter-asc">Najniższa cena za m²</option>
+              <option value="price-per-meter-desc">Najwyższa cena za m²</option>
               <option value="area-asc">Najmniejsza powierzchnia</option>
               <option value="area-desc">Największa powierzchnia</option>
             </select>
