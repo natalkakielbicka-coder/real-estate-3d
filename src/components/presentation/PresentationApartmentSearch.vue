@@ -1173,6 +1173,19 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 
+.apartment-search__balcony {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 999px;
+  background: var(--presentation-tint);
+  color: var(--presentation-ink);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
 .apartment-search__range {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
