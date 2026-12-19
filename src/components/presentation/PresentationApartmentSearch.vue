@@ -1170,6 +1170,10 @@ onBeforeUnmount(() => {
   line-height: 1;
 }
 
+.floor-panel__favorite[aria-pressed='true'] {
+  color: var(--presentation-primary);
+}
+
 .apartment-search__meta {
   display: block;
   font-size: 0.75rem;
