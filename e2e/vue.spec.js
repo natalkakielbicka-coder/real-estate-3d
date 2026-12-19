@@ -564,6 +564,19 @@ test('compares apartments from different floors', async ({ page }) => {
   await expect(floorRow.getByRole('cell')).toHaveText(['Piętro 1', 'Parter'])
   await expect(priceRow.getByRole('cell')).toHaveText([/^484\s500\s*zł/, /^668\s720\s*zł/])
 
+  const pricePerMeterRow = dialog.getByRole('row').filter({
+    has: page.getByRole('rowheader', { name: 'Cena za m²', exact: true }),
+  })
+  const pricePerMeterCells = pricePerMeterRow.getByRole('cell')
+
+  await expect(
+    pricePerMeterCells.nth(0).getByText('Najniższa za m²', { exact: true }),
+  ).toBeVisible()
+
+  await expect(pricePerMeterCells.nth(1)).toContainText(
+    /\+\s*110\s*zł\s*\/\s*m² względem najniższej stawki/,
+  )
+
   await sort.selectOption('selection')
 
   await expect(dialog.getByRole('columnheader')).toHaveText(['Mieszkanie', '0.3', '1.1'])
