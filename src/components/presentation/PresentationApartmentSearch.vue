@@ -80,6 +80,10 @@ const resultSort = ref('default')
 
 const favoritesOnly = ref(false)
 
+const availableResultCount = computed(
+  () => filteredApartments.value.filter((apartment) => apartment.status === 'available').length,
+)
+
 const filteredApartments = computed(() => {
   const apartments = apartmentsMatchingFilters.value
 
@@ -656,6 +660,10 @@ onBeforeUnmount(() => {
             <template v-if="showResults">
               Liczba wyników: <strong>{{ sortedApartments.length }}</strong>
             </template>
+          </p>
+
+          <p v-if="filteredApartments.length" class="apartment-search__available-count">
+            Dostępne: <strong>{{ availableResultCount }}</strong> z {{ filteredApartments.length }}
           </p>
 
           <ul
