@@ -712,3 +712,34 @@ test('opens the first apartment after sorting search results by price', async ({
     (url) => url.searchParams.get('floor') === '1' && url.searchParams.get('apartment') === 'A-1-1',
   )
 })
+
+test('restores apartments when the balcony filter tag is removed', async ({ page }) => {
+  await page.goto('/?floor=0')
+
+  const search = page.locator('.apartment-search')
+  await search.getByRole('button', { name: /Znajdź mieszkanie/ }).click()
+
+  const balcony = search.getByRole('combobox', { name: 'Balkon', exact: true })
+  const maxPrice = search.getByRole('spinbutton', { name: 'Cena do', exact: true })
+  const results = search.locator('.apartment-search__apartments-list')
+  const apartment02 = results.getByRole('button', { name: /^0\.2\s/ })
+
+  await maxPrice.fill('600000')
+  await balcony.selectOption('with-balcony')
+  await search.getByRole('button', { name: /Pokaż mieszkania/ }).click()
+
+  await expect(results.getByRole('button', { name: /^0\.1\s/ })).toBeVisible()
+  await expect(apartment02).toHaveCount(0)
+
+  const removeBalconyTag = search
+    .locator('.apartment-search__filter-summary')
+    .getByRole('button', { name: 'Usuń filtr balkonu', exact: true })
+
+  await removeBalconyTag.click()
+
+  await expect(removeBalconyTag).toHaveCount(0)
+  await expect(balcony).toHaveValue('any')
+  await expect(maxPrice).toHaveValue('600000')
+  await expect(apartment02).toBeVisible()
+  await expect(results.getByRole('button', { name: /^0\.3\s/ })).toHaveCount(0)
+})
