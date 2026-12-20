@@ -743,3 +743,37 @@ test('restores apartments when the balcony filter tag is removed', async ({ page
   await expect(apartment02).toBeVisible()
   await expect(results.getByRole('button', { name: /^0\.3\s/ })).toHaveCount(0)
 })
+
+test('compares two apartments directly from search results', async ({ page }) => {
+  await page.goto('/?floor=0')
+
+  const toolbar = page.locator('.scene-toolbar')
+  const search = toolbar.locator('.apartment-search')
+  const searchTrigger = search.getByRole('button', { name: /Znajdź mieszkanie/ })
+
+  await searchTrigger.click()
+  await search.getByRole('button', { name: 'Pokaż mieszkania', exact: true }).click()
+
+  const compare01 = search.getByRole('button', { name: 'Porównaj mieszkanie 0.1', exact: true })
+  const compare03 = search.getByRole('button', { name: 'Porównaj mieszkanie 0.3', exact: true })
+
+  await compare01.click()
+  await expect(compare01).toHaveAttribute('aria-pressed', 'true')
+
+  await compare03.click()
+  await expect(compare03).toHaveAttribute('aria-pressed', 'true')
+  await expect(searchTrigger).toHaveAttribute('aria-expanded', 'true')
+  await expect(page).toHaveURL((url) => !url.searchParams.has('apartment'))
+
+  await searchTrigger.click()
+  await expect(searchTrigger).toHaveAttribute('aria-expanded', 'false')
+
+  await toolbar
+    .locator('.scene-toolbar__comparison')
+    .getByRole('button', { name: /^Porównaj\s+2$/ })
+    .click()
+
+  const dialog = page.getByRole('dialog', { name: 'Porównanie mieszkań' })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('columnheader')).toHaveText(['Mieszkanie', '0.1', '0.3'])
+})
